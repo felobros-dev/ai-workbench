@@ -21,7 +21,7 @@ Account usage stays at the bottom of the panel. Codex shows remaining subscripti
 
 ## Installation
 
-1. Download `AIWorkbench-0.3.14.vsix` from **Releases**. The beta package is unsigned.
+1. Download `AIWorkbench-0.3.15.vsix` from **Releases**. The beta package is unsigned.
 2. Close Visual Studio™, run the VSIX installer, and select your Visual Studio™ installation.
 3. Reopen Visual Studio™ and your solution.
 4. Open **View > Other Windows > AI Workbench**.
