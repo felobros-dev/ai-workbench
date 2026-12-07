@@ -398,4 +398,8 @@
   <data name="AvailableBalance" xml:space="preserve"><value>Available balance: </value></data>
   <data name="AccountUsageRefreshing" xml:space="preserve"><value>Account usage: refreshing…</value></data>
   <data name="AccountUsageUnavailable" xml:space="preserve"><value>Account usage unavailable. Check the provider portal.</value></data>
+  <data name="ClaudeUsageWaiting" xml:space="preserve"><value>Claude quota: waiting for data.</value></data>
+  <data name="ClaudeUsageInactive" xml:space="preserve"><value>Claude quota: start or reconnect the session.</value></data>
+  <data name="ClaudeUsageAfterLogin" xml:space="preserve"><value>Claude quota: save AI settings to restart after sign-in.</value></data>
+  <data name="ClaudeUsageHint" xml:space="preserve"><value>Reported by the official Claude Code status line after a response on supported subscription plans. Updates follow CLI events; the portal may show newer account usage.</value></data>
 </root>

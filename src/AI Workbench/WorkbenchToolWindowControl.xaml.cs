@@ -134,7 +134,7 @@ public partial class WorkbenchToolWindowControl : UserControl, IDisposable
         try
         {
             await Rpc.RequestAsync("initialize", new JObject {
-                ["clientInfo"] = new JObject { ["name"] = "ai_workbench", ["title"] = "AI Workbench", ["version"] = "0.3.15" },
+                ["clientInfo"] = new JObject { ["name"] = "ai_workbench", ["title"] = "AI Workbench", ["version"] = "0.3.16" },
                 ["capabilities"] = new JObject { ["experimentalApi"] = true }
             });
             await Rpc.NotifyAsync("initialized");

@@ -218,7 +218,7 @@ public partial class WorkbenchToolWindowControl
         }
         try {
             var next = DraftService;
-            var changed = next != preferences.Service;
+            var changed = next != preferences.Service || next == AiService.ClaudeWeb && claudeUsageSuspended;
             var profiles = (JObject)preferences.Profiles.DeepClone();
             if (next != AiService.Codex) {
                 var profile = ReadProfile();
@@ -349,6 +349,7 @@ public partial class WorkbenchToolWindowControl
             }); };
 #pragma warning restore VSTHRD001
             if (!login.Start()) throw new InvalidOperationException(UiText.Get("CouldNotStartClaudeCode"));
+            SuspendClaudeUsage();
             ShowClaudeStatus("PendingLogin", false);
         } catch (Exception ex) {
             claudeLoginProcess?.Dispose(); claudeLoginProcess = null;

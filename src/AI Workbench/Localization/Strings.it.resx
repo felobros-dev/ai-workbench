@@ -398,4 +398,8 @@
   <data name="AvailableBalance" xml:space="preserve"><value>Saldo disponibile: </value></data>
   <data name="AccountUsageRefreshing" xml:space="preserve"><value>Consumi account: aggiornamento…</value></data>
   <data name="AccountUsageUnavailable" xml:space="preserve"><value>Consumi account non disponibili. Consulta il portale del fornitore.</value></data>
+  <data name="ClaudeUsageWaiting" xml:space="preserve"><value>Quota Claude: in attesa di dati.</value></data>
+  <data name="ClaudeUsageInactive" xml:space="preserve"><value>Quota Claude: avvia o riconnetti la sessione.</value></data>
+  <data name="ClaudeUsageAfterLogin" xml:space="preserve"><value>Quota Claude: salva le impostazioni AI per riavviare dopo l’accesso.</value></data>
+  <data name="ClaudeUsageHint" xml:space="preserve"><value>Dati comunicati dalla status line ufficiale di Claude Code dopo una risposta con un abbonamento supportato. Gli aggiornamenti seguono gli eventi della CLI; il portale può mostrare consumi più recenti.</value></data>
 </root>

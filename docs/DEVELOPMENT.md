@@ -94,12 +94,19 @@ The usage footer remains below the chat buttons when the AI settings are collaps
 - Codex subscription access reads account rate limits through the official app-server protocol, including remaining percentages and reset details.
 - DeepSeek API reads the available balance using the documented [user balance endpoint](https://api-docs.deepseek.com/api/get-user-balance/).
 - Kimi API reads the documented [account balance endpoint](https://platform.kimi.ai/docs/api/balance). The international and China endpoints use their respective credentials, portals, and currencies. Kimi Code subscription usage is separate and opens its own console.
-- Claude Code offers its official usage page. Other cloud integrations open their usage portal, account console, or official quota guide. Terminal integrations also provide their own `/usage` command. These links do not grant the plugin access to the account's browser session.
+- Claude Code reports remaining 5-hour and weekly subscription quotas through the documented [status-line input](https://code.claude.com/docs/en/statusline#rate-limit-usage). A recent CLI version and a supported subscription are required. The counters normally arrive only after the session's first response; missing or expired windows remain unavailable instead of being inferred from token counts. The official usage page remains available.
+- Other cloud integrations open their usage portal, account console, or official quota guide. Terminal integrations also provide their own `/usage` command. These links do not grant the plugin access to the account's browser session.
 - Local/LAN servers are identified as having no standard account-quota endpoint. The plugin does not estimate remaining credit from token counts.
 
 Supported balances refresh when the panel loads, the profile is saved, a chat request completes, and every two minutes. **Refresh** performs a read-only quota or balance request without sending an inference prompt. Failures are shown as unavailable, with details in the tooltip; they do not disconnect the chat. Switching profiles cancels the previous balance read and prevents a late result from overwriting the active provider's status.
 
 Balance integrations have automated contract tests. Live testing with DeepSeek or Kimi accounts is still pending. The plugin does not request additional organization-wide administrative credentials to obtain usage for other providers.
+
+For Claude Code, the plugin passes a session-only `--settings` file configuring a local PowerShell status-line collector. This overrides a custom status line only inside the embedded CLI session; global and project settings are not edited. Only quota percentages, reset timestamps, and a collection timestamp are written into an isolated session folder under the current user's local application data. No OAuth token, credential file, transcript, prompt, or response text is read from disk by the collector or retained from its input. Files are removed when the embedded terminal closes.
+
+Updates follow the CLI's status-line events; the plugin makes no additional Anthropic HTTP requests or inference calls for monitoring. **Refresh** rereads the latest local sample, while the tooltip shows when it was collected. Usage from other applications may be newer on the provider's portal. Expired windows disappear automatically. After using **Sign in with Claude**, saving the AI panel starts a new embedded session before quota updates resume, so the previous session's counters are not carried over.
+
+Automated tests run the actual PowerShell collector with synthetic status-line input and verify file notifications, data minimization, quota expiry, session isolation, and localized UI updates. A full authenticated Claude conversation has not been repeated as part of these automated tests.
 
 ## File access and privacy
 

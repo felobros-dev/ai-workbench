@@ -35,6 +35,7 @@ internal static class RegressionChecks
         SessionHeader(control);
         Usage(control);
         UsageFooter(control);
+        ClaudeUsageChecks.Run();
         Questions(control);
         var ai = (Button)control.FindName("AiButton");
         ai.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
@@ -387,7 +388,7 @@ internal static class RegressionChecks
             Invoke(control, "ConfigureUsageFooter", service);
             Check((label.Visibility == Visibility.Visible) == (service == AiService.Codex), "Codex quota leaked to another provider.");
             Check((provider.Visibility == Visibility.Visible) == (service != AiService.Codex), "Provider usage label missing.");
-            Check((refresh.Visibility == Visibility.Visible) == (service == AiService.Codex || service == AiService.DeepSeek || service == AiService.KimiApi),
+            Check((refresh.Visibility == Visibility.Visible) == (service == AiService.Codex || service == AiService.ClaudeWeb || service == AiService.DeepSeek || service == AiService.KimiApi),
                 "Refresh must only be offered for supported quota APIs.");
             Check((portal.Visibility == Visibility.Visible) == (service != AiService.Codex && service != AiService.Compatible),
                 "Usage portal must follow the selected provider.");

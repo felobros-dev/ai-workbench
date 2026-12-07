@@ -32,6 +32,8 @@ internal static class Program
             await Test("Full quota snapshots clear obsolete data", QuotaSnapshots);
             await Test("Provider routing, tools and reviewed workspace edits", ProviderChecks.Run);
             await Test("Provider balances, currency, errors and usage portal isolation", ProviderChecks.BalancesAsync);
+            await Test("Claude status-line quotas, missing fields and reset expiry", ClaudeUsageChecks.Snapshots);
+            await Test("Claude PowerShell collector, notifications, privacy and session isolation", ClaudeUsageChecks.Collector);
             if (args.Contains("--smoke"))
             {
                 await Test("Real Codex stdio handshake in isolated home", () => Smoke(false));

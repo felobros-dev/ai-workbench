@@ -398,4 +398,8 @@
   <data name="AvailableBalance" xml:space="preserve"><value>Solde disponible : </value></data>
   <data name="AccountUsageRefreshing" xml:space="preserve"><value>Utilisation du compte : actualisation…</value></data>
   <data name="AccountUsageUnavailable" xml:space="preserve"><value>Utilisation du compte indisponible. Consultez le portail du fournisseur.</value></data>
+  <data name="ClaudeUsageWaiting" xml:space="preserve"><value>Quota Claude : en attente de données.</value></data>
+  <data name="ClaudeUsageInactive" xml:space="preserve"><value>Quota Claude : démarrez ou reconnectez la session.</value></data>
+  <data name="ClaudeUsageAfterLogin" xml:space="preserve"><value>Quota Claude : enregistrez les réglages IA pour redémarrer après la connexion.</value></data>
+  <data name="ClaudeUsageHint" xml:space="preserve"><value>Données de la ligne d’état officielle de Claude Code après une réponse avec un abonnement compatible. Les mises à jour suivent les événements de la CLI ; le portail peut afficher des données plus récentes.</value></data>
 </root>

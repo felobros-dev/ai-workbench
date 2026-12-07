@@ -17,11 +17,11 @@ Developed using **Visual Studio Code™**. Tested with **Visual Studio™ 2026 o
 
 Tools, streaming, session history, usage reporting, and file-editing workflows depend on the selected integration. API conversations are currently temporary.
 
-Account usage stays at the bottom of the panel. Codex shows remaining subscription quotas; DeepSeek and Kimi API can show the available balance. Other cloud integrations provide access to the provider's usage portal or official quota guide. Local/LAN servers have no standard account-quota endpoint.
+Account usage stays at the bottom of the panel. Codex shows remaining subscription quotas. Claude Code reports its 5-hour and weekly quotas through its documented status line after a response, when supported by the installed CLI and subscription. DeepSeek and Kimi API can show the available balance. Other cloud integrations provide access to the provider's usage portal or official quota guide. Local/LAN servers have no standard account-quota endpoint.
 
 ## Installation
 
-1. Download `AIWorkbench-0.3.15.vsix` from **Releases**. The beta package is unsigned.
+1. Download `AIWorkbench-0.3.16.vsix` from **Releases**. The beta package is unsigned.
 2. Close Visual Studio™, run the VSIX installer, and select your Visual Studio™ installation.
 3. Reopen Visual Studio™ and your solution.
 4. Open **View > Other Windows > AI Workbench**.

@@ -54,7 +54,7 @@ public partial class WorkbenchToolWindowControl
         ShowClaudeStatus("Connected", true);
         var exe = ClaudeSession.Executable();
         var command = "\"" + exe + "\" --model " + model + " --append-system-prompt \"" +
-            UiText.Get("ChatLanguagePreference").Replace("\"", "\\\"") + "\"";
+            UiText.Get("ChatLanguagePreference").Replace("\"", "\\\"") + "\"" + PrepareClaudeUsage();
         AttachTerminal(new ProjectTerminal(command, directory));
     }
 
@@ -79,6 +79,7 @@ public partial class WorkbenchToolWindowControl
         activeTerminal?.Dispose();
         activeTerminal = null;
         ClaudeHost.Content = null;
+        StopClaudeUsage();
     }
 
     private sealed class Proposal
