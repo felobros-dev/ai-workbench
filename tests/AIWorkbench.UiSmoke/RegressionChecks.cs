@@ -11,8 +11,8 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
-using AIWorkbenchForVisualStudio;
-using AIWorkbenchForVisualStudio.Core;
+using AIWorkbench;
+using AIWorkbench.Core;
 using Newtonsoft.Json.Linq;
 
 internal static class RegressionChecks
@@ -55,7 +55,7 @@ internal static class RegressionChecks
         using var pane = new WorkbenchToolWindowControl();
         var prompt = (TextBox)pane.FindName("PromptBox");
         var status = (TextBlock)pane.FindName("ClaudeStatusLabel");
-        var message = new AIWorkbenchForVisualStudio.Ui.MarkdownView { Text = "Chat" };
+        var message = new AIWorkbench.Ui.MarkdownView { Text = "Chat" };
         var approvals = (StackPanel)pane.FindName("ApprovalHost");
         approvals.Children.Add(message);
         Check(prompt.FontFamily.Source == "Segoe UI" && prompt.FontSize == 13 &&
@@ -167,7 +167,7 @@ internal static class RegressionChecks
     {
         Invoke(control, "ResetChat");
         var ops = (CheckBox)control.FindName("OpsBox");
-        var index = (Dictionary<string, AIWorkbenchForVisualStudio.Ui.ChatEntry>)control.GetType().GetField("entryIndex", Private)!.GetValue(control)!;
+        var index = (Dictionary<string, AIWorkbench.Ui.ChatEntry>)control.GetType().GetField("entryIndex", Private)!.GetValue(control)!;
         Check(!new ClientPreferences().Ops && !ClientPreferences.Parse("{}").Ops, "Ops must default to off for new and old settings");
         ops.IsChecked = false;
         foreach (var type in new[] { "commandExecution", "webSearch", "fileChange", "mcpToolCall", "reasoning" })
@@ -189,7 +189,7 @@ internal static class RegressionChecks
     private static void ActivityNodes(WorkbenchToolWindowControl control)
     {
         Invoke(control, "ResetChat");
-        var index = (Dictionary<string, AIWorkbenchForVisualStudio.Ui.ChatEntry>)control.GetType().GetField("entryIndex", Private)!.GetValue(control)!;
+        var index = (Dictionary<string, AIWorkbench.Ui.ChatEntry>)control.GetType().GetField("entryIndex", Private)!.GetValue(control)!;
         var activityTypes = new[] { "mcpToolCall", "dynamicToolCall", "functionCallOutput", "collabAgentToolCall", "subAgentActivity", "imageView", "imageGeneration", "sleep", "contextCompaction", "reasoning" };
         foreach (var type in activityTypes)
         {
@@ -218,7 +218,7 @@ internal static class RegressionChecks
         var chat = (ListBox)control.FindName("ChatList");
         var item = JObject.Parse("{'id':'create-file','type':'fileChange','status':'inProgress','changes':[{'path':'src/NewFile.cs','kind':{'type':'add'},'diff':'+class NewFile {}'}]}");
         Invoke(control, "UpsertItem", item);
-        var entry = chat.Items.Cast<AIWorkbenchForVisualStudio.Ui.ChatEntry>().Single();
+        var entry = chat.Items.Cast<AIWorkbench.Ui.ChatEntry>().Single();
         Check(entry.IsCommand && !entry.IsExpanded && entry.Title == "Running - Creazione file: src/NewFile.cs", "File creation must start as a collapsed descriptive node");
         entry.IsExpanded = true;
         item["status"] = "completed";
@@ -230,7 +230,7 @@ internal static class RegressionChecks
         Check(entry.IsFailed, "Failed file creation must be highlighted");
         item["id"] = "file-history"; item["status"] = "completed";
         Invoke(control, "UpsertItem", item);
-        Check(!chat.Items.Cast<AIWorkbenchForVisualStudio.Ui.ChatEntry>().Single(e => e.Id == "file-history").IsExpanded, "History file changes must default to collapsed");
+        Check(!chat.Items.Cast<AIWorkbench.Ui.ChatEntry>().Single(e => e.Id == "file-history").IsExpanded, "History file changes must default to collapsed");
         Invoke(control, "ResetChat");
         Console.WriteLine("PASS collapsed file creation, diff preservation, completion and failure states.");
     }
@@ -243,12 +243,12 @@ internal static class RegressionChecks
         Invoke(control, "OnNotification", JObject.Parse("{'method':'turn/started','params':{'turn':{'id':'scroll-turn'}}}"));
         var chat = (ListBox)control.FindName("ChatList");
         Invoke(control, "OnNotification", JObject.Parse("{'method':'item/started','params':{'item':{'id':'web','type':'webSearch','query':'documentazione WPF'}}}"));
-        var web = chat.Items.Cast<AIWorkbenchForVisualStudio.Ui.ChatEntry>().Single();
+        var web = chat.Items.Cast<AIWorkbench.Ui.ChatEntry>().Single();
         Check(web.IsCommand && !web.IsExpanded && web.Title == "Running - Ricerca web: documentazione WPF", "Web search must have collapsed running header");
         Invoke(control, "OnNotification", JObject.Parse("{'method':'item/completed','params':{'item':{'id':'web','type':'webSearch','query':'documentazione WPF','results':[{'url':'https://example.com'}]}}}"));
         Check(web.Title.StartsWith("Completed - ") && web.Text.Contains("https://example.com") && !web.IsExpanded, "Web completion must preserve results in collapsed node");
         Invoke(control, "UpsertItem", JObject.Parse("{'id':'failed','type':'commandExecution','command':'dotnet build','status':'completed','exitCode':1}"));
-        var failed = chat.Items.Cast<AIWorkbenchForVisualStudio.Ui.ChatEntry>().Single(e => e.Id == "failed");
+        var failed = chat.Items.Cast<AIWorkbench.Ui.ChatEntry>().Single(e => e.Id == "failed");
         Check(failed.IsFailed && failed.Title.StartsWith("Failed - "), "Nonzero exit must be marked failed");
         void Layout() { control.Measure(new Size(360, 940)); control.Arrange(new Rect(0, 0, 360, 940)); control.UpdateLayout(); }
         void Drain()
@@ -294,7 +294,7 @@ internal static class RegressionChecks
         var chat = (ListBox)control.FindName("ChatList");
         var item = JObject.Parse("{'id':'command-node','type':'commandExecution','status':'inProgress','command':'dotnet build app.csproj','aggregatedOutput':'Prima riga'}");
         Invoke(control, "UpsertItem", item);
-        var entry = chat.Items.Cast<AIWorkbenchForVisualStudio.Ui.ChatEntry>().Single(e => e.Id == "command-node");
+        var entry = chat.Items.Cast<AIWorkbench.Ui.ChatEntry>().Single(e => e.Id == "command-node");
         Check(entry.IsCommand && !entry.IsExpanded && entry.Title == "Running - Compilazione del progetto", "Command must start collapsed with a short running description");
         control.Measure(new Size(360, 940)); control.Arrange(new Rect(0, 0, 360, 940)); control.UpdateLayout();
         var container = (ListBoxItem)chat.ItemContainerGenerator.ContainerFromItem(entry);
@@ -309,9 +309,9 @@ internal static class RegressionChecks
         Check(!entry.IsExpanded, "Closing command must save collapsed state");
         item["id"] = "history-command";
         Invoke(control, "UpsertItem", item);
-        Check(!chat.Items.Cast<AIWorkbenchForVisualStudio.Ui.ChatEntry>().Single(e => e.Id == "history-command").IsExpanded, "Completed history command must default to collapsed");
+        Check(!chat.Items.Cast<AIWorkbench.Ui.ChatEntry>().Single(e => e.Id == "history-command").IsExpanded, "Completed history command must default to collapsed");
         Invoke(control, "UpsertItem", JObject.Parse("{'id':'regular-message','type':'agentMessage','text':'Risposta normale'}"));
-        Check(!chat.Items.Cast<AIWorkbenchForVisualStudio.Ui.ChatEntry>().Single(e => e.Id == "regular-message").IsCommand, "Normal answers must remain visible messages");
+        Check(!chat.Items.Cast<AIWorkbench.Ui.ChatEntry>().Single(e => e.Id == "regular-message").IsCommand, "Normal answers must remain visible messages");
         Invoke(control, "ResetChat");
         Console.WriteLine("PASS command nodes: one-line collapsed header, expansion, completion updates and history defaults.");
     }
@@ -333,7 +333,7 @@ internal static class RegressionChecks
             var messageRow = (ListBoxItem)chat.ItemContainerGenerator.ContainerFromIndex(0);
             Check(VisualTreeHelper.GetChild(messageRow, 0) is ContentPresenter && messageRow.Template.Triggers.Count == 0,
                 "The message row must not draw hover or selection chrome");
-            var body = VisualDescendants(messageRow).OfType<AIWorkbenchForVisualStudio.Ui.MarkdownView>().First();
+            var body = VisualDescendants(messageRow).OfType<AIWorkbench.Ui.MarkdownView>().First();
             var start = body.Document.ContentStart.GetNextInsertionPosition(System.Windows.Documents.LogicalDirection.Forward)!;
             body.Selection.Select(start, start.GetPositionAtOffset(4)!);
             string? copied = null;

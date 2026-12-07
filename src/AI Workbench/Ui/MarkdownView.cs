@@ -5,7 +5,7 @@ using System.Windows.Controls;
 using System.Windows.Documents;
 using System.Windows.Media;
 
-namespace AIWorkbenchForVisualStudio.Ui;
+namespace AIWorkbench.Ui;
 
 /// <summary>Small local renderer. No HTML, scripts, remote images or navigation.</summary>
 public sealed class MarkdownView : RichTextBox

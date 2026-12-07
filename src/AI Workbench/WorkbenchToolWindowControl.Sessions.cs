@@ -5,11 +5,11 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using AIWorkbenchForVisualStudio.Core;
+using AIWorkbench.Core;
 using Microsoft.VisualStudio.Shell;
 using Newtonsoft.Json.Linq;
 
-namespace AIWorkbenchForVisualStudio;
+namespace AIWorkbench;
 
 public partial class WorkbenchToolWindowControl
 {

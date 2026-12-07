@@ -12,7 +12,7 @@ using System.Windows;
 using Microsoft.Terminal.Wpf;
 using Microsoft.Win32.SafeHandles;
 
-namespace AIWorkbenchForVisualStudio.Ui;
+namespace AIWorkbench.Ui;
 
 // The child receives an extended STARTUPINFO whose attribute list contains the pseudoconsole.
 public sealed class ProjectTerminal : IDisposable, ITerminalConnection

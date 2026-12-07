@@ -7,7 +7,7 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using Newtonsoft.Json.Linq;
 
-namespace AIWorkbenchForVisualStudio.Ui;
+namespace AIWorkbench.Ui;
 
 internal sealed class RequestCard : Border
 {

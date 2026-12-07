@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.Resources;
 
-namespace AIWorkbenchForVisualStudio;
+namespace AIWorkbench;
 
 internal static class UiText
 {

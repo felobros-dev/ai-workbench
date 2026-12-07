@@ -2,7 +2,7 @@ using System;
 using System.IO;
 using Newtonsoft.Json.Linq;
 
-namespace AIWorkbenchForVisualStudio.Core;
+namespace AIWorkbench.Core;
 
 public enum PermissionMode { ReadOnly, Workspace, FullAccess }
 public static class SessionPolicy

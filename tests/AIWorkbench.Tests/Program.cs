@@ -1,5 +1,5 @@
 using System.Threading.Channels;
-using AIWorkbenchForVisualStudio.Core;
+using AIWorkbench.Core;
 using Newtonsoft.Json.Linq;
 
 internal static class Program

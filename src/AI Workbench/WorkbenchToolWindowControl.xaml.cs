@@ -9,13 +9,13 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Threading;
-using AIWorkbenchForVisualStudio.Core;
-using AIWorkbenchForVisualStudio.Ui;
+using AIWorkbench.Core;
+using AIWorkbench.Ui;
 using Microsoft.VisualStudio.Shell;
 using Microsoft.Win32;
 using Newtonsoft.Json.Linq;
 
-namespace AIWorkbenchForVisualStudio;
+namespace AIWorkbench;
 
 public partial class WorkbenchToolWindowControl : UserControl, IDisposable
 {
@@ -130,7 +130,7 @@ public partial class WorkbenchToolWindowControl : UserControl, IDisposable
         try
         {
             await Rpc.RequestAsync("initialize", new JObject {
-                ["clientInfo"] = new JObject { ["name"] = "ai_workbench_visual_studio", ["title"] = "AI Workbench", ["version"] = "0.3.14" },
+                ["clientInfo"] = new JObject { ["name"] = "ai_workbench", ["title"] = "AI Workbench", ["version"] = "0.3.14" },
                 ["capabilities"] = new JObject { ["experimentalApi"] = true }
             });
             await Rpc.NotifyAsync("initialized");

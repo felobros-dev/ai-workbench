@@ -2,7 +2,7 @@ using System;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 
-namespace AIWorkbenchForVisualStudio.Core;
+namespace AIWorkbench.Core;
 
 public enum InteractionMode { Agent, Plan, Auto }
 

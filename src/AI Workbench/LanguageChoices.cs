@@ -3,7 +3,7 @@ using System.ComponentModel;
 using System.Globalization;
 using System.Linq;
 
-namespace AIWorkbenchForVisualStudio;
+namespace AIWorkbench;
 
 internal sealed class LocalNameAttribute : DisplayNameAttribute
 {

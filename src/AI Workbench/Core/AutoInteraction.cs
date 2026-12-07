@@ -4,7 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using Newtonsoft.Json.Linq;
 
-namespace AIWorkbenchForVisualStudio.Core;
+namespace AIWorkbench.Core;
 
 public static class AutoInteraction
 {

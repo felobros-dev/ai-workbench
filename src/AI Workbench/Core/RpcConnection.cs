@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 
-namespace AIWorkbenchForVisualStudio.Core;
+namespace AIWorkbench.Core;
 
 /// <summary>One reader, serialized writes, correlated requests. Never logs payloads.</summary>
 public sealed class RpcConnection : IDisposable

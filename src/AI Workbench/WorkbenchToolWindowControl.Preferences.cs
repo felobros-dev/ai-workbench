@@ -4,12 +4,12 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
-using AIWorkbenchForVisualStudio.Core;
-using AIWorkbenchForVisualStudio.Ui;
+using AIWorkbench.Core;
+using AIWorkbench.Ui;
 using Microsoft.VisualStudio.Shell;
 using Newtonsoft.Json.Linq;
 
-namespace AIWorkbenchForVisualStudio;
+namespace AIWorkbench;
 
 public partial class WorkbenchToolWindowControl
 {

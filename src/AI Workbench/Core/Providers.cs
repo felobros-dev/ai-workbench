@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace AIWorkbenchForVisualStudio.Core;
+namespace AIWorkbench.Core;
 
 public enum AiService {
     Codex, OpenAiApi, ClaudeWeb, AnthropicApi, Compatible, DeepSeek, GrokApi, GrokBuild,

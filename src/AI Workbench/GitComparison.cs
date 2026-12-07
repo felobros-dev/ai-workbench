@@ -3,11 +3,11 @@ using System.Diagnostics;
 using System.IO;
 using System.Text;
 using System.Threading.Tasks;
-using AIWorkbenchForVisualStudio.Core;
+using AIWorkbench.Core;
 using Microsoft.VisualStudio.Shell;
 using Microsoft.VisualStudio.Shell.Interop;
 
-namespace AIWorkbenchForVisualStudio;
+namespace AIWorkbench;
 
 internal static class GitComparison
 {

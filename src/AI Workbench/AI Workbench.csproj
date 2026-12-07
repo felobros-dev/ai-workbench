@@ -20,7 +20,7 @@
     <Authors>felobros</Authors>
     <Copyright>Copyright (c) 2026 felobros</Copyright>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <PathMap Condition="'$(Configuration)' == 'Release'">$(MSBuildProjectDirectory)=/_/AIWorkbenchForVisualStudio</PathMap>
+    <PathMap Condition="'$(Configuration)' == 'Release'">$(MSBuildProjectDirectory)=/_/AIWorkbench</PathMap>
     <DeployExtension>false</DeployExtension>
     <UseCodebase>true</UseCodebase>
     <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>

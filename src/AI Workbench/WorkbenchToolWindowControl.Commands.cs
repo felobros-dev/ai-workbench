@@ -4,7 +4,7 @@ using System.Threading.Tasks;
 using Newtonsoft.Json.Linq;
 using Microsoft.VisualStudio.Shell;
 
-namespace AIWorkbenchForVisualStudio;
+namespace AIWorkbench;
 
 public partial class WorkbenchToolWindowControl
 {

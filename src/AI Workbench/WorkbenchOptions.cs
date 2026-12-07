@@ -1,7 +1,7 @@
 using System.ComponentModel;
 using Microsoft.VisualStudio.Shell;
 
-namespace AIWorkbenchForVisualStudio;
+namespace AIWorkbench;
 
 public sealed class WorkbenchOptions : DialogPage
 {

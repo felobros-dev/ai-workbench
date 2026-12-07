@@ -4,7 +4,7 @@ using System.Globalization;
 using System.Linq;
 using Newtonsoft.Json.Linq;
 
-namespace AIWorkbenchForVisualStudio.Core;
+namespace AIWorkbench.Core;
 
 /// <summary>Account quotas, kept separately by limit id. Never derived from thread tokens.</summary>
 internal sealed class AccountUsage

@@ -2,7 +2,7 @@ using System;
 using System.Diagnostics;
 using System.Windows;
 using System.Windows.Threading;
-using AIWorkbenchForVisualStudio.Ui;
+using AIWorkbench.Ui;
 using System.Text;
 
 internal static class TerminalChecks

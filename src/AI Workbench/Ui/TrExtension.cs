@@ -1,7 +1,7 @@
 using System;
 using System.Windows.Markup;
 
-namespace AIWorkbenchForVisualStudio.Ui;
+namespace AIWorkbench.Ui;
 
 [MarkupExtensionReturnType(typeof(string))]
 public sealed class TrExtension : MarkupExtension

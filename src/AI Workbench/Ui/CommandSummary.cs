@@ -1,6 +1,6 @@
 using System.Text.RegularExpressions;
 
-namespace AIWorkbenchForVisualStudio.Ui;
+namespace AIWorkbench.Ui;
 
 internal static class CommandSummary
 {

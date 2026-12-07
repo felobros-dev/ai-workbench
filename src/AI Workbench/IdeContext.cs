@@ -6,9 +6,9 @@ using EnvDTE;
 using Microsoft.VisualStudio;
 using Microsoft.VisualStudio.Shell;
 using Microsoft.VisualStudio.Shell.Interop;
-using AIWorkbenchForVisualStudio.Core;
+using AIWorkbench.Core;
 
-namespace AIWorkbenchForVisualStudio;
+namespace AIWorkbench;
 
 internal static class IdeContext
 {

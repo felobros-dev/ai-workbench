@@ -8,11 +8,11 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using AIWorkbenchForVisualStudio.Core;
-using AIWorkbenchForVisualStudio.Ui;
+using AIWorkbench.Core;
+using AIWorkbench.Ui;
 using Newtonsoft.Json.Linq;
 
-namespace AIWorkbenchForVisualStudio;
+namespace AIWorkbench;
 
 public partial class WorkbenchToolWindowControl
 {

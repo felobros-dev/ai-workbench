@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace AIWorkbenchForVisualStudio.Core;
+namespace AIWorkbench.Core;
 
 /// <summary>Handles completion events arriving before the turn/start response.</summary>
 public sealed class TurnTracker

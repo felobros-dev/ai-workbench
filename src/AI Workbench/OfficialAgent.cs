@@ -8,9 +8,9 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
-using AIWorkbenchForVisualStudio.Core;
+using AIWorkbench.Core;
 
-namespace AIWorkbenchForVisualStudio;
+namespace AIWorkbench;
 
 internal static class OfficialAgent
 {
@@ -38,7 +38,7 @@ internal static class OfficialAgent
             env[name] = (string)item.Value!;
         }
         if (service == AiService.GrokBuild) {
-            var home = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "AIWorkbenchForVisualStudio", "Grok");
+            var home = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "AIWorkbench", "Grok");
             Directory.CreateDirectory(home);
             env["GROK_HOME"] = home;
         }

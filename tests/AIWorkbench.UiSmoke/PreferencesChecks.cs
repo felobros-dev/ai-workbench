@@ -4,9 +4,9 @@ using System.Linq;
 using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
-using AIWorkbenchForVisualStudio;
-using AIWorkbenchForVisualStudio.Core;
-using AIWorkbenchForVisualStudio.Ui;
+using AIWorkbench;
+using AIWorkbench.Core;
+using AIWorkbench.Ui;
 using Newtonsoft.Json.Linq;
 
 internal static class PreferencesChecks

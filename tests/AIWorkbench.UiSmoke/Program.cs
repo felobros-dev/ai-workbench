@@ -43,7 +43,7 @@ internal static class Program
         var colors = Type.GetType("Microsoft.VisualStudio.PlatformUI.EnvironmentColors, Microsoft.VisualStudio.Shell.15.0", true)!;
         app.Resources[colors.GetProperty("ToolWindowBackgroundBrushKey")!.GetValue(null)] = new SolidColorBrush(Color.FromRgb(30,30,30));
         app.Resources[colors.GetProperty("ToolWindowTextBrushKey")!.GetValue(null)] = Brushes.Gainsboro;
-        var control = new AIWorkbenchForVisualStudio.WorkbenchToolWindowControl();
+        var control = new AIWorkbench.WorkbenchToolWindowControl();
         RegressionChecks.Run(control);
         var flags = BindingFlags.Instance | BindingFlags.NonPublic;
         var notify = control.GetType().GetMethod("OnNotification", flags)!;
@@ -80,7 +80,7 @@ internal static class Program
         {
             var culture = CultureInfo.GetCultureInfo(sample.Item1);
             CultureInfo.CurrentUICulture = culture;
-            using (var pane = new AIWorkbenchForVisualStudio.WorkbenchToolWindowControl())
+            using (var pane = new AIWorkbench.WorkbenchToolWindowControl())
             {
                 if (!Equals(((Button)pane.FindName("SendButton")).Content, sample.Item2))
                     throw new Exception("Incorrect Send caption for " + culture);
@@ -96,9 +96,9 @@ internal static class Program
             }
         }
         CultureInfo.CurrentUICulture = originalCulture;
-        var select = assembly.GetType("AIWorkbenchForVisualStudio.UiText", true)!.GetMethod("Select", BindingFlags.Static | BindingFlags.NonPublic)!;
+        var select = assembly.GetType("AIWorkbench.UiText", true)!.GetMethod("Select", BindingFlags.Static | BindingFlags.NonPublic)!;
         select.Invoke(null, new object[] { "es" });
-        using (var pane = new AIWorkbenchForVisualStudio.WorkbenchToolWindowControl())
+        using (var pane = new AIWorkbench.WorkbenchToolWindowControl())
             if (!Equals(((Button)pane.FindName("SendButton")).Content, "Enviar"))
                 throw new Exception("Explicit panel language was ignored");
         select.Invoke(null, new object[] { "auto" });

@@ -1,4 +1,4 @@
-using AIWorkbenchForVisualStudio.Core;
+using AIWorkbench.Core;
 using Newtonsoft.Json.Linq;
 using System.Net;
 using System.Text;
@@ -140,7 +140,7 @@ internal static class ProviderChecks
         async Task Expect(string json, string resource, string detail, HttpStatusCode status = HttpStatusCode.OK, bool anthropic = false) {
             try { await Reply(json, status, anthropic); }
             catch (Exception ex) when (ex is HttpRequestException || ex is InvalidOperationException) {
-                if (ex.Message.Contains(AIWorkbenchForVisualStudio.UiText.Get(resource)) && ex.Message.Contains(detail) &&
+                if (ex.Message.Contains(AIWorkbench.UiText.Get(resource)) && ex.Message.Contains(detail) &&
                     !ex.Message.Contains(secret) && !ex.Message.Contains("private reasoning")) return;
                 throw;
             }
@@ -182,7 +182,7 @@ internal static class ProviderChecks
                 var body = JObject.Parse(await req.Content!.ReadAsStringAsync(token));
                 if ((string?)body["model"] != "selected" || body["tools"]?.Count() != 3) throw new Exception("Model or tools");
                 var instruction = anthropic ? body["system"] : body["messages"]![0]!["content"];
-                if ((string?)instruction != AIWorkbenchForVisualStudio.UiText.Get("ChatLanguagePreference"))
+                if ((string?)instruction != AIWorkbench.UiText.Get("ChatLanguagePreference"))
                     throw new Exception("Conversation language missing");
                 if (Requests == 2) json = anthropic
                     ? "{'content':[{'type':'tool_use','id':'call','name':'read_file','input':{'path':'a.cs'}}]}"

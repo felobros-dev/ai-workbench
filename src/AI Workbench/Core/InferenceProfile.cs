@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 
-namespace AIWorkbenchForVisualStudio.Core;
+namespace AIWorkbench.Core;
 
 
 public sealed class InferenceProfile
@@ -102,7 +102,7 @@ internal sealed class InferenceClient
             if (string.IsNullOrWhiteSpace(key)) throw new InvalidOperationException(UiText.Get("MissingApiSecret"));
         }
         if (string.IsNullOrWhiteSpace(key) && service != AiService.Compatible) throw new InvalidOperationException(UiText.Get("MissingApiSecret"));
-        request.Headers.UserAgent.ParseAdd("AIWorkbenchForVisualStudio/" + typeof(InferenceClient).Assembly.GetName().Version);
+        request.Headers.UserAgent.ParseAdd("AIWorkbench/" + typeof(InferenceClient).Assembly.GetName().Version);
         if (!string.IsNullOrEmpty(key)) {
             if (service == AiService.Gemini && body == null) request.Headers.Add("x-goog-api-key", key);
             else if (service == AiService.Azure) request.Headers.Add("api-key", key);
