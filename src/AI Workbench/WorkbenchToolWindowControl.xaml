@@ -11,7 +11,7 @@
   </ResourceDictionary.MergedDictionaries></ResourceDictionary>
  </UserControl.Resources>
  <Grid Margin="8">
-  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*" MinHeight="80"/><RowDefinition Height="6"/><RowDefinition Height="140" MinHeight="110"/></Grid.RowDefinitions>
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*" MinHeight="80"/><RowDefinition Height="6"/><RowDefinition Height="140" MinHeight="110"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
   <StackPanel Grid.Row="0">
    <DockPanel LastChildFill="True"><Button x:Name="RenameCurrentSessionButton" DockPanel.Dock="Right" Padding="6" AutomationProperties.Name="{ui:Tr RenameCurrentSession}" IsEnabled="False" Click="RenameCurrentSession_Click" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr ChangeTheNameOfTheCurrentSession}"><Path Width="14" Height="14" Stretch="Uniform" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Data="M 0,10 L 0,14 L 4,14 L 12,6 L 8,2 Z M 9,1 L 13,5 L 14,4 C 14.6,3.4 14.6,2.6 14,2 L 12,0 C 11.4,-0.6 10.6,-0.6 10,0 Z"/></Button><TextBlock x:Name="SessionNameLabel" Text="{ui:Tr NewSession}" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,0,8,0" ToolTipService.ShowDuration="3000" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/></DockPanel>
    <DockPanel><Button x:Name="AiButton" DockPanel.Dock="Left" VerticalAlignment="Center" FontSize="14" Content="{ui:Tr AI}" Click="ToggleAi_Click"/><TextBlock x:Name="AiSummary" VerticalAlignment="Center" FontSize="12" Margin="8,2,0,2" TextWrapping="Wrap" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/></DockPanel>
@@ -58,7 +58,6 @@
     </ContextMenu></Button.ContextMenu></Button>
    </WrapPanel>
    <TextBlock x:Name="AccountLabel" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr AccountAndProfileUsedByTheCodexCLI}" Text="{ui:Tr AuthenticationIsManagedByTheOfficialCLI}" TextWrapping="Wrap" Opacity="0.75" Margin="0,0,0,6"/>
-<TextBlock x:Name="TokenLabel" FontSize="11" Opacity="0.85" TextWrapping="Wrap" Margin="0,3,0,0" ToolTip="{ui:Tr RemainingCodexQuotaAndUsageDetails}" ToolTipService.ShowDuration="3000"/>
    <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="92"/></Grid.ColumnDefinitions><ComboBox x:Name="ModelBox" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr SelectTheModelToUse}" DisplayMemberPath="Label" SelectionChanged="Model_Changed" Margin="0,0,6,0"/><ComboBox x:Name="EffortBox" Grid.Column="1" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr ChooseTheReasoningDepthHigherLevelsMayTake}"/></Grid>
    <WrapPanel Margin="0,0,0,6">
     <ComboBox x:Name="ModeBox" SelectedIndex="0" Width="72" Margin="0,0,6,0" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr AgentExecutesPlanPlansAndAutoAsksQuestions}"><ComboBoxItem Content="{ui:Tr Agent}"/><ComboBoxItem Content="{ui:Tr Plan}"/><ComboBoxItem Content="{ui:Tr Auto}"/></ComboBox>
@@ -125,5 +124,14 @@
    <TextBox x:Name="PromptBox" Grid.Row="1" MinHeight="30" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" PreviewKeyDown="Prompt_KeyDown" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr ComposerKeyboardHint}"/>
    <StackPanel Grid.Row="2"><WrapPanel Margin="0,6,0,0"><WrapPanel x:Name="AttachButtons"><Button Content="{ui:Tr Selection}" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr AttachTheSelectedEditorText}" Click="Selection_Click"/><Button Content="{ui:Tr Errors}" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr AttachVisualStudioErrorsAndWarnings}" Click="Diagnostics_Click"/><Button Content="{ui:Tr Attach}" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr ChooseAFileToAttachToThePrompt}" Click="Attach_Click"/><Button Content="{ui:Tr ClearAttachments}" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr RemoveAllAttachmentsFromTheNextMessage}" Click="ClearAttachments_Click"/></WrapPanel><Button x:Name="StopButton" Content="{ui:Tr Stop}" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr StopTheCurrentTurn}" Click="Stop_Click" IsEnabled="False"/><Button x:Name="SendButton" Content="{ui:Tr Send}" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr SendThePromptAndAttachmentsOrAddInstructions}" Click="Send_Click" IsEnabled="False"/></WrapPanel><TextBlock x:Name="StatusLabel" Text="{ui:Tr ReadyNoConnectionStarted}" TextWrapping="Wrap" Opacity="0.8" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr ConnectionAndActivityStatus}"/></StackPanel>
   </Grid>
+  <DockPanel x:Name="UsageFooter" Grid.Row="5" Margin="0,3,0,0" LastChildFill="True">
+   <WrapPanel DockPanel.Dock="Right" VerticalAlignment="Top">
+    <Button x:Name="UsageRefreshButton" Content="{ui:Tr Refresh}" FontSize="11" Padding="4,2" Click="UsageRefresh_Click" ToolTip="{ui:Tr RefreshAndShowRemainingQuotas}"/>
+    <Button x:Name="UsagePortalButton" Content="{ui:Tr UsagePortal}" FontSize="11" Padding="4,2" Click="UsagePortal_Click" ToolTip="{ui:Tr UsagePortalHint}"/>
+   </WrapPanel>
+   <StackPanel><TextBlock x:Name="TokenLabel" FontSize="11" Opacity="0.85" TextWrapping="Wrap" ToolTip="{ui:Tr RemainingCodexQuotaAndUsageDetails}" ToolTipService.ShowDuration="3000"/>
+    <TextBlock x:Name="ProviderUsageLabel" FontSize="11" Opacity="0.85" TextWrapping="Wrap" ToolTipService.ShowDuration="3000"/>
+   </StackPanel>
+  </DockPanel>
  </Grid>
 </UserControl>

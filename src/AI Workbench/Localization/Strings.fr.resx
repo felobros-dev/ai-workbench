@@ -389,4 +389,13 @@
   <data name="RememberedAccess" xml:space="preserve"><value>Abonnement</value></data>
   <data name="ProbeModel" xml:space="preserve"><value>Tester le modèle</value></data>
   <data name="ProbeHint" xml:space="preserve"><value>Envoie un court message de test qui utilise le quota ou le crédit API du compte sélectionné.</value></data>
+  <data name="UsagePortal" xml:space="preserve"><value>Utilisation / portail</value></data>
+  <data name="UsagePortalHint" xml:space="preserve"><value>Ouvrir le portail d’utilisation ou le guide officiel des quotas du fournisseur sélectionné. Connectez-vous avec le même compte.</value></data>
+  <data name="UsageInPortal" xml:space="preserve"><value>Utilisation : consultez le portail du fournisseur.</value></data>
+  <data name="UsageInTerminal" xml:space="preserve"><value>Utilisation : /usage dans le terminal ou portail du fournisseur.</value></data>
+  <data name="LocalQuotaUnavailable" xml:space="preserve"><value>Serveur local/LAN : l’API standard ne fournit pas les quotas du compte.</value></data>
+  <data name="UsageNotLoaded" xml:space="preserve"><value>Solde du compte : cliquez sur Actualiser.</value></data>
+  <data name="AvailableBalance" xml:space="preserve"><value>Solde disponible : </value></data>
+  <data name="AccountUsageRefreshing" xml:space="preserve"><value>Utilisation du compte : actualisation…</value></data>
+  <data name="AccountUsageUnavailable" xml:space="preserve"><value>Utilisation du compte indisponible. Consultez le portail du fournisseur.</value></data>
 </root>

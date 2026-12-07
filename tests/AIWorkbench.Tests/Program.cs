@@ -31,6 +31,7 @@ internal static class Program
             await Test("Sparse quota updates stay isolated by limit id", QuotaUpdates);
             await Test("Full quota snapshots clear obsolete data", QuotaSnapshots);
             await Test("Provider routing, tools and reviewed workspace edits", ProviderChecks.Run);
+            await Test("Provider balances, currency, errors and usage portal isolation", ProviderChecks.BalancesAsync);
             if (args.Contains("--smoke"))
             {
                 await Test("Real Codex stdio handshake in isolated home", () => Smoke(false));

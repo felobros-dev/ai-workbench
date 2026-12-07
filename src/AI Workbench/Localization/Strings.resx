@@ -389,4 +389,13 @@
   <data name="RememberedAccess" xml:space="preserve"><value>Subscription</value></data>
   <data name="ProbeModel" xml:space="preserve"><value>Test model</value></data>
   <data name="ProbeHint" xml:space="preserve"><value>Send a short test prompt. This uses the selected account’s quota or API credits.</value></data>
+  <data name="UsagePortal" xml:space="preserve"><value>Usage / portal</value></data>
+  <data name="UsagePortalHint" xml:space="preserve"><value>Open the selected provider's usage portal or official quota guide. Sign in with the matching account.</value></data>
+  <data name="UsageInPortal" xml:space="preserve"><value>Usage: check the provider portal.</value></data>
+  <data name="UsageInTerminal" xml:space="preserve"><value>Usage: /usage in the terminal or the provider portal.</value></data>
+  <data name="LocalQuotaUnavailable" xml:space="preserve"><value>Local/LAN server: the standard API does not expose account quotas.</value></data>
+  <data name="UsageNotLoaded" xml:space="preserve"><value>Account balance: select Refresh.</value></data>
+  <data name="AvailableBalance" xml:space="preserve"><value>Available balance: </value></data>
+  <data name="AccountUsageRefreshing" xml:space="preserve"><value>Account usage: refreshing…</value></data>
+  <data name="AccountUsageUnavailable" xml:space="preserve"><value>Account usage unavailable. Check the provider portal.</value></data>
 </root>

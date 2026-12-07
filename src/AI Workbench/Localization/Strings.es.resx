@@ -389,4 +389,13 @@
   <data name="RememberedAccess" xml:space="preserve"><value>Suscripción</value></data>
   <data name="ProbeModel" xml:space="preserve"><value>Probar modelo</value></data>
   <data name="ProbeHint" xml:space="preserve"><value>Envía un breve mensaje de prueba. Utiliza la cuota o el saldo API de la cuenta seleccionada.</value></data>
+  <data name="UsagePortal" xml:space="preserve"><value>Consumo / portal</value></data>
+  <data name="UsagePortalHint" xml:space="preserve"><value>Abre el portal de consumo o la guía oficial de cuotas del proveedor seleccionado. Inicia sesión con la misma cuenta.</value></data>
+  <data name="UsageInPortal" xml:space="preserve"><value>Consumo: consulta el portal del proveedor.</value></data>
+  <data name="UsageInTerminal" xml:space="preserve"><value>Consumo: /usage en el terminal o portal del proveedor.</value></data>
+  <data name="LocalQuotaUnavailable" xml:space="preserve"><value>Servidor local/LAN: la API estándar no expone cuotas de cuenta.</value></data>
+  <data name="UsageNotLoaded" xml:space="preserve"><value>Saldo de la cuenta: pulsa Actualizar.</value></data>
+  <data name="AvailableBalance" xml:space="preserve"><value>Saldo disponible: </value></data>
+  <data name="AccountUsageRefreshing" xml:space="preserve"><value>Consumo de la cuenta: actualizando…</value></data>
+  <data name="AccountUsageUnavailable" xml:space="preserve"><value>Consumo de la cuenta no disponible. Consulta el portal del proveedor.</value></data>
 </root>

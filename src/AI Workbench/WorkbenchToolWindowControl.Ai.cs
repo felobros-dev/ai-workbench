@@ -263,6 +263,7 @@ public partial class WorkbenchToolWindowControl
             AiPanel.Visibility = Visibility.Collapsed;
             StatusLabel.Text = UiText.Get("AISettingsSaved");
             UpdateControls();
+            StartBalanceRefresh();
             if (Providers.Terminal(next) && ClaudeHost.Content == null) _ = RunAsync(StartTerminalAsync);
             if (next == AiService.Codex && (process == null || process.Rpc.IsClosed))
                 _ = RunAsync(ConnectAsync);
@@ -364,6 +365,7 @@ public partial class WorkbenchToolWindowControl
         var codex = service == AiService.Codex;
         var web = Providers.Terminal(service);
         var model = codex ? (ModelBox.SelectedItem as Choice)?.Id ?? preferences.Model : Profile(service).Model;
+        ConfigureUsageFooter(service);
         AiSummary.Text = ServiceNames[(int)service] + (model.Length == 0 ? "" : " · " + model);
         var ready = codex ? subscriptionAccount && process != null && !process.Rpc.IsClosed && ModelBox.SelectedItem != null
             : service == AiService.ClaudeWeb ? claudeAuthenticated && activeTerminal?.IsRunning == true : !web && ApiIsVerified(service, Profile(service));
@@ -432,6 +434,7 @@ public partial class WorkbenchToolWindowControl
         finally {
             ReplyPending.Visibility = Visibility.Collapsed;
             inferenceRequest = null;
+            if (!disposed) _ = RefreshProviderUsageAsync();
         }
     }
 }

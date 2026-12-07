@@ -63,11 +63,15 @@ public partial class WorkbenchToolWindowControl : UserControl, IDisposable
         }));
         ChatList.ItemsSource = entries; HistoryList.ItemsSource = history;
         InitializePreferences();
-        usageTimer = new DispatcherTimer(TimeSpan.FromMinutes(2), DispatcherPriority.Background, (_, _) => _ = ReadRateLimitsAsync(), Dispatcher);
+        usageTimer = new DispatcherTimer(TimeSpan.FromMinutes(2), DispatcherPriority.Background, (_, _) => _ = RefreshProviderUsageAsync(), Dispatcher);
         usageTimer.Stop();
         ResetAccountUsage(UiText.Get("SubscriptionQuotaConnectCodex"));
         InitializeAi();
-        Loaded += (_, _) => { if (!disposed && Providers.Terminal(preferences.Service) && ClaudeHost.Content == null) _ = RunAsync(StartTerminalAsync); };
+        Loaded += (_, _) => {
+            if (disposed) return;
+            if (Providers.Terminal(preferences.Service) && ClaudeHost.Content == null) _ = RunAsync(StartTerminalAsync);
+            StartBalanceRefresh();
+        };
         AddEntry(UiText.Get("Welcome"), UiText.Get("OpenAIToSelectAProviderAndModel"));
     }
     private async Task RunAsync(Func<Task> action)
@@ -370,7 +374,7 @@ public partial class WorkbenchToolWindowControl : UserControl, IDisposable
     public void Dispose()
     {
         if (disposed) return;
-        disposed = true; claudeLoginProcess?.Dispose(); claudeLoginProcess = null; StopClaude(); inferenceRequest?.Cancel(); CloseConnection();
+        disposed = true; CancelBalanceRead(); claudeLoginProcess?.Dispose(); claudeLoginProcess = null; StopClaude(); inferenceRequest?.Cancel(); CloseConnection();
     }
     internal sealed class Choice
     {

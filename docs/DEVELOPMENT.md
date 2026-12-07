@@ -87,6 +87,20 @@ Use GitHub Issues for sanitized bug reports and feature requests. Support and re
 
 **Save**, or clicking **AI** again, activates the profile and collapses the settings. Switching provider or settings starts a fresh conversation. The plugin does not automatically switch providers or billing methods after a failure.
 
+## Usage and account balance
+
+The usage footer remains below the chat buttons when the AI settings are collapsed. It follows the saved, active provider rather than an unsaved selection in the AI panel.
+
+- Codex subscription access reads account rate limits through the official app-server protocol, including remaining percentages and reset details.
+- DeepSeek API reads the available balance using the documented [user balance endpoint](https://api-docs.deepseek.com/api/get-user-balance/).
+- Kimi API reads the documented [account balance endpoint](https://platform.kimi.ai/docs/api/balance). The international and China endpoints use their respective credentials, portals, and currencies. Kimi Code subscription usage is separate and opens its own console.
+- Claude Code offers its official usage page. Other cloud integrations open their usage portal, account console, or official quota guide. Terminal integrations also provide their own `/usage` command. These links do not grant the plugin access to the account's browser session.
+- Local/LAN servers are identified as having no standard account-quota endpoint. The plugin does not estimate remaining credit from token counts.
+
+Supported balances refresh when the panel loads, the profile is saved, a chat request completes, and every two minutes. **Refresh** performs a read-only quota or balance request without sending an inference prompt. Failures are shown as unavailable, with details in the tooltip; they do not disconnect the chat. Switching profiles cancels the previous balance read and prevents a late result from overwriting the active provider's status.
+
+Balance integrations have automated contract tests. Live testing with DeepSeek or Kimi accounts is still pending. The plugin does not request additional organization-wide administrative credentials to obtain usage for other providers.
+
 ## File access and privacy
 
 Prompts, attached content, and file content read by the model are sent to the configured service. Provider terms, subscription entitlements, and charges apply.

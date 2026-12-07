@@ -34,6 +34,7 @@ internal static class RegressionChecks
         PreferencesChecks.Run();
         SessionHeader(control);
         Usage(control);
+        UsageFooter(control);
         Questions(control);
         var ai = (Button)control.FindName("AiButton");
         ai.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
@@ -368,6 +369,31 @@ internal static class RegressionChecks
             promptRow.Height = initial;
         }
         finally { chat.ItemsSource = original; }
+    }
+
+    private static void UsageFooter(WorkbenchToolWindowControl control)
+    {
+        var footer = (DockPanel)control.FindName("UsageFooter");
+        var label = (TextBlock)control.FindName("TokenLabel");
+        var provider = (TextBlock)control.FindName("ProviderUsageLabel");
+        var refresh = (Button)control.FindName("UsageRefreshButton");
+        var portal = (Button)control.FindName("UsagePortalButton");
+        var panel = (ScrollViewer)control.FindName("AiPanel");
+        var prompt = (Grid)control.FindName("PromptArea");
+        panel.Visibility = Visibility.Collapsed;
+        Check(footer.Parent == prompt.Parent && Grid.GetRow(footer) > Grid.GetRow(prompt) && !label.IsDescendantOf(panel),
+            "Usage must stay below the bottom buttons outside the collapsible AI panel.");
+        foreach (var service in Enum.GetValues(typeof(AiService)).Cast<AiService>()) {
+            Invoke(control, "ConfigureUsageFooter", service);
+            Check((label.Visibility == Visibility.Visible) == (service == AiService.Codex), "Codex quota leaked to another provider.");
+            Check((provider.Visibility == Visibility.Visible) == (service != AiService.Codex), "Provider usage label missing.");
+            Check((refresh.Visibility == Visibility.Visible) == (service == AiService.Codex || service == AiService.DeepSeek || service == AiService.KimiApi),
+                "Refresh must only be offered for supported quota APIs.");
+            Check((portal.Visibility == Visibility.Visible) == (service != AiService.Codex && service != AiService.Compatible),
+                "Usage portal must follow the selected provider.");
+        }
+        Invoke(control, "ConfigureUsageFooter", AiService.Codex);
+        Console.WriteLine("PASS bottom usage footer outside AI settings, provider isolation, balance refresh and official portal visibility.");
     }
 
     private static void Usage(WorkbenchToolWindowControl control)

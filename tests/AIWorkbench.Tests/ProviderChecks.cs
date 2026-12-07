@@ -40,6 +40,78 @@ internal static class ProviderChecks
         } finally { dir.Delete(true); }
     }
 
+    internal static async Task BalancesAsync()
+    {
+        foreach (var culture in new[] { "en-US", "it-IT" }) {
+            var before = System.Globalization.CultureInfo.CurrentCulture;
+            try {
+                System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.GetCultureInfo(culture);
+                foreach (var sample in new[] {
+                    (AiService.DeepSeek, "https://api.deepseek.com", "user/balance", "{'is_available':true,'balance_infos':[{'currency':'USD','total_balance':'12.34567'}]}", "USD"),
+                    (AiService.KimiApi, "https://api.moonshot.ai/v1", "users/me/balance", "{'code':0,'status':true,'data':{'available_balance':12.34567,'cash_balance':-3,'voucher_balance':99}}", "USD"),
+                    (AiService.KimiApi, "https://api.moonshot.cn/v1", "users/me/balance", "{'code':0,'status':true,'data':{'available_balance':12.34567}}", "CNY")
+                }) {
+                    var profile = InferenceProfile.Default(sample.Item1);
+                    profile.Endpoint = sample.Item2;
+                    var calls = 0;
+                    using var http = new HttpClient(new ContractHandler(req => {
+                        if (req.Method != HttpMethod.Get || req.RequestUri!.AbsoluteUri != sample.Item2 + "/" + sample.Item3 ||
+                            req.Headers.Authorization?.ToString() != "Bearer balance-secret" || req.Content != null)
+                            throw new Exception("Balance requests must only read the selected provider with its own key.");
+                        calls++;
+                        return Task.FromResult(sample.Item4);
+                    }));
+                    var text = await new InferenceClient(sample.Item1, profile, http, "balance-secret").BalanceAsync(default);
+                    if (text != AIWorkbench.UiText.Get("AvailableBalance") + 12.34567m.ToString("0.########") + " " + sample.Item5 || calls != 1)
+                        throw new Exception("Wrong available balance, currency or culture.");
+                }
+            } finally { System.Globalization.CultureInfo.CurrentCulture = before; }
+        }
+        foreach (var sample in new[] {
+            (AiService.DeepSeek, "{'balance_infos':[]}"),
+            (AiService.DeepSeek, "{'balance_infos':[{'currency':'USD'}]}"),
+            (AiService.DeepSeek, "{'balance_infos':[{'currency':'USD','total_balance':'NaN'}]}"),
+            (AiService.KimiApi, "{'code':1,'status':false,'data':{'available_balance':100}}"),
+            (AiService.KimiApi, "{'code':0,'data':{}}"),
+            (AiService.KimiApi, "{'data':{'available_balance':100}}")
+        }) {
+            using var http = new HttpClient(new FixedResponse(sample.Item2, HttpStatusCode.OK));
+            try {
+                await new InferenceClient(sample.Item1, InferenceProfile.Default(sample.Item1), http, "balance-secret").BalanceAsync(default);
+                throw new Exception("Invalid balance must not be shown as zero or as a successful quota.");
+            } catch (InvalidOperationException) { }
+        }
+        using (var http = new HttpClient(new FixedResponse("{'balance_infos':[{'currency':'USD','total_balance':'0'},{'currency':'CNY','total_balance':'-2'}]}", HttpStatusCode.OK))) {
+            var text = await new InferenceClient(AiService.DeepSeek, InferenceProfile.Default(AiService.DeepSeek), http, "balance-secret").BalanceAsync(default);
+            if (!text.Contains("0 USD") || !text.Contains("-2 CNY")) throw new Exception("Zero, negative balances or separate currencies were lost.");
+        }
+        using (var http = new HttpClient(new FixedResponse("{'error':{'message':'balance-secret'}}", HttpStatusCode.Unauthorized))) {
+            try {
+                await new InferenceClient(AiService.DeepSeek, InferenceProfile.Default(AiService.DeepSeek), http, "balance-secret").BalanceAsync(default);
+                throw new Exception("Authentication failure ignored.");
+            } catch (HttpRequestException ex) { if (ex.Message.Contains("balance-secret")) throw new Exception("Balance error leaked the API key."); }
+        }
+        foreach (var service in Enum.GetValues<AiService>()) {
+            var url = Providers.UsageUrl(service, InferenceProfile.Default(service).Endpoint);
+            if (service != AiService.Codex && service != AiService.Compatible && !url.StartsWith("https://"))
+                throw new Exception("Missing official usage portal for " + service);
+            if (!Providers.HasBalanceApi(service) && !Providers.Terminal(service) && service != AiService.Codex) {
+                using var http = new HttpClient(new ContractHandler(_ => throw new Exception("Unsupported quota lookup sent a request.")));
+                var profile = InferenceProfile.Default(service);
+                if (Providers.IsAzure(service)) profile.Endpoint = "https://test.openai.azure.com/";
+                if (service == AiService.AzureEntra) {
+                    profile.TenantId = "00000000-0000-0000-0000-000000000001";
+                    profile.ClientId = "00000000-0000-0000-0000-000000000002";
+                }
+                try { await new InferenceClient(service, profile, http, "balance-secret").BalanceAsync(default); throw new Exception("Unsupported quota accepted."); }
+                catch (InvalidOperationException) { }
+            }
+        }
+        if (!Providers.UsageUrl(AiService.KimiApi, "https://api.moonshot.cn/v1").Contains("platform.kimi.com") ||
+            Providers.UsageUrl(AiService.KimiApi, "https://api.moonshot.ai/v1").Contains("platform.kimi.com"))
+            throw new Exception("Regional Kimi balances must use the matching portal.");
+    }
+
     private static async Task HostedProvidersAsync()
     {
         const string gemini = "https://generativelanguage.googleapis.com/v1beta";

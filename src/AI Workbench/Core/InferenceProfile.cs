@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
@@ -144,6 +145,30 @@ internal sealed class InferenceClient
             }
             return json ?? throw new InvalidOperationException(UiText.Get("InferenceInvalidJson") + " (" + status + ")");
         }
+    }
+
+    public async Task<string> BalanceAsync(CancellationToken token)
+    {
+        if (!Providers.HasBalanceApi(service)) throw new InvalidOperationException(UiText.Get("UsageInPortal"));
+        var result = await RequestAsync(service == AiService.DeepSeek ? "user/balance" : "users/me/balance", null, token).ConfigureAwait(false);
+        string Amount(JToken? value, string currency) {
+            if (value is not JValue || value.Type != JTokenType.Float && value.Type != JTokenType.Integer && value.Type != JTokenType.String ||
+                !decimal.TryParse(value.Type == JTokenType.String ? (string?)value : value.ToString(Formatting.None), NumberStyles.AllowLeadingSign | NumberStyles.AllowDecimalPoint | NumberStyles.AllowExponent,
+                    CultureInfo.InvariantCulture, out var amount) || string.IsNullOrWhiteSpace(currency))
+                throw new InvalidOperationException(UiText.Get("QuotaDataUnavailable"));
+            return amount.ToString("0.########", CultureInfo.CurrentCulture) + " " + currency;
+        }
+        if (service == AiService.KimiApi) {
+            if (result["code"]?.Type != JTokenType.Integer || (int?)result["code"] != 0 ||
+                result["status"]?.Type == JTokenType.Boolean && (bool?)result["status"] == false)
+                throw new InvalidOperationException(UiText.Get("QuotaDataUnavailable"));
+            var balance = Amount((result["data"] as JObject)?["available_balance"], root.Host == "api.moonshot.cn" ? "CNY" : "USD");
+            return UiText.Get("AvailableBalance") + balance;
+        }
+        if (result["balance_infos"] is not JArray rows || rows.Count == 0)
+            throw new InvalidOperationException(UiText.Get("QuotaDataUnavailable"));
+        var balances = rows.Select(row => Amount((row as JObject)?["total_balance"], (string?)(row as JObject)?["currency"] ?? "")).ToArray();
+        return UiText.Get("AvailableBalance") + string.Join(" · ", balances);
     }
 
     public async Task<string[]> ModelsAsync(CancellationToken token)

@@ -389,4 +389,13 @@
   <data name="RememberedAccess" xml:space="preserve"><value>Abbonamento</value></data>
   <data name="ProbeModel" xml:space="preserve"><value>Prova modello</value></data>
   <data name="ProbeHint" xml:space="preserve"><value>Invia un breve messaggio di prova. Usa la quota o il credito API dell’account selezionato.</value></data>
+  <data name="UsagePortal" xml:space="preserve"><value>Consumi / portale</value></data>
+  <data name="UsagePortalHint" xml:space="preserve"><value>Apri il portale dei consumi o la guida ufficiale alle quote del fornitore selezionato. Accedi con lo stesso account.</value></data>
+  <data name="UsageInPortal" xml:space="preserve"><value>Consumi: consulta il portale del fornitore.</value></data>
+  <data name="UsageInTerminal" xml:space="preserve"><value>Consumi: /usage nel terminale o portale del fornitore.</value></data>
+  <data name="LocalQuotaUnavailable" xml:space="preserve"><value>Server locale/LAN: l’API standard non espone quote account.</value></data>
+  <data name="UsageNotLoaded" xml:space="preserve"><value>Saldo account: premi Aggiorna.</value></data>
+  <data name="AvailableBalance" xml:space="preserve"><value>Saldo disponibile: </value></data>
+  <data name="AccountUsageRefreshing" xml:space="preserve"><value>Consumi account: aggiornamento…</value></data>
+  <data name="AccountUsageUnavailable" xml:space="preserve"><value>Consumi account non disponibili. Consulta il portale del fornitore.</value></data>
 </root>

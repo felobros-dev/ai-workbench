@@ -60,6 +60,19 @@ internal static class Providers
         new[] { AiService.Azure, AiService.AzureEntra }
     };
     internal static Provider Get(AiService service) => definitions[service];
+    internal static bool HasBalanceApi(AiService service) => service == AiService.DeepSeek || service == AiService.KimiApi;
+    internal static string UsageUrl(AiService service, string endpoint) => service switch {
+        AiService.Codex => "",
+        AiService.ClaudeWeb => "https://claude.ai/settings/usage",
+        AiService.AnthropicApi => "https://platform.claude.com/spending/api-usage",
+        AiService.KimiApi => endpoint.TrimEnd('/').Equals("https://api.moonshot.cn/v1", StringComparison.OrdinalIgnoreCase)
+            ? "https://platform.kimi.com/console/fee-detail" : "https://platform.kimi.ai/console/fee-detail",
+        AiService.Gemini => "https://aistudio.google.com/usage",
+        AiService.GrokBuild => "https://grok.com/dashboard/usage",
+        AiService.Antigravity => "https://antigravity.google/docs/cli/commands/usage/",
+        AiService.Azure or AiService.AzureEntra => "https://portal.azure.com/",
+        _ => Get(service).ConsoleUrl
+    };
     internal static bool OfficialCli(AiService service) => service == AiService.GrokBuild || service == AiService.Antigravity;
     internal static bool Terminal(AiService service) => OfficialCli(service) || service == AiService.ClaudeWeb;
     internal static bool IsAzure(AiService service) => service == AiService.Azure || service == AiService.AzureEntra;

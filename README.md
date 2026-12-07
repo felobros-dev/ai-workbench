@@ -17,6 +17,8 @@ Developed using **Visual Studio Code™**. Tested with **Visual Studio™ 2026 o
 
 Tools, streaming, session history, usage reporting, and file-editing workflows depend on the selected integration. API conversations are currently temporary.
 
+Account usage stays at the bottom of the panel. Codex shows remaining subscription quotas; DeepSeek and Kimi API can show the available balance. Other cloud integrations provide access to the provider's usage portal or official quota guide. Local/LAN servers have no standard account-quota endpoint.
+
 ## Installation
 
 1. Download `AIWorkbench-0.3.14.vsix` from **Releases**. The beta package is unsigned.
