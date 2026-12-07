@@ -50,6 +50,8 @@ Manual testing by the maintainer has covered the following integrations.
 
 Automated tests cover settings, protocol handling, simulated provider responses, reviewed file edits, and the localized interface. They provide additional checks for integrations awaiting live-account testing.
 
+The new Claude Code quota collector has automated tests and an isolated CLI initialization check; verification of its quota display with a live subscription is still pending.
+
 This is a **beta**. Please validate your chosen provider with your own account before relying on it, and report compatibility issues through GitHub Issues.
 
 ## File access and privacy
@@ -74,6 +76,6 @@ This project is independently maintained by felobros and is not affiliated with,
 
 Copyright (c) 2026 felobros. Released under the [MIT License](LICENSE), which permits personal and commercial use, modification, and redistribution subject to its terms. The software is provided as is, without warranty, subject to the MIT License and applicable law. Third-party components retain their own licenses. Access to external services remains subject to each provider's terms.
 
-Dependency licenses, trademark notices, and image attribution are listed in [third-party notices](THIRD-PARTY-NOTICES.txt).
+Dependency licenses and trademark notices are listed in [third-party notices](THIRD-PARTY-NOTICES.txt).
 
 Support is provided as the maintainer's time permits. For bug reports, include the plugin version, Visual Studio™ version, provider, and sanitized reproduction steps.
