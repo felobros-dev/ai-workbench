@@ -1,0 +1,43 @@
+name: Bug report
+description: Report a reproducible problem with AI Workbench.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Remove API keys, account details, private prompts, internal server addresses, and personal paths before posting. Include sanitized logs only.
+  - type: input
+    id: version
+    attributes:
+      label: AI Workbench version
+    validations:
+      required: true
+  - type: input
+    id: visual-studio
+    attributes:
+      label: Visual Studio version and Windows architecture
+    validations:
+      required: true
+  - type: input
+    id: provider
+    attributes:
+      label: Provider, authentication method, and model
+  - type: input
+    id: cli
+    attributes:
+      label: Official CLI version, if applicable
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Sanitized error details

@@ -1,0 +1,27 @@
+# IDE and local settings
+.vs/
+.vscode/
+.svn/
+.agents/
+.publication/
+GITHUB/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+# Build and test outputs
+**/bin/
+**/obj/
+artifacts/
+TestResults/
+*.pdb
+*.log
+# Credentials and private settings
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.key
+auth.json
+credentials.json

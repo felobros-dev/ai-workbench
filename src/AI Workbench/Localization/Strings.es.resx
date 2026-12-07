@@ -1,0 +1,392 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="AccessToSolutionFiles" xml:space="preserve"><value>Acceso a los archivos de la solución</value></data>
+  <data name="AccountAndProfileUsedByTheCodexCLI" xml:space="preserve"><value>Cuenta y perfil utilizados por la CLI de Codex.</value></data>
+  <data name="AccountConfigured" xml:space="preserve"><value>cuenta configurada</value></data>
+  <data name="AccountQuotas" xml:space="preserve"><value>Cuotas de la cuenta</value></data>
+  <data name="AddInstructions" xml:space="preserve"><value>Añadir instrucciones</value></data>
+  <data name="AdditionalCredits" xml:space="preserve"><value>Créditos adicionales: </value></data>
+  <data name="AdditionalPermissions" xml:space="preserve"><value>&#10;Permisos adicionales:&#10;</value></data>
+  <data name="ADriveRootCannotBeTheWorkspace" xml:space="preserve"><value>La raíz de una unidad no puede ser el espacio de trabajo.</value></data>
+  <data name="Agent" xml:space="preserve"><value>Agente</value></data>
+  <data name="AgentActivity" xml:space="preserve"><value> - Actividad del agente: </value></data>
+  <data name="AgentExecutesPlanPlansAndAutoAsksQuestions" xml:space="preserve"><value>Agente ejecuta, Plan planifica y Auto pregunta cuando hace falta respetando los permisos.</value></data>
+  <data name="AgentMode" xml:space="preserve"><value>Modo Agente.</value></data>
+  <data name="AI" xml:space="preserve"><value>AI</value></data>
+  <data name="AISettingsSaved" xml:space="preserve"><value>Configuración de IA guardada.</value></data>
+  <data name="AllowCodexToRunCommandsEditOutsideThe" xml:space="preserve"><value>¿Permitir a Codex ejecutar comandos, editar fuera del espacio de trabajo y acceder a la red? Estos permisos reducen las protecciones y se recordarán tras reiniciar Visual Studio.</value></data>
+  <data name="AllowEditsWithinTheWorkspaceSandbox" xml:space="preserve"><value>Permite cambios dentro del entorno aislado del espacio de trabajo.</value></data>
+  <data name="AllowOnce" xml:space="preserve"><value>Permitir una vez</value></data>
+  <data name="AllowOperationsOutsideSandboxRestrictions" xml:space="preserve"><value>Permite operaciones sin las restricciones del entorno aislado.</value></data>
+  <data name="AllowReadingFilesWithoutEditingThem" xml:space="preserve"><value>Permite leer archivos sin modificarlos.</value></data>
+  <data name="AnswerEveryQuestionOrSelectSkip" xml:space="preserve"><value>Responde a todas las preguntas o selecciona Omitir.</value></data>
+  <data name="AnthropicWorkspaceOptional" xml:space="preserve"><value>Espacio de trabajo de Anthropic (opcional)</value></data>
+  <data name="APIBaseURL" xml:space="preserve"><value>URL base de la API</value></data>
+  <data name="APIKeyVariableMissing" xml:space="preserve"><value>Falta la variable de la clave API: </value></data>
+  <data name="Apply" xml:space="preserve"><value>Aplicar</value></data>
+  <data name="Archive" xml:space="preserve"><value>Archivar</value></data>
+  <data name="Archived" xml:space="preserve"><value>Archivadas</value></data>
+  <data name="ArchiveTheSelectedSession" xml:space="preserve"><value>Archiva la sesión seleccionada.</value></data>
+  <data name="Attach" xml:space="preserve"><value>Adjuntar</value></data>
+  <data name="AttachFilesOrImages" xml:space="preserve"><value>Adjuntar archivos o imágenes</value></data>
+  <data name="AttachTheSelectedEditorText" xml:space="preserve"><value>Adjunta el texto seleccionado en el editor.</value></data>
+  <data name="AttachVisualStudioErrorsAndWarnings" xml:space="preserve"><value>Adjunta errores y advertencias de Visual Studio.</value></data>
+  <data name="ATurnIsAlreadyRunning" xml:space="preserve"><value>Ya hay un turno en curso.</value></data>
+  <data name="AuthenticationIsManagedByTheOfficialCLI" xml:space="preserve"><value>La autenticación se gestiona mediante la CLI oficial.</value></data>
+  <data name="Auto" xml:space="preserve"><value>Auto</value></data>
+  <data name="AutoModeInteractiveQuestionsWhenNeeded" xml:space="preserve"><value>Modo Auto: preguntas interactivas cuando sea necesario.</value></data>
+  <data name="AutoRequiresACLISupportingInteractiveQuestionsIn" xml:space="preserve"><value>Auto requiere una CLI compatible con preguntas interactivas en modo Agente (versión verificada: 0.159.2). Actualiza Codex o selecciona Agente/Plan. No se envió la solicitud.</value></data>
+  <data name="BackendError" xml:space="preserve"><value>Error del servicio.</value></data>
+  <data name="BuildingProject" xml:space="preserve"><value>Compilando proyecto</value></data>
+  <data name="Changes" xml:space="preserve"><value>Cambios</value></data>
+  <data name="ChangeTheNameOfTheCurrentSession" xml:space="preserve"><value>Cambia el nombre de la sesión actual.</value></data>
+  <data name="Chat" xml:space="preserve"><value>Chat</value></data>
+  <data name="ChatOnly" xml:space="preserve"><value>Solo chat</value></data>
+  <data name="ChooseAFileToAttachToThePrompt" xml:space="preserve"><value>Elige un archivo para adjuntar a la solicitud.</value></data>
+  <data name="ChooseReadOnlyWorkspaceEditingOrFullAccess" xml:space="preserve"><value>Elige solo lectura, edición del espacio de trabajo o acceso completo. Auto respeta la opción guardada.</value></data>
+  <data name="ChooseTheReasoningDepthHigherLevelsMayTake" xml:space="preserve"><value>Elige la profundidad del razonamiento. Los niveles altos pueden requerir más tiempo y tokens.</value></data>
+  <data name="ClaudeCodeCatalogUnavailable" xml:space="preserve"><value>Catálogo de Claude Code no disponible.</value></data>
+  <data name="ClearAttachments" xml:space="preserve"><value>Quitar adjuntos</value></data>
+  <data name="CodexApprovalsAndQuestions" xml:space="preserve"><value>Aprobaciones y preguntas de Codex.</value></data>
+  <data name="CodexCLINotFoundInstallTheOfficialCLI" xml:space="preserve"><value>No se encontró la CLI de Codex. Instala la CLI oficial y reinicia Visual Studio o indica su ruta en las opciones de AI Workbench.</value></data>
+  <data name="CodexConnected" xml:space="preserve"><value>Codex conectado · </value></data>
+  <data name="CodexConnectionClosed" xml:space="preserve"><value>Conexión de Codex cerrada.</value></data>
+  <data name="CodexConnectionClosedReconnectThePanel" xml:space="preserve"><value>Conexión de Codex cerrada. Vuelve a conectar el panel.</value></data>
+  <data name="CodexError" xml:space="preserve"><value>Error de Codex</value></data>
+  <data name="CodexExePath" xml:space="preserve"><value>Ruta de codex.exe</value></data>
+  <data name="CodexHEADCurrentFile" xml:space="preserve"><value>Codex · HEAD / archivo actual</value></data>
+  <data name="CodexIsWorking" xml:space="preserve"><value>Codex está trabajando…</value></data>
+  <data name="CodexNeedsYourInput" xml:space="preserve"><value>Codex necesita tu intervención</value></data>
+  <data name="CodexWarning" xml:space="preserve"><value>Aviso de Codex</value></data>
+  <data name="Command" xml:space="preserve"><value>&#10;Comando: </value></data>
+  <data name="Compact" xml:space="preserve"><value>Compactar</value></data>
+  <data name="CompactingConversation" xml:space="preserve"><value>Compactando la conversación.</value></data>
+  <data name="CompactionRequested" xml:space="preserve"><value>Compactación solicitada.</value></data>
+  <data name="CompareTheFileWithGitHEAD" xml:space="preserve"><value>Compara el archivo con la versión HEAD de Git.</value></data>
+  <data name="CompareWithHEAD" xml:space="preserve"><value>Comparar con HEAD</value></data>
+  <data name="CompareWithHEADIncludingChangesMadeBeforeThe" xml:space="preserve"><value>Comparar con HEAD, incluidos los cambios anteriores a la tarea</value></data>
+  <data name="ComparingChanges" xml:space="preserve"><value>Comparando cambios</value></data>
+  <data name="Completed" xml:space="preserve"><value>Completado.</value></data>
+  <data name="CompletedImageInspection" xml:space="preserve"><value>Completado - Inspección de imagen: </value></data>
+  <data name="CompletedLabel" xml:space="preserve"><value>Completado</value></data>
+  <data name="CompletedToolResult" xml:space="preserve"><value>Completado - Resultado de herramienta: </value></data>
+  <data name="CompleteSignInInYourBrowser" xml:space="preserve"><value>Completa el acceso en el navegador.</value></data>
+  <data name="ConfigTomlDoesNotExistYetCreateIt" xml:space="preserve"><value>config.toml aún no existe. Créalo con las herramientas oficiales de Codex.</value></data>
+  <data name="ConfiguredMCPServers" xml:space="preserve"><value>Servidores MCP configurados</value></data>
+  <data name="ConfigureTheWindowsSandboxForCodex" xml:space="preserve"><value>Configura el entorno aislado de Windows para Codex.</value></data>
+  <data name="Confirm" xml:space="preserve"><value>Confirmar</value></data>
+  <data name="Connect" xml:space="preserve"><value>Conectar</value></data>
+  <data name="ConnectionAndActivityStatus" xml:space="preserve"><value>Estado de la conexión y de la actividad.</value></data>
+  <data name="ConnectOrReconnectCodexToTheOpenSolution" xml:space="preserve"><value>Conecta o vuelve a conectar Codex a la solución abierta.</value></data>
+  <data name="ContentTruncated" xml:space="preserve"><value>&#10;[contenido truncado]</value></data>
+  <data name="Context" xml:space="preserve"><value>Contexto</value></data>
+  <data name="CouldNotDisplayCodexEvent" xml:space="preserve"><value>No se pudo mostrar el evento de Codex: </value></data>
+  <data name="CouldNotStartClaudeCode" xml:space="preserve"><value>No se pudo iniciar Claude Code.</value></data>
+  <data name="CreatingFile" xml:space="preserve"><value>Creando archivo</value></data>
+  <data name="CurrentTurnChangesInDiffFormat" xml:space="preserve"><value>Cambios del turno actual en formato diff.</value></data>
+  <data name="D" xml:space="preserve"><value> d</value></data>
+  <data name="DateUnavailable" xml:space="preserve"><value>Fecha no disponible</value></data>
+  <data name="Decline" xml:space="preserve"><value>Rechazar</value></data>
+  <data name="Declined" xml:space="preserve"><value>Rechazado</value></data>
+  <data name="Delete" xml:space="preserve"><value>Eliminar</value></data>
+  <data name="DeleteCodexSession" xml:space="preserve"><value>Eliminar sesión de Codex</value></data>
+  <data name="DeleteTheSelectedSession" xml:space="preserve"><value>Elimina la sesión seleccionada.</value></data>
+  <data name="DeletingFile" xml:space="preserve"><value>Eliminando archivo</value></data>
+  <data name="Directory" xml:space="preserve"><value>&#10;Carpeta: </value></data>
+  <data name="DirectoryPermission" xml:space="preserve"><value>&#10;Permiso de carpeta: </value></data>
+  <data name="Discard" xml:space="preserve"><value>Descartar</value></data>
+  <data name="DragToResizeTheChatAndPromptUse" xml:space="preserve"><value>Arrastra para ajustar la altura del chat y la entrada. Usa las flechas cuando el separador tenga el foco.</value></data>
+  <data name="EditApplied" xml:space="preserve"><value>Cambio aplicado</value></data>
+  <data name="EditingFile" xml:space="preserve"><value>Editando archivo</value></data>
+  <data name="EditsWithApproval" xml:space="preserve"><value>Cambios con aprobación</value></data>
+  <data name="EditWorkspace" xml:space="preserve"><value>Editar espacio de trabajo</value></data>
+  <data name="EnterAPositiveOutputTokenLimit" xml:space="preserve"><value>Especifica un número positivo de tokens de salida.</value></data>
+  <data name="ComposerKeyboardHint" xml:space="preserve"><value>Intro envía el mensaje. Mayús+Intro inserta una nueva línea.</value></data>
+  <data name="EnterASessionID" xml:space="preserve"><value>Introduce un ID de sesión.</value></data>
+  <data name="EnterAValidJSONObjectThatMatchesThe" xml:space="preserve"><value>Introduce un objeto JSON válido que cumpla el esquema.</value></data>
+  <data name="EnterTheAPIBaseURLIncludingPortAnd" xml:space="preserve"><value>Introduce la URL base con el puerto y /v1 si corresponde. Para enviar credenciales usa HTTPS, localhost o una dirección IP privada.</value></data>
+  <data name="EnvironmentVariableHoldingTheAPIKey" xml:space="preserve"><value>Variable de entorno que contiene la clave API</value></data>
+  <data name="Error" xml:space="preserve"><value>Error</value></data>
+  <data name="Errors" xml:space="preserve"><value>Errores</value></data>
+  <data name="Event" xml:space="preserve"><value>Evento</value></data>
+  <data name="Exit" xml:space="preserve"><value>&#10;Salida: </value></data>
+  <data name="ExpandAllActivityDetailsIncludingNewOnesTurn" xml:space="preserve"><value>Expande los detalles de todas las actividades, incluidas las nuevas. Desactiva para contraerlos. Razonamiento controla los resúmenes.</value></data>
+  <data name="ExpandForCommandOrWebSearchDetails" xml:space="preserve"><value>Abre para ver detalles del comando o de la búsqueda web.</value></data>
+  <data name="ExplainThisCodeAndHighlightPotentialProblems" xml:space="preserve"><value>Explica este código y señala posibles problemas.</value></data>
+  <data name="ExtensionOptions" xml:space="preserve"><value>Opciones de la extensión</value></data>
+  <data name="Failed" xml:space="preserve"><value>Fallido</value></data>
+  <data name="FailedLabel" xml:space="preserve"><value>Fallido - </value></data>
+  <data name="FallbackDirectory" xml:space="preserve"><value>Carpeta alternativa</value></data>
+  <data name="Fast" xml:space="preserve"><value>Rápido</value></data>
+  <data name="FastUnavailableForThisModelYourPreferenceIs" xml:space="preserve"><value>Modo rápido no disponible para este modelo. Se conserva la preferencia.</value></data>
+  <data name="FileAttachedByUser" xml:space="preserve"><value>Archivo adjunto del usuario: </value></data>
+  <data name="FileChanged" xml:space="preserve"><value>El archivo ha cambiado.</value></data>
+  <data name="FileChangedRequestANewProposal" xml:space="preserve"><value>El archivo ha cambiado. Solicita otra propuesta.</value></data>
+  <data name="FilesSelectionAndDiagnosticsAttachedToTheNext" xml:space="preserve"><value>Archivos, selección y diagnósticos adjuntos al siguiente mensaje.</value></data>
+  <data name="FileTooLarge" xml:space="preserve"><value>Archivo demasiado grande.</value></data>
+  <data name="FindingOnPage" xml:space="preserve"><value>Buscar en la página: </value></data>
+  <data name="Fork" xml:space="preserve"><value>Bifurcar</value></data>
+  <data name="FullAccess" xml:space="preserve"><value>Acceso completo</value></data>
+  <data name="GitComparison" xml:space="preserve"><value>Comparación Git: </value></data>
+  <data name="GitFileStatus" xml:space="preserve"><value>Estado de archivos Git</value></data>
+  <data name="GitHistory" xml:space="preserve"><value>Historial de Git</value></data>
+  <data name="GitIsNotResponding" xml:space="preserve"><value>Git no responde.</value></data>
+  <data name="GitUnavailable" xml:space="preserve"><value>Git no disponible.</value></data>
+  <data name="History" xml:space="preserve"><value>Historial</value></data>
+  <data name="IDEServicesUnavailable" xml:space="preserve"><value>Servicios del IDE no disponibles.</value></data>
+  <data name="ImageGeneration" xml:space="preserve"><value> - Generación de imagen</value></data>
+  <data name="InspectChangesAndCompareFiles" xml:space="preserve"><value>Consulta los cambios y compara archivos.</value></data>
+  <data name="InstallClaudeCodeForWindowsFirst" xml:space="preserve"><value>Instala primero Claude Code para Windows.</value></data>
+  <data name="InterfaceLanguage" xml:space="preserve"><value>Idioma de la interfaz</value></data>
+  <data name="Interrupted" xml:space="preserve"><value>Interrumpido.</value></data>
+  <data name="InvalidCatalogPagination" xml:space="preserve"><value>Paginación del catálogo no válida.</value></data>
+  <data name="InvalidModelCatalog" xml:space="preserve"><value>Catálogo de modelos no válido.</value></data>
+  <data name="LeaveEmptyToSearchPATHAndTheOfficial" xml:space="preserve"><value>Deja en blanco para buscar en PATH y en la instalación oficial de npm. Usa un ejecutable local de confianza.</value></data>
+  <data name="LinksAreNotAllowed" xml:space="preserve"><value>No se permiten enlaces.</value></data>
+  <data name="ListingFiles" xml:space="preserve"><value>Enumerando archivos</value></data>
+  <data name="LoadAndShowSessionHistory" xml:space="preserve"><value>Carga y muestra el historial de sesiones.</value></data>
+  <data name="LoadMoreSessions" xml:space="preserve"><value>Carga más sesiones.</value></data>
+  <data name="MatchVisualStudio" xml:space="preserve"><value>Igual que Visual Studio</value></data>
+  <data name="MaximumOutputTokens" xml:space="preserve"><value>Máximo de tokens de respuesta</value></data>
+  <data name="MCPTool" xml:space="preserve"><value> - Herramienta MCP: </value></data>
+  <data name="MissingSessionID" xml:space="preserve"><value>Falta el ID de sesión.</value></data>
+  <data name="Model" xml:space="preserve"><value>Modelo</value></data>
+  <data name="ModelLabel" xml:space="preserve"><value>&#10;Modelo: </value></data>
+  <data name="ModelsAvailable" xml:space="preserve"><value> modelos disponibles.</value></data>
+  <data name="More" xml:space="preserve"><value>Más</value></data>
+  <data name="MoreAvailable" xml:space="preserve"><value> · Hay más disponibles.</value></data>
+  <data name="MoreLabel" xml:space="preserve"><value> más)</value></data>
+  <data name="MoreOptions" xml:space="preserve"><value>⋯</value></data>
+  <data name="NetworkAccess" xml:space="preserve"><value>&#10;Acceso a la red: </value></data>
+  <data name="New" xml:space="preserve"><value>Nueva</value></data>
+  <data name="NewChat" xml:space="preserve"><value>Nuevo chat</value></data>
+  <data name="NewChatLabel" xml:space="preserve"><value>Nuevo chat.</value></data>
+  <data name="NewChatReady" xml:space="preserve"><value>Nuevo chat listo.</value></data>
+  <data name="NewSession" xml:space="preserve"><value>Nueva sesión</value></data>
+  <data name="NoResponseFromCodexTo" xml:space="preserve"><value>Codex no respondió a </value></data>
+  <data name="NoSignInURLReturned" xml:space="preserve"><value>No se recibió una URL de acceso.</value></data>
+  <data name="OpenAFileInTheEditor" xml:space="preserve"><value>Abre un archivo en el editor.</value></data>
+  <data name="OpenAICompatibleEndpoint" xml:space="preserve"><value>Endpoint compatible con OpenAI</value></data>
+  <data name="OpenAIToSelectAProviderAndModel" xml:space="preserve"><value>Abre AI para elegir el proveedor y el modelo. Con Codex, conecta la solución abierta. La CLI oficial gestiona el acceso a ChatGPT y el historial.&#10;&#10;Elige **Editar espacio de trabajo** para permitir cambios. Usa **Selección** o **Adjuntar** para añadir contexto.</value></data>
+  <data name="OpenASolutionOrFolderOrSetAn" xml:space="preserve"><value>Abre una solución o carpeta, o configura un directorio de trabajo existente.</value></data>
+  <data name="OpenASolutionThenSelectConnect" xml:space="preserve"><value>Abre una solución y selecciona Conectar.</value></data>
+  <data name="OpenChangesToApplyOrDiscard" xml:space="preserve"><value> — abre Cambios para aplicar o descartar.</value></data>
+  <data name="OpenCodexConfigToml" xml:space="preserve"><value>Abrir config.toml de Codex</value></data>
+  <data name="OpenFile" xml:space="preserve"><value>Abrir archivo</value></data>
+  <data name="OpeningPage" xml:space="preserve"><value>Abriendo página: </value></data>
+  <data name="OpenTheCodexConfigTomlFile" xml:space="preserve"><value>Abre el archivo config.toml de Codex.</value></data>
+  <data name="OpenTheExtensionOptions" xml:space="preserve"><value>Abre las opciones de la extensión.</value></data>
+  <data name="OpenTheSpecifiedFileInVisualStudio" xml:space="preserve"><value>Abre el archivo indicado en Visual Studio.</value></data>
+  <data name="Ops" xml:space="preserve"><value>Operaciones</value></data>
+  <data name="OtherAnswer" xml:space="preserve"><value>Otra respuesta</value></data>
+  <data name="OutOfDate" xml:space="preserve"><value> (sin actualizar)</value></data>
+  <data name="PanelLanguageAfterRestartingVisualStudio" xml:space="preserve"><value>Idioma del panel tras reiniciar Visual Studio.</value></data>
+  <data name="PathOrFormatNotAllowed" xml:space="preserve"><value>Ruta o formato no permitido.</value></data>
+  <data name="PathRelativeToSolution" xml:space="preserve"><value>Ruta relativa a la solución</value></data>
+  <data name="PathUnsupportedForGitComparison" xml:space="preserve"><value>Ruta no compatible con la comparación Git.</value></data>
+  <data name="PermanentlyDeleteThisSessionAndItsDescendants" xml:space="preserve"><value>¿Eliminar permanentemente esta sesión y sus sesiones derivadas?&#10;&#10;</value></data>
+  <data name="Permissions" xml:space="preserve"><value>&#10;Permisos: </value></data>
+  <data name="PermissionsRequestedForThisTurn" xml:space="preserve"><value>&#10;Permisos solicitados para este turno:&#10;</value></data>
+  <data name="PersonalLimit" xml:space="preserve"><value>Límite personal: </value></data>
+  <data name="Plan" xml:space="preserve"><value>Plan</value></data>
+  <data name="PlanLabel" xml:space="preserve"><value>Plan</value></data>
+  <data name="PlanMode" xml:space="preserve"><value>Modo Plan.</value></data>
+  <data name="PreferencesNotSaved" xml:space="preserve"><value>Preferencias no guardadas: </value></data>
+  <data name="PrimaryWindow" xml:space="preserve"><value>Periodo principal</value></data>
+  <data name="ProposalAwaitingApproval" xml:space="preserve"><value>Propuesta pendiente de aprobación.</value></data>
+  <data name="ProposedEdit" xml:space="preserve"><value>Cambio propuesto</value></data>
+  <data name="ProposedPlan" xml:space="preserve"><value>Plan propuesto</value></data>
+  <data name="ProviderAndSignIn" xml:space="preserve"><value>Proveedor y acceso</value></data>
+  <data name="Quota" xml:space="preserve"><value>Cuota </value></data>
+  <data name="QuotaDataUnavailable" xml:space="preserve"><value>Datos de cuota no disponibles.</value></data>
+  <data name="ReadingFiles" xml:space="preserve"><value>Leyendo archivos</value></data>
+  <data name="ReadOnly" xml:space="preserve"><value>Solo lectura</value></data>
+  <data name="ReadTheConversation" xml:space="preserve"><value>Lee la conversación.</value></data>
+  <data name="ReadTheFileBeforeProposingAnEdit" xml:space="preserve"><value>Lee el archivo antes de proponer un cambio.</value></data>
+  <data name="ReadyNoConnectionStarted" xml:space="preserve"><value>Listo. Sin conexión activa.</value></data>
+  <data name="ReasoningSummary" xml:space="preserve"><value>Resumen del razonamiento</value></data>
+  <data name="Reconnect" xml:space="preserve"><value>Volver a conectar</value></data>
+  <data name="Refresh" xml:space="preserve"><value>Actualizar</value></data>
+  <data name="RefreshAndShowRemainingQuotas" xml:space="preserve"><value>Actualiza y muestra las cuotas restantes.</value></data>
+  <data name="RefreshFailedRetryFromAccountQuotasAutomaticRetry" xml:space="preserve"><value>&#10;Error al actualizar. Reintenta desde Cuotas de la cuenta. Reintento automático cada dos minutos.</value></data>
+  <data name="Remaining" xml:space="preserve"><value> restante · </value></data>
+  <data name="RemainingCodexQuotaAndUsageDetails" xml:space="preserve"><value>Cuota restante de Codex y detalles de uso.</value></data>
+  <data name="RemainingSubscriptionPercentages" xml:space="preserve"><value>. Porcentajes restantes de la suscripción.</value></data>
+  <data name="RemoteStateMayHaveChangedReconnectBeforeRetrying" xml:space="preserve"><value>. El estado remoto puede haber cambiado. Conecta de nuevo antes de reintentar.</value></data>
+  <data name="RemoveAllAttachmentsFromTheNextMessage" xml:space="preserve"><value>Quita todos los adjuntos del siguiente mensaje.</value></data>
+  <data name="Rename" xml:space="preserve"><value>Renombrar</value></data>
+  <data name="RenameCurrentSession" xml:space="preserve"><value>Renombrar la sesión actual</value></data>
+  <data name="RenameSession" xml:space="preserve"><value>Renombrar sesión</value></data>
+  <data name="RenameTheSelectedSession" xml:space="preserve"><value>Cambia el nombre de la sesión seleccionada.</value></data>
+  <data name="RequestInterrupted" xml:space="preserve"><value>Solicitud interrumpida.</value></data>
+  <data name="Resets" xml:space="preserve"><value> (reinicio: </value></data>
+  <data name="ResetUnavailable" xml:space="preserve"><value> (reinicio no disponible)</value></data>
+  <data name="Restore" xml:space="preserve"><value>Restaurar</value></data>
+  <data name="RestoreTheArchivedSession" xml:space="preserve"><value>Restaura la sesión archivada.</value></data>
+  <data name="RestoringDependencies" xml:space="preserve"><value>Restaurando dependencias</value></data>
+  <data name="Resume" xml:space="preserve"><value>Reanudar</value></data>
+  <data name="ResumeAndManageSavedConversations" xml:space="preserve"><value>Reanuda y gestiona las conversaciones guardadas.</value></data>
+  <data name="ResumeByID" xml:space="preserve"><value>Reanudar por ID</value></data>
+  <data name="ResumeTheSelectedSession" xml:space="preserve"><value>Reanuda la sesión seleccionada.</value></data>
+  <data name="ResumeTheSessionWithThisID" xml:space="preserve"><value>Reanuda la sesión con este ID.</value></data>
+  <data name="RetrieveAndSelectAValidClaudeModel" xml:space="preserve"><value>Obtén y selecciona un modelo Claude válido.</value></data>
+  <data name="RetrieveModels" xml:space="preserve"><value>Obtener modelos</value></data>
+  <data name="Review" xml:space="preserve"><value>Revisar</value></data>
+  <data name="ReviewUncommittedChanges" xml:space="preserve"><value>Revisar los cambios sin confirmar.</value></data>
+  <data name="Running" xml:space="preserve"><value>En curso</value></data>
+  <data name="RunningCommand" xml:space="preserve"><value>Ejecutando comando</value></data>
+  <data name="RunningExecutingCommand" xml:space="preserve"><value>En curso - Ejecutando comando</value></data>
+  <data name="RunningTests" xml:space="preserve"><value>Ejecutando pruebas</value></data>
+  <data name="SandboxConfigured" xml:space="preserve"><value>Entorno aislado configurado.</value></data>
+  <data name="SandboxSetupStarted" xml:space="preserve"><value>Configuración del entorno aislado iniciada.</value></data>
+  <data name="Save" xml:space="preserve"><value>Guardar</value></data>
+  <data name="SavePendingEditsInTheEditorFirst" xml:space="preserve"><value>Guarda primero los cambios pendientes en el editor.</value></data>
+  <data name="SaveYourEditorChangesFirst" xml:space="preserve"><value>Guarda primero los cambios del editor: </value></data>
+  <data name="ScrollToReadTheConversationSelectTextTo" xml:space="preserve"><value>Desplázate para leer y selecciona texto para copiarlo.</value></data>
+  <data name="SearchingFiles" xml:space="preserve"><value>Buscando en archivos</value></data>
+  <data name="SecondaryWindow" xml:space="preserve"><value>Periodo secundario</value></data>
+  <data name="SelectAModel" xml:space="preserve"><value>Selecciona un modelo.</value></data>
+  <data name="SelectAnExistingWorkspaceFile" xml:space="preserve"><value>Selecciona un archivo existente del espacio de trabajo.</value></data>
+  <data name="SelectASessionDoubleClickToResumeIt" xml:space="preserve"><value>Selecciona una sesión. Haz doble clic para reanudarla.</value></data>
+  <data name="SelectConnect" xml:space="preserve"><value>Selecciona Conectar.</value></data>
+  <data name="Selection" xml:space="preserve"><value>Selección</value></data>
+  <data name="SelectOrEnterAModel" xml:space="preserve"><value>Elige o introduce un modelo.</value></data>
+  <data name="SelectTheModelToUse" xml:space="preserve"><value>Selecciona el modelo que quieres usar.</value></data>
+  <data name="Send" xml:space="preserve"><value>Enviar</value></data>
+  <data name="SendThePromptAndAttachmentsOrAddInstructions" xml:space="preserve"><value>Envía la solicitud y los adjuntos o añade instrucciones durante una tarea.</value></data>
+  <data name="Session" xml:space="preserve"><value>&#10;Sesión: </value></data>
+  <data name="SessionIDToResumeIncludingVSCodeOr" xml:space="preserve"><value>ID de sesión para reanudar, incluidas las de VS Code o CLI</value></data>
+  <data name="SessionLabel" xml:space="preserve"><value>Sesión: </value></data>
+  <data name="SessionRenamed" xml:space="preserve"><value>Sesión renombrada.</value></data>
+  <data name="Sessions" xml:space="preserve"><value>Sesiones</value></data>
+  <data name="SessionsInWorkspace" xml:space="preserve"><value> sesiones en el espacio de trabajo</value></data>
+  <data name="SetTheCodexExePathInToolsOptions" xml:space="preserve"><value>Indica la ruta de codex.exe en Herramientas &gt; Opciones &gt; AI Workbench.</value></data>
+  <data name="SettingsAndTools" xml:space="preserve"><value>Configuración y herramientas</value></data>
+  <data name="SetUpTheWindowsSandboxManagedByThe" xml:space="preserve"><value>¿Configurar el entorno aislado de Windows gestionado por la CLI oficial?</value></data>
+  <data name="SetUpWindowsSandbox" xml:space="preserve"><value>Configurar el entorno aislado de Windows</value></data>
+  <data name="ShowArchivedSessions" xml:space="preserve"><value>Muestra las sesiones archivadas.</value></data>
+  <data name="ShowAvailableSkillsAndMCPServers" xml:space="preserve"><value>Muestra los skills y servidores MCP disponibles.</value></data>
+  <data name="ShowReasoningSummariesFromCodexThisDoesNot" xml:space="preserve"><value>Muestra resúmenes del razonamiento. No cambia la profundidad ni el consumo de tokens.</value></data>
+  <data name="SignedInReconnectToRefreshModels" xml:space="preserve"><value>Sesión iniciada. Vuelve a conectar para actualizar los modelos.</value></data>
+  <data name="SignedOutSignInWithChatGPT" xml:space="preserve"><value>Sesión cerrada · Iniciar sesión con ChatGPT</value></data>
+  <data name="SignInFailed" xml:space="preserve"><value>Error al iniciar sesión: </value></data>
+  <data name="SignInToChatGPTThroughTheOfficialCodex" xml:space="preserve"><value>Inicia sesión en ChatGPT con la CLI oficial de Codex.</value></data>
+  <data name="SignInWithChatGPT" xml:space="preserve"><value>Iniciar sesión con ChatGPT</value></data>
+  <data name="SignInWithChatGPTInTheAIPanel" xml:space="preserve"><value>Inicia sesión con ChatGPT en el panel AI antes de enviar.</value></data>
+  <data name="SignInWithClaude" xml:space="preserve"><value>Iniciar sesión con Claude</value></data>
+  <data name="SignInWithClaudeAndSelectYourSubscription" xml:space="preserve"><value>Inicia sesión con Claude y selecciona tu suscripción.</value></data>
+  <data name="SignOutOfCodex" xml:space="preserve"><value>Cerrar sesión en Codex</value></data>
+  <data name="SignOutOfTheAccountSharedWithCodex" xml:space="preserve"><value>¿Cerrar la sesión de la cuenta compartida con la CLI de Codex y otras integraciones locales?</value></data>
+  <data name="SignOutOfYourCodexAccount" xml:space="preserve"><value>Cierra la sesión de tu cuenta de Codex.</value></data>
+  <data name="SkillsAndMCPServers" xml:space="preserve"><value>Skills y servidores MCP</value></data>
+  <data name="SkillsInvokeWithName" xml:space="preserve"><value>Skills · invocar con $nombre</value></data>
+  <data name="Skip" xml:space="preserve"><value>Omitir</value></data>
+  <data name="SpecifyTheEnvironmentVariableContainingTheAPIKey" xml:space="preserve"><value>Indica la variable de entorno que contiene la clave API.</value></data>
+  <data name="StartACodeReview" xml:space="preserve"><value>Inicia una revisión del código.</value></data>
+  <data name="StartANewConversation" xml:space="preserve"><value>Inicia una conversación nueva.</value></data>
+  <data name="StartANewConversationFromTheCurrentSession" xml:space="preserve"><value>Crea una conversación a partir de la sesión actual.</value></data>
+  <data name="StartingCodex" xml:space="preserve"><value>Iniciando Codex…</value></data>
+  <data name="Status" xml:space="preserve"><value>Estado</value></data>
+  <data name="Stop" xml:space="preserve"><value>Detener</value></data>
+  <data name="StopTheCurrentTurn" xml:space="preserve"><value>Detiene el turno actual.</value></data>
+  <data name="StopTheTaskBeforeReconnecting" xml:space="preserve"><value>Detén la tarea antes de volver a conectar.</value></data>
+  <data name="SubmitAnswers" xml:space="preserve"><value>Enviar respuestas</value></data>
+  <data name="SubscriptionQuotaConnectCodex" xml:space="preserve"><value>Cuota de suscripción: conecta Codex.</value></data>
+  <data name="SubscriptionQuotaDisconnected" xml:space="preserve"><value>Cuota de suscripción: sin conexión.</value></data>
+  <data name="SubscriptionQuotaRefreshing" xml:space="preserve"><value>Cuota de suscripción: actualizando…</value></data>
+  <data name="SubscriptionQuotaSignInWithChatGPT" xml:space="preserve"><value>Cuota de suscripción: inicia sesión con ChatGPT.</value></data>
+  <data name="SubscriptionQuotaUnavailable" xml:space="preserve"><value>Cuota de suscripción no disponible.</value></data>
+  <data name="SubscriptionQuotaUnavailableForThisAccount" xml:space="preserve"><value>Cuota de suscripción no disponible para esta cuenta.</value></data>
+  <data name="SubscriptionUsage" xml:space="preserve"><value>Consumo de la suscripción</value></data>
+  <data name="SummarizeTheContextToMakeRoomForMore" xml:space="preserve"><value>Resume el contexto para dejar espacio a más mensajes.</value></data>
+  <data name="TaskError" xml:space="preserve"><value>Error de tarea</value></data>
+  <data name="TaskFailed" xml:space="preserve"><value>La tarea ha fallado.</value></data>
+  <data name="TheActiveSolutionChanged" xml:space="preserve"><value>La solución activa ha cambiado.</value></data>
+  <data name="TheCodexProcessExited" xml:space="preserve"><value>El proceso de Codex ha terminado.</value></data>
+  <data name="TheEditMustIdentifyExactlyOneExistingBlock" xml:space="preserve"><value>El cambio debe identificar un único bloque existente.</value></data>
+  <data name="TheFileMustExistInTheCurrentSolution" xml:space="preserve"><value>El archivo debe existir en la solución actual.</value></data>
+  <data name="TheModelReturnedNoText" xml:space="preserve"><value>El modelo no devolvió texto.</value></data>
+  <data name="TheSolutionChangedReconnectToUseTheNew" xml:space="preserve"><value>La solución ha cambiado. Vuelve a conectar para usar el nuevo espacio de trabajo.</value></data>
+  <data name="Think" xml:space="preserve"><value>Razonamiento</value></data>
+  <data name="ThisChatSupportsTextAttachmentsRemoveImagesBefore" xml:space="preserve"><value>Este chat admite adjuntos de texto. Quita las imágenes antes de enviar.</value></data>
+  <data name="ThisSessionBelongsToAnotherWorkspaceOpenIts" xml:space="preserve"><value>Esta sesión pertenece a otro espacio de trabajo. Abre su solución antes de reanudarla.</value></data>
+  <data name="Tool" xml:space="preserve"><value> - Herramienta: </value></data>
+  <data name="ToolError" xml:space="preserve"><value>Error de herramienta: </value></data>
+  <data name="ToolNotAllowed" xml:space="preserve"><value>Herramienta no permitida.</value></data>
+  <data name="ToolOperationLimitReachedForThisRequest" xml:space="preserve"><value>Se alcanzó el límite de operaciones para esta solicitud.</value></data>
+  <data name="ToolRequestNotAllowed" xml:space="preserve"><value>Solicitud de herramienta no permitida.</value></data>
+  <data name="TurnChanges" xml:space="preserve"><value>Cambios del turno</value></data>
+  <data name="TurnFinished" xml:space="preserve"><value>Turno terminado.</value></data>
+  <data name="UnableToStartCodex" xml:space="preserve"><value>No se pudo iniciar Codex.</value></data>
+  <data name="Unavailable" xml:space="preserve"><value>no disponible</value></data>
+  <data name="UnexpectedAuthenticationURLRunCodexLoginInA" xml:space="preserve"><value>URL de autenticación inesperada. Usa codex login en una terminal.</value></data>
+  <data name="Unlimited" xml:space="preserve"><value>sin límite</value></data>
+  <data name="UnnamedSession" xml:space="preserve"><value>Sesión sin nombre</value></data>
+  <data name="UnsupportedBinaryFormat" xml:space="preserve"><value>Formato binario no compatible.</value></data>
+  <data name="UnsupportedClaudeCodePath" xml:space="preserve"><value>Ruta de Claude Code no compatible.</value></data>
+  <data name="UnsupportedServerRequest" xml:space="preserve"><value>Solicitud del servidor no compatible.</value></data>
+  <data name="UpdatedAt" xml:space="preserve"><value>&#10;Actualizado a las </value></data>
+  <data name="UsedWhenNoSolutionOrFolderIsOpen" xml:space="preserve"><value>Se usa cuando no hay ninguna solución o carpeta abierta en Visual Studio.</value></data>
+  <data name="UseFastProcessing" xml:space="preserve"><value>Usar el modo rápido.</value></data>
+  <data name="UseFastProcessingWhenTheModelSupportsIt" xml:space="preserve"><value>Usa el modo rápido si el modelo lo admite.</value></data>
+  <data name="VisualStudioComparisonServiceUnavailable" xml:space="preserve"><value>Servicio de comparación de Visual Studio no disponible.</value></data>
+  <data name="WaitForTheTaskToFinishOrSelect" xml:space="preserve"><value>Espera a que termine la tarea o selecciona Detener.</value></data>
+  <data name="Waiting" xml:space="preserve"><value> - Espera: </value></data>
+  <data name="WaitingFor" xml:space="preserve"><value>Esperando a </value></data>
+  <data name="WaitingForYourAnswer" xml:space="preserve"><value>Esperando tu respuesta.</value></data>
+  <data name="WebSearch" xml:space="preserve"><value>Búsqueda web</value></data>
+  <data name="Welcome" xml:space="preserve"><value>Bienvenido</value></data>
+  <data name="Workspace" xml:space="preserve"><value>Espacio de trabajo: </value></data>
+  <data name="You" xml:space="preserve"><value>Tú</value></data>
+  <data name="CreditsAvailable" xml:space="preserve"><value>disponibles</value></data>
+  <data name="AttachmentPlaceholder" xml:space="preserve"><value>[Adjunto]</value></data>
+  <data name="Connected" xml:space="preserve"><value>Conectado</value></data>
+  <data name="Disconnected" xml:space="preserve"><value>Sin conexión</value></data>
+  <data name="CheckingLogin" xml:space="preserve"><value>Verificando…</value></data>
+  <data name="PendingLogin" xml:space="preserve"><value>Esperando el acceso…</value></data>
+  <data name="TerminalFont" xml:space="preserve"><value>Fuente monoespaciada</value></data>
+  <data name="FontPoints" xml:space="preserve"><value>Tamaño (pt)</value></data>
+  <data name="ChatLanguagePreference" xml:space="preserve"><value>Inicia la conversación en español. Si el usuario pide cambiar de idioma, utiliza el idioma solicitado.</value></data>
+  <data name="TerminalExited" xml:space="preserve"><value>La sesión de Claude Code ha terminado.</value></data>
+  <data name="DirectApiKey" xml:space="preserve"><value>Clave API (opcional)</value></data>
+  <data name="MissingApiSecret" xml:space="preserve"><value>La variable de entorno de la clave API está vacía o no existe.</value></data>
+  <data name="ApiAccessDenied" xml:space="preserve"><value>Acceso denegado. Comprueba la clave API y sus permisos.</value></data>
+  <data name="ReenterApiKey" xml:space="preserve"><value>Introduce de nuevo la clave API de este servidor.</value></data>
+  <data name="PasteInApiKey" xml:space="preserve"><value>Pega la clave en el campo Clave API.</value></data>
+  <data name="AwaitingModelReply" xml:space="preserve"><value>Esperando la respuesta del modelo…</value></data>
+  <data name="InferenceTimedOut" xml:space="preserve"><value>Se agotó el tiempo de espera del servidor.</value></data>
+  <data name="InferenceConnectionFailure" xml:space="preserve"><value>Falló la comunicación con el servidor.</value></data>
+  <data name="InferenceServerError" xml:space="preserve"><value>El servidor ha indicado un error.</value></data>
+  <data name="InferenceInvalidJson" xml:space="preserve"><value>El complemento esperaba un objeto JSON en la respuesta.</value></data>
+  <data name="InferenceUnexpectedFormat" xml:space="preserve"><value>Formato de respuesta inesperado. El complemento no pudo leer el mensaje final.</value></data>
+  <data name="InferenceTokenLimit" xml:space="preserve"><value>El servidor alcanzó un límite de generación antes de devolver el texto final.</value></data>
+  <data name="InferenceContextLimit" xml:space="preserve"><value>El servidor indica que se superó la ventana de contexto.</value></data>
+  <data name="InferenceFiltered" xml:space="preserve"><value>El servidor indicó un rechazo o un filtro de contenido.</value></data>
+  <data name="InferenceMissingTool" xml:space="preserve"><value>El servidor indicó una llamada a una herramienta sin proporcionar una llamada utilizable.</value></data>
+  <data name="InferenceReasoningOnly" xml:space="preserve"><value>La respuesta contiene razonamiento, pero el texto final está vacío.</value></data>
+  <data name="InferenceEmptyUnknown" xml:space="preserve"><value>El servidor devolvió un mensaje final vacío sin indicar la causa.</value></data>
+  <data name="AccessMethod" xml:space="preserve"><value>Modalidad de acceso</value></data>
+  <data name="ProviderConsole" xml:space="preserve"><value>Portal del proveedor</value></data>
+  <data name="AgentSignIn" xml:space="preserve"><value>Acceder con el agente oficial</value></data>
+  <data name="DeploymentName" xml:space="preserve"><value>Nombre de la implementación</value></data>
+  <data name="AzureEndpointHint" xml:space="preserve"><value>Introduce la URL HTTPS del recurso de Azure y el nombre exacto de la implementación de Foundry.</value></data>
+  <data name="AzureIdentityHint" xml:space="preserve"><value>Introduce los GUID del inquilino y de la aplicación (cliente). Usa el secreto de una aplicación con acceso a inferencia en Azure OpenAI.</value></data>
+  <data name="ClientSecretLabel" xml:space="preserve"><value>Valor del secreto de cliente</value></data>
+  <data name="ProviderEndpointHint" xml:space="preserve"><value>Selecciona un punto de conexión oficial del plan y la región elegidos.</value></data>
+  <data name="MistralQuotaHint" xml:space="preserve"><value>Las solicitudes usan la cuota de API del plan y luego el saldo prepago si está habilitado en Mistral.</value></data>
+  <data name="QwenRegionHint" xml:space="preserve"><value>Elige un punto de conexión regional o pega la URL del espacio de Model Studio. La clave debe corresponder a esa región.</value></data>
+  <data name="PlanKeyHint" xml:space="preserve"><value>Usa la clave dedicada de esta suscripción. También puedes introducir el ID del modelo que aparece en tu cuenta.</value></data>
+  <data name="AgentHint" xml:space="preserve"><value>Accede con tu suscripción personal mediante la CLI oficial para Windows. Recupera los modelos o introduce un ID. Usa /usage en el terminal para ver la cuota.</value></data>
+  <data name="OfficialAgentMissing" xml:space="preserve"><value>Instala la CLI oficial para Windows desde el portal del proveedor.</value></data>
+  <data name="AgentCatalogFailed" xml:space="preserve"><value>La CLI no proporcionó la lista de modelos. Comprueba el acceso o introduce el ID de tu cuenta.</value></data>
+  <data name="EnterProviderKey" xml:space="preserve"><value>Introduce la credencial o el nombre de su variable de entorno.</value></data>
+  <data name="SecretVariable" xml:space="preserve"><value>O variable de entorno que contiene la credencial</value></data>
+  <data name="LocalFamily" xml:space="preserve"><value>Local / LAN</value></data>
+  <data name="RememberedAccess" xml:space="preserve"><value>Suscripción</value></data>
+  <data name="ProbeModel" xml:space="preserve"><value>Probar modelo</value></data>
+  <data name="ProbeHint" xml:space="preserve"><value>Envía un breve mensaje de prueba. Utiliza la cuota o el saldo API de la cuenta seleccionada.</value></data>
+</root>

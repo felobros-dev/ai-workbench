@@ -1,0 +1,129 @@
+<UserControl x:Class="AIWorkbenchForVisualStudio.WorkbenchToolWindowControl"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:ui="clr-namespace:AIWorkbenchForVisualStudio.Ui"
+ FontFamily="{DynamicResource WorkbenchFont}" FontSize="{DynamicResource WorkbenchFontSize}"
+ Background="#17191D"
+ Foreground="#DCE2EA" MinWidth="300">
+ <UserControl.Resources>
+  <ResourceDictionary><ResourceDictionary.MergedDictionaries>
+   <ResourceDictionary Source="Ui/DarkTheme.xaml"/>
+  </ResourceDictionary.MergedDictionaries></ResourceDictionary>
+ </UserControl.Resources>
+ <Grid Margin="8">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*" MinHeight="80"/><RowDefinition Height="6"/><RowDefinition Height="140" MinHeight="110"/></Grid.RowDefinitions>
+  <StackPanel Grid.Row="0">
+   <DockPanel LastChildFill="True"><Button x:Name="RenameCurrentSessionButton" DockPanel.Dock="Right" Padding="6" AutomationProperties.Name="{ui:Tr RenameCurrentSession}" IsEnabled="False" Click="RenameCurrentSession_Click" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr ChangeTheNameOfTheCurrentSession}"><Path Width="14" Height="14" Stretch="Uniform" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Data="M 0,10 L 0,14 L 4,14 L 12,6 L 8,2 Z M 9,1 L 13,5 L 14,4 C 14.6,3.4 14.6,2.6 14,2 L 12,0 C 11.4,-0.6 10.6,-0.6 10,0 Z"/></Button><TextBlock x:Name="SessionNameLabel" Text="{ui:Tr NewSession}" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,0,8,0" ToolTipService.ShowDuration="3000" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/></DockPanel>
+   <DockPanel><Button x:Name="AiButton" DockPanel.Dock="Left" VerticalAlignment="Center" FontSize="14" Content="{ui:Tr AI}" Click="ToggleAi_Click"/><TextBlock x:Name="AiSummary" VerticalAlignment="Center" FontSize="12" Margin="8,2,0,2" TextWrapping="Wrap" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/></DockPanel>
+   <ScrollViewer x:Name="AiPanel" Visibility="Collapsed" MaxHeight="310" VerticalScrollBarVisibility="Auto"><StackPanel>
+   <TextBlock Text="{ui:Tr ProviderAndSignIn}"/><ComboBox x:Name="ProviderBox" SelectionChanged="Family_Changed"/>
+   <StackPanel x:Name="AccessModePanel"><TextBlock Text="{ui:Tr AccessMethod}"/><ComboBox x:Name="AccessModeBox" DisplayMemberPath="Label" SelectionChanged="Provider_Changed"/></StackPanel>
+   <StackPanel x:Name="ExternalPanel">
+    <TextBlock x:Name="ProviderHint" TextWrapping="Wrap" Margin="0,3"/>
+    <WrapPanel><Button x:Name="ProviderConsole" Content="{ui:Tr ProviderConsole}" Click="ProviderConsole_Click"/>
+     <Button x:Name="AgentLogin" Content="{ui:Tr AgentSignIn}" Click="AgentLogin_Click"/></WrapPanel>
+    <StackPanel x:Name="HttpOptions"><ComboBox x:Name="RegionAddress" SelectionChanged="RegionAddress_Changed"/><TextBlock Text="{ui:Tr APIBaseURL}"/><TextBox x:Name="EndpointBox" TextChanged="Endpoint_Changed"/>
+    <StackPanel x:Name="AzureIdentityPanel"><TextBlock Text="{ui:Tr AzureIdentityHint}" TextWrapping="Wrap"/>
+    <TextBlock Text="Tenant ID"/><TextBox x:Name="AzureTenantBox"/><TextBlock Text="Client ID"/><TextBox x:Name="AzureClientBox"/></StackPanel>
+    <StackPanel x:Name="DirectKeyPanel"><TextBlock x:Name="SecretLabel" Text="{ui:Tr DirectApiKey}"/><PasswordBox x:Name="DirectKeyBox" AutomationProperties.Name="{Binding Text, ElementName=SecretLabel}" PasswordChanged="DirectKey_Changed"/></StackPanel>
+    <TextBlock Text="{ui:Tr SecretVariable}"/><TextBox x:Name="KeyVariableBox"/>
+    <StackPanel x:Name="WorkspaceIdPanel"><TextBlock Text="{ui:Tr AnthropicWorkspaceOptional}"/><TextBox x:Name="ApiWorkspaceBox"/></StackPanel>
+    <TextBlock Text="{ui:Tr MaximumOutputTokens}"/><TextBox x:Name="OutputTokensBox"/><TextBlock Text="{ui:Tr AccessToSolutionFiles}"/><ComboBox x:Name="FileAccessBox"><ComboBoxItem Content="{ui:Tr ChatOnly}"/><ComboBoxItem Content="{ui:Tr ReadOnly}"/><ComboBoxItem Content="{ui:Tr EditsWithApproval}"/></ComboBox></StackPanel>
+    <StackPanel x:Name="ApiModelPanel"><TextBlock x:Name="ProviderModelLabel" Text="{ui:Tr Model}"/><ComboBox x:Name="ExternalModel"/><WrapPanel><Button x:Name="RetrieveModelsButton" Content="{ui:Tr RetrieveModels}" HorizontalAlignment="Left" Click="Retrieve_Click"/>
+     <Button x:Name="ProbeModel" Content="{ui:Tr ProbeModel}" ToolTip="{ui:Tr ProbeHint}" Click="ProbeModel_Click"/></WrapPanel></StackPanel>
+    <StackPanel x:Name="ClaudeOptions">
+     <WrapPanel VerticalAlignment="Center">
+      <Button x:Name="ClaudeLogin" Content="{ui:Tr SignInWithClaude}" Click="ClaudeLogin_Click"/>
+      <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="4,0,10,0">
+       <Ellipse x:Name="ClaudeStatusDot" Width="9" Height="9" Fill="Gray" Margin="0,0,5,0"/>
+       <TextBlock x:Name="ClaudeStatusLabel" Text="{ui:Tr Disconnected}"/>
+      </StackPanel>
+      <Button x:Name="ClaudeUsage" Content="{ui:Tr SubscriptionUsage}" Click="ClaudeUsage_Click"/>
+     </WrapPanel>
+     <WrapPanel>
+      <StackPanel Margin="0,0,8,2"><TextBlock Text="{ui:Tr TerminalFont}"/><ComboBox x:Name="ClaudeFontBox" MinWidth="135" AutomationProperties.Name="{ui:Tr TerminalFont}" SelectionChanged="ClaudeFont_Changed">
+       <ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding}" FontFamily="{Binding}"/></DataTemplate></ComboBox.ItemTemplate>
+      </ComboBox></StackPanel>
+      <StackPanel><TextBlock Text="{ui:Tr FontPoints}"/><ComboBox x:Name="ClaudeSizeBox" SelectionChanged="ClaudeFont_Changed" MinWidth="70" AutomationProperties.Name="{ui:Tr FontPoints}"/></StackPanel>
+     </WrapPanel>
+     <TextBlock x:Name="ClaudeFontSample" Text="Aa Bb · 0O 1Il · 0123456789 · { } [ ]" Margin="0,3" TextWrapping="Wrap"
+                FontFamily="{Binding SelectedItem, ElementName=ClaudeFontBox}"/>
+    </StackPanel>
+   </StackPanel>
+   <StackPanel x:Name="CodexPanel">
+   <TextBlock x:Name="WorkspaceLabel" Text="{ui:Tr OpenASolutionThenSelectConnect}" TextTrimming="CharacterEllipsis" Margin="0,5,0,8" ToolTipService.ShowDuration="3000" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+   <WrapPanel><Button x:Name="ConnectButton" Content="{ui:Tr Connect}" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr ConnectOrReconnectCodexToTheOpenSolution}" Click="Connect_Click"/><Button x:Name="LoginButton" Content="{ui:Tr SignInWithChatGPT}" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr SignInToChatGPTThroughTheOfficialCodex}" Click="Login_Click"/>
+    <Button Content="{ui:Tr MoreOptions}" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr SettingsAndTools}" Click="Menu_Click"><Button.ContextMenu><ContextMenu>
+      <MenuItem Header="{ui:Tr ExtensionOptions}" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr OpenTheExtensionOptions}" Click="Options_Click"/><MenuItem Header="{ui:Tr OpenCodexConfigToml}" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr OpenTheCodexConfigTomlFile}" Click="Config_Click"/><MenuItem Header="{ui:Tr AccountQuotas}" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr RefreshAndShowRemainingQuotas}" Click="Usage_Click"/><MenuItem Header="{ui:Tr SkillsAndMCPServers}" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr ShowAvailableSkillsAndMCPServers}" Click="Capabilities_Click"/><MenuItem Header="{ui:Tr SetUpWindowsSandbox}" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr ConfigureTheWindowsSandboxForCodex}" Click="Sandbox_Click"/><Separator/><MenuItem Header="{ui:Tr SignOutOfCodex}" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr SignOutOfYourCodexAccount}" Click="Logout_Click"/>
+    </ContextMenu></Button.ContextMenu></Button>
+   </WrapPanel>
+   <TextBlock x:Name="AccountLabel" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr AccountAndProfileUsedByTheCodexCLI}" Text="{ui:Tr AuthenticationIsManagedByTheOfficialCLI}" TextWrapping="Wrap" Opacity="0.75" Margin="0,0,0,6"/>
+<TextBlock x:Name="TokenLabel" FontSize="11" Opacity="0.85" TextWrapping="Wrap" Margin="0,3,0,0" ToolTip="{ui:Tr RemainingCodexQuotaAndUsageDetails}" ToolTipService.ShowDuration="3000"/>
+   <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="92"/></Grid.ColumnDefinitions><ComboBox x:Name="ModelBox" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr SelectTheModelToUse}" DisplayMemberPath="Label" SelectionChanged="Model_Changed" Margin="0,0,6,0"/><ComboBox x:Name="EffortBox" Grid.Column="1" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr ChooseTheReasoningDepthHigherLevelsMayTake}"/></Grid>
+   <WrapPanel Margin="0,0,0,6">
+    <ComboBox x:Name="ModeBox" SelectedIndex="0" Width="72" Margin="0,0,6,0" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr AgentExecutesPlanPlansAndAutoAsksQuestions}"><ComboBoxItem Content="{ui:Tr Agent}"/><ComboBoxItem Content="{ui:Tr Plan}"/><ComboBoxItem Content="{ui:Tr Auto}"/></ComboBox>
+    <ComboBox x:Name="PermissionBox" SelectedIndex="0" Width="142" SelectionChanged="Permission_Changed" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr ChooseReadOnlyWorkspaceEditingOrFullAccess}"><ComboBoxItem Content="{ui:Tr ReadOnly}" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr AllowReadingFilesWithoutEditingThem}"/><ComboBoxItem Content="{ui:Tr EditWorkspace}" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr AllowEditsWithinTheWorkspaceSandbox}"/><ComboBoxItem Content="{ui:Tr FullAccess}" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr AllowOperationsOutsideSandboxRestrictions}"/></ComboBox>
+    <StackPanel Orientation="Horizontal" Margin="8,3,0,0"><CheckBox x:Name="FastBox" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr UseFastProcessingWhenTheModelSupportsIt}" Content="{ui:Tr Fast}" IsEnabled="False"/><CheckBox x:Name="ThinkBox" Content="{ui:Tr Think}" Margin="8,0,0,0" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr ShowReasoningSummariesFromCodexThisDoesNot}"/><CheckBox x:Name="OpsBox" Content="{ui:Tr Ops}" Margin="8,0,0,0" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr ExpandAllActivityDetailsIncludingNewOnesTurn}"/></StackPanel>
+   </WrapPanel>
+   </StackPanel>
+   <TextBlock Text="{Binding Text, ElementName=StatusLabel}" TextWrapping="Wrap" Opacity="0.8"/>
+   <Button Content="{ui:Tr Save}" HorizontalAlignment="Right" Click="ToggleAi_Click"/>
+   </StackPanel></ScrollViewer>
+  </StackPanel>
+  <StackPanel Grid.Row="1" x:Name="SessionControls">
+   <WrapPanel x:Name="SessionButtons"><Button Content="{ui:Tr New}" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr StartANewConversation}" Click="NewChat_Click"/><Button Content="{ui:Tr History}" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr LoadAndShowSessionHistory}" Click="History_Click"/><Button Content="{ui:Tr Fork}" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr StartANewConversationFromTheCurrentSession}" Click="Fork_Click"/><Button Content="{ui:Tr Compact}" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr SummarizeTheContextToMakeRoomForMore}" Click="Compact_Click"/><Button Content="{ui:Tr Review}" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr StartACodeReview}" Click="Review_Click"/></WrapPanel>
+    <Button x:Name="ApiNewChat" Content="{ui:Tr NewChat}" HorizontalAlignment="Left" Click="ApiNew_Click"/>
+  </StackPanel>
+  <ContentControl Grid.Row="2" Grid.RowSpan="3" x:Name="ClaudeHost" Visibility="Collapsed"/>
+  <Grid x:Name="ConversationArea" Grid.Row="2"><Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions><TabControl BorderBrush="#343A43" Grid.Row="0" x:Name="Tabs" Background="Transparent" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=UserControl}}">
+   <TabItem Header="{ui:Tr Chat}" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr ReadTheConversation}">
+    <DockPanel>
+     <StackPanel x:Name="ReplyPending" DockPanel.Dock="Bottom" Visibility="Collapsed" Orientation="Horizontal" Margin="8,4">
+      <ProgressBar Width="32" Height="4" Margin="0,0,8,0" VerticalAlignment="Center"
+                   IsIndeterminate="{Binding IsVisible, RelativeSource={RelativeSource Self}}"
+                   AutomationProperties.Name="{ui:Tr AwaitingModelReply}"/>
+      <TextBlock Text="{ui:Tr AwaitingModelReply}" VerticalAlignment="Center"/>
+     </StackPanel>
+     <ListBox x:Name="ChatList" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr ScrollToReadTheConversationSelectTextTo}" Foreground="#DCE2EA" Background="Transparent" BorderThickness="0" HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Auto" ScrollViewer.CanContentScroll="True" VirtualizingPanel.ScrollUnit="Pixel" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling">
+    <ListBox.ItemContainerStyle>
+     <Style TargetType="ListBoxItem">
+      <Setter Property="Margin" Value="0,4,0,8"/>
+      <Setter Property="Template">
+       <Setter.Value>
+        <ControlTemplate TargetType="ListBoxItem">
+         <ContentPresenter HorizontalAlignment="Stretch"/>
+        </ControlTemplate>
+       </Setter.Value>
+      </Setter>
+      <Style.Triggers>
+       <MultiDataTrigger>
+        <MultiDataTrigger.Conditions>
+         <Condition Binding="{Binding IsCommand}" Value="True"/>
+         <Condition Binding="{Binding IsExpanded}" Value="False"/>
+        </MultiDataTrigger.Conditions>
+        <Setter Property="Margin" Value="0,1,0,1"/>
+       </MultiDataTrigger>
+      </Style.Triggers>
+     </Style>
+    </ListBox.ItemContainerStyle>
+    <ListBox.ItemTemplate><DataTemplate><Border x:Name="MessageFrame" Padding="8" BorderThickness="0,0,0,1" BorderBrush="#40888888"><Grid>
+ <StackPanel x:Name="MessageBody"><TextBlock Text="{Binding Title}" FontWeight="SemiBold" Opacity="0.75" Margin="0,0,0,6"/><ui:MarkdownView Text="{Binding Text}" Foreground="#DCE2EA"/></StackPanel>
+ <Expander x:Name="CommandNode" Style="{StaticResource CommandExpander}" Visibility="Collapsed" IsExpanded="{Binding IsExpanded, Mode=TwoWay}" Foreground="#DCE2EA" HorizontalContentAlignment="Stretch" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr ExpandForCommandOrWebSearchDetails}">
+  <Expander.Header><TextBlock Text="{Binding Title}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" FontWeight="SemiBold" ToolTipService.ShowDuration="3000" ToolTip="{Binding Title}"><TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Foreground" Value="#DCE2EA"/><Style.Triggers><DataTrigger Binding="{Binding IsFailed}" Value="True"><Setter Property="Foreground" Value="#FF8080"/></DataTrigger></Style.Triggers></Style></TextBlock.Style></TextBlock></Expander.Header>
+  <ui:MarkdownView Text="{Binding Text}" Foreground="#DCE2EA" Margin="0,8,0,0"/>
+ </Expander>
+</Grid></Border><DataTemplate.Triggers><DataTrigger Binding="{Binding IsCommand}" Value="True"><Setter TargetName="MessageBody" Property="Visibility" Value="Collapsed"/><Setter TargetName="CommandNode" Property="Visibility" Value="Visible"/></DataTrigger><MultiDataTrigger><MultiDataTrigger.Conditions><Condition Binding="{Binding IsCommand}" Value="True"/><Condition Binding="{Binding IsExpanded}" Value="False"/></MultiDataTrigger.Conditions><Setter TargetName="MessageFrame" Property="Padding" Value="4,0"/><Setter TargetName="MessageFrame" Property="BorderThickness" Value="0"/></MultiDataTrigger></DataTemplate.Triggers></DataTemplate></ListBox.ItemTemplate></ListBox>
+    </DockPanel></TabItem>
+   <TabItem Header="{ui:Tr Changes}" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr InspectChangesAndCompareFiles}"><DockPanel><TextBlock DockPanel.Dock="Top" Text="{ui:Tr TurnChanges}" TextWrapping="Wrap" Margin="4"/><StackPanel DockPanel.Dock="Top" x:Name="ProposalPanel" Visibility="Collapsed"><ComboBox x:Name="ProposalsBox" DisplayMemberPath="Path" SelectionChanged="Proposal_Changed"/><WrapPanel><Button Content="{ui:Tr Apply}" Click="ApplyProposal_Click"/><Button Content="{ui:Tr Discard}" Click="DiscardProposal_Click"/></WrapPanel></StackPanel><TextBox x:Name="FilePathBox" DockPanel.Dock="Top" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr PathRelativeToSolution}"/><WrapPanel DockPanel.Dock="Top"><Button Content="{ui:Tr OpenFile}" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr OpenTheSpecifiedFileInVisualStudio}" Click="OpenFile_Click"/><Button Content="{ui:Tr CompareWithHEAD}" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr CompareTheFileWithGitHEAD}" Click="Compare_Click"/></WrapPanel><TextBox x:Name="DiffBox" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr CurrentTurnChangesInDiffFormat}" FontFamily="Consolas" IsReadOnly="True" AcceptsReturn="True" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"/></DockPanel></TabItem>
+   <TabItem Header="{ui:Tr Sessions}" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr ResumeAndManageSavedConversations}"><DockPanel><WrapPanel DockPanel.Dock="Top"><Button Content="{ui:Tr Refresh}" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr LoadAndShowSessionHistory}" Click="History_Click"/><Button Content="{ui:Tr More}" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr LoadMoreSessions}" Click="MoreHistory_Click"/><CheckBox x:Name="ArchivedBox" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr ShowArchivedSessions}" Content="{ui:Tr Archived}" VerticalAlignment="Center"/></WrapPanel><TextBox x:Name="SessionIdBox" DockPanel.Dock="Top" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr SessionIDToResumeIncludingVSCodeOr}"/><WrapPanel DockPanel.Dock="Top"><Button Content="{ui:Tr ResumeByID}" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr ResumeTheSessionWithThisID}" Click="ResumeId_Click"/><Button Content="{ui:Tr Resume}" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr ResumeTheSelectedSession}" Click="Resume_Click"/><Button Content="{ui:Tr Rename}" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr RenameTheSelectedSession}" Click="Rename_Click"/><Button Content="{ui:Tr Archive}" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr ArchiveTheSelectedSession}" Click="Archive_Click"/><Button Content="{ui:Tr Restore}" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr RestoreTheArchivedSession}" Click="Unarchive_Click"/><Button Content="{ui:Tr Delete}" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr DeleteTheSelectedSession}" Click="DeleteSession_Click"/></WrapPanel><ListBox x:Name="HistoryList" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr SelectASessionDoubleClickToResumeIt}" DisplayMemberPath="Label" MouseDoubleClick="Resume_Click"/></DockPanel></TabItem>
+  </TabControl>
+  <ScrollViewer Grid.Row="1" MaxHeight="300" VerticalScrollBarVisibility="Auto" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr CodexApprovalsAndQuestions}"><StackPanel x:Name="ApprovalHost"/></ScrollViewer></Grid>
+  <GridSplitter x:Name="PromptSplitter" Grid.Row="3" Height="6" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="#4A515B" ResizeDirection="Rows" ResizeBehavior="PreviousAndNext" ShowsPreview="True" Focusable="True" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr DragToResizeTheChatAndPromptUse}"/>
+  <Grid x:Name="PromptArea" Grid.Row="4" Margin="0,4,0,0">
+   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+   <TextBlock x:Name="AttachmentLabel" TextWrapping="Wrap" Opacity="0.75" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr FilesSelectionAndDiagnosticsAttachedToTheNext}"/>
+   <TextBox x:Name="PromptBox" Grid.Row="1" MinHeight="30" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" PreviewKeyDown="Prompt_KeyDown" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr ComposerKeyboardHint}"/>
+   <StackPanel Grid.Row="2"><WrapPanel Margin="0,6,0,0"><WrapPanel x:Name="AttachButtons"><Button Content="{ui:Tr Selection}" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr AttachTheSelectedEditorText}" Click="Selection_Click"/><Button Content="{ui:Tr Errors}" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr AttachVisualStudioErrorsAndWarnings}" Click="Diagnostics_Click"/><Button Content="{ui:Tr Attach}" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr ChooseAFileToAttachToThePrompt}" Click="Attach_Click"/><Button Content="{ui:Tr ClearAttachments}" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr RemoveAllAttachmentsFromTheNextMessage}" Click="ClearAttachments_Click"/></WrapPanel><Button x:Name="StopButton" Content="{ui:Tr Stop}" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr StopTheCurrentTurn}" Click="Stop_Click" IsEnabled="False"/><Button x:Name="SendButton" Content="{ui:Tr Send}" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr SendThePromptAndAttachmentsOrAddInstructions}" Click="Send_Click" IsEnabled="False"/></WrapPanel><TextBlock x:Name="StatusLabel" Text="{ui:Tr ReadyNoConnectionStarted}" TextWrapping="Wrap" Opacity="0.8" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr ConnectionAndActivityStatus}"/></StackPanel>
+  </Grid>
+ </Grid>
+</UserControl>

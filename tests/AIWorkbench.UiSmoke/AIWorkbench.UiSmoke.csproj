@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+ <PropertyGroup><PlatformTarget>x64</PlatformTarget><TargetFramework>net48</TargetFramework><OutputType>Exe</OutputType><UseWPF>true</UseWPF><LangVersion>latest</LangVersion><Nullable>enable</Nullable><NuGetAudit>false</NuGetAudit><AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects></PropertyGroup>
+ <ItemGroup><Reference Include="AIWorkbench"><HintPath>../../src/AI Workbench/bin/Release/net48/AIWorkbench.dll</HintPath></Reference><Content Include="../../src/AI Workbench/bin/Release/net48/Microsoft.Terminal.Control.dll"><Link>%(Filename)%(Extension)</Link><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content><PackageReference Include="CI.Microsoft.Terminal.Wpf" Version="1.25.260303002"/><PackageReference Include="Newtonsoft.Json" Version="13.0.3"/></ItemGroup>
+</Project>

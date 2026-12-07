@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CommandTable xmlns="http://schemas.microsoft.com/VisualStudio/2005-10-18/CommandTable">
+  <Extern href="stdidcmd.h" /><Extern href="vsshlids.h" />
+  <Commands package="guidWorkbenchPackage">
+    <Groups>
+      <Group guid="guidWorkbenchCommandSet" id="ToolsGroup" priority="0x0600">
+        <Parent guid="guidSHLMainMenu" id="IDM_VS_MENU_TOOLS"/>
+      </Group>
+      <Group guid="guidWorkbenchCommandSet" id="EditorGroup" priority="0x0900">
+        <Parent guid="guidSHLMainMenu" id="IDM_VS_CTXT_CODEWIN"/>
+      </Group>
+    </Groups>
+    <Buttons>
+      <Button guid="guidWorkbenchCommandSet" id="ExplainSelection" priority="0x0100" type="Button"><Parent guid="guidWorkbenchCommandSet" id="EditorGroup"/><Strings><ButtonText>Explicar con AI Workbench</ButtonText></Strings></Button>
+      <Button guid="guidWorkbenchCommandSet" id="AddSelection" priority="0x0101" type="Button"><Parent guid="guidWorkbenchCommandSet" id="EditorGroup"/><Strings><ButtonText>Añadir selección a AI Workbench</ButtonText></Strings></Button>
+      <Button guid="guidWorkbenchCommandSet" id="ShowAIWorkbench" priority="0x0100" type="Button">
+        <Parent guid="guidSHLMainMenu" id="IDG_VS_WNDO_OTRWNDWS1" />
+        <Strings>
+          <ButtonText>AI Workbench</ButtonText>
+          <CommandName>AI Workbench</CommandName>
+          <CanonicalName>.View.AIWorkbench</CanonicalName>
+          <LocCanonicalName>.View.AIWorkbench</LocCanonicalName>
+        </Strings>
+      </Button>
+    </Buttons>
+  </Commands>
+  <CommandPlacements>
+    <CommandPlacement guid="guidWorkbenchCommandSet" id="ShowAIWorkbench" priority="0x0100">
+      <Parent guid="guidWorkbenchCommandSet" id="ToolsGroup"/>
+    </CommandPlacement>
+  </CommandPlacements>
+  <Symbols>
+    <GuidSymbol name="guidWorkbenchPackage" value="{a51c54a6-6c03-43f8-a0c8-e3aa3aa7bfe3}" />
+    <GuidSymbol name="guidWorkbenchCommandSet" value="{f01358c3-76da-4825-8c99-6fb57d69e765}"><IDSymbol name="ToolsGroup" value="0x1020" /><IDSymbol name="EditorGroup" value="0x1021"/><IDSymbol name="ShowAIWorkbench" value="0x0100" /><IDSymbol name="ExplainSelection" value="0x0101"/><IDSymbol name="AddSelection" value="0x0102"/></GuidSymbol>
+  </Symbols>
+</CommandTable>

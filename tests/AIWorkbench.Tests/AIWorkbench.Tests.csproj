@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+ <PropertyGroup><OutputType>Exe</OutputType><RootNamespace>AIWorkbench</RootNamespace><TargetFramework>net10.0</TargetFramework><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><NuGetAudit>false</NuGetAudit></PropertyGroup>
+ <ItemGroup><PackageReference Include="Newtonsoft.Json" Version="13.0.3"/><Compile Include="../../src/AI Workbench/Core/*.cs" Link="Core/%(Filename)%(Extension)"/><EmbeddedResource Include="../../src/AI Workbench/Localization/Strings*.resx" Link="Localization/%(Filename)%(Extension)"/></ItemGroup>
+</Project>

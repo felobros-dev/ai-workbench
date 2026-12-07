@@ -1,0 +1,26 @@
+AI Workbench - notices
+
+Project code
+Copyright (c) 2026 felobros. Licensed under the root MIT LICENSE.
+
+Bundled dependency licenses and complete upstream notices are preserved in
+src/AI Workbench/THIRD-PARTY-NOTICES.txt
+and src/AI Workbench/ThirdPartyNotices/.
+Those notices are also included in the VSIX package.
+
+Trademarks
+Microsoft, Azure, Visual Studio, Visual Studio Code, and Windows are trademarks
+of the Microsoft group of companies. All other trademarks are the property
+of their respective owners. The project MIT license does not grant rights
+to third-party trademarks.
+
+External services
+Official CLI tools and inference services are supplied separately by their
+respective providers. Users obtain and authenticate those tools themselves.
+The project license grants no subscription, API credit, account entitlement,
+or permission to bypass provider access controls.
+
+References
+https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks
+https://openai.com/brand/
+https://code.claude.com/docs/en/legal-and-compliance
