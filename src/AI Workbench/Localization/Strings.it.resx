@@ -405,4 +405,21 @@
   <data name="ResponseTimeoutMinutes" xml:space="preserve"><value>Tempo massimo di attesa (minuti)</value></data>
   <data name="ResponseTimeoutHint" xml:space="preserve"><value>0 disattiva il timeout automatico del plugin. Puoi sempre interrompere la richiesta con Stop. Altrimenti indica il tempo massimo di attesa in minuti, anche decimali. Restano validi gli eventuali limiti del server.</value></data>
   <data name="InvalidResponseTimeout" xml:space="preserve"><value>Inserisci un tempo di attesa tra 0 e 1440 minuti. 0 significa nessun timeout automatico.</value></data>
+  <data name="AskForApproval" xml:space="preserve"><value>Chiedi approvazione</value></data>
+  <data name="ApproveForMe" xml:space="preserve"><value>Approva per me</value></data>
+  <data name="InterventionLevel" xml:space="preserve"><value>Livello di intervento</value></data>
+  <data name="InterventionHint" xml:space="preserve"><value>Chiedi approvazione: conferma ogni scrittura. Approva per me: creazioni e modifiche automatiche, eliminazioni da confermare. Accesso completo: anche le eliminazioni sono automatiche. Le operazioni restano nella cartella di lavoro; metadati IDE e collegamenti sono esclusi.</value></data>
+  <data name="ReadAndWriteFiles" xml:space="preserve"><value>Lettura e scrittura file</value></data>
+  <data name="FileChangeApproval" xml:space="preserve"><value>Approvazione operazione sui file</value></data>
+  <data name="FileOperationApplied" xml:space="preserve"><value>Operazione sui file applicata</value></data>
+  <data name="CreateFile" xml:space="preserve"><value>Crea file</value></data>
+  <data name="DeleteFile" xml:space="preserve"><value>Elimina file</value></data>
+  <data name="ModifyFile" xml:space="preserve"><value>Modifica file</value></data>
+  <data name="FileAlreadyExists" xml:space="preserve"><value>Il file esiste già. Leggilo e proponi una modifica.</value></data>
+  <data name="BinaryOrLargeFile" xml:space="preserve"><value>File binario o di grandi dimensioni; l’anteprima di eliminazione non include il contenuto.</value></data>
+  <data name="CopyCode" xml:space="preserve"><value>Copia codice</value></data>
+  <data name="CopyCodeHint" xml:space="preserve"><value>Copia questo blocco di codice senza i delimitatori Markdown.</value></data>
+  <data name="CodeCopied" xml:space="preserve"><value>Copiato</value></data>
+  <data name="ClipboardUnavailable" xml:space="preserve"><value>Gli appunti sono occupati. Riprova a copiare.</value></data>
+  <data name="CodeBlock" xml:space="preserve"><value>Codice</value></data>
 </root>

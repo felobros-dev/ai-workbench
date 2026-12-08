@@ -21,6 +21,7 @@ public sealed class InferenceProfile
     public string KeyVariable { get; set; } = "";
     public string ProtectedApiKey { get; set; } = "";
     public int FileAccess { get; set; }
+    public FileIntervention Intervention { get; set; } = FileIntervention.AskForApproval;
     public int OutputTokens { get; set; } = 4096;
     public double ResponseTimeoutMinutes { get; set; } = 5;
     public string TenantId { get; set; } = "";
@@ -227,7 +228,7 @@ internal sealed class InferenceClient
     }
 
     public async Task<string> ReplyAsync(JArray messages, CancellationToken token, Func<string, JObject, string>? execute = null,
-        Action<JArray>? commitHistory = null)
+        Action<JArray>? commitHistory = null, Func<string, JObject, Task<string>>? executeAsync = null)
     {
         if (!Providers.AcceptsModel(service, profile.Model)) throw new ArgumentException(UiText.Get("SelectOrEnterAModel"));
         var body = new JObject { ["model"] = profile.Model, ["messages"] = messages.DeepClone() };
@@ -235,7 +236,7 @@ internal sealed class InferenceClient
         if (anthropic) body["system"] = language;
         else ((JArray)body["messages"]!).Insert(0, new JObject { ["role"] = "system", ["content"] = language });
         body[service == AiService.OpenAiApi || Providers.IsAzure(service) || service == AiService.GrokApi ? "max_completion_tokens" : "max_tokens"] = profile.OutputTokens;
-        if (execute != null) {
+        if (execute != null || executeAsync != null) {
             var tools = new JArray();
             void Tool(string name, string description, params string[] fields) {
                 var props = new JObject();
@@ -246,10 +247,14 @@ internal sealed class InferenceClient
             }
             Tool("list_files", "List project source files by relative path substring. Use empty filter for all.", "filter");
             Tool("read_file", "Read a project text file.", "path");
-            if (profile.FileAccess == 2) Tool("propose_edit", "Queue a replacement for human review. Read the file first. The edit is not applied yet.", "path", "before", "after");
+            if (profile.FileAccess == 2) {
+                Tool("propose_edit", "Replace one exact block in a file. Read first. Follow the tool result to know whether the change was approved and applied. Do not retry a declined operation without a new user request.", "path", "before", "after");
+                Tool("create_file", "Create a new project text file, including parent directories. Never overwrite an existing file. Follow the tool result for approval status.", "path", "content");
+                Tool("delete_file", "Delete the specific project file requested by the user. Never delete a directory. Follow the tool result for approval status; do not retry a declined operation.", "path");
+            }
             body["tools"] = tools;
         }
-        if (service == AiService.GrokApi) return await GrokReplyAsync(messages, body["tools"] as JArray, execute, commitHistory, token).ConfigureAwait(false);
+        if (service == AiService.GrokApi) return await GrokReplyAsync(messages, body["tools"] as JArray, execute, executeAsync, commitHistory, token).ConfigureAwait(false);
         for (var round = 0; round < 20; round++) {
         token.ThrowIfCancellationRequested();
         var result = await RequestAsync(anthropic ? "messages" : "chat/completions", body, token).ConfigureAwait(false);
@@ -261,7 +266,7 @@ internal sealed class InferenceClient
         var calls = anthropic ? (assistant["content"] as JArray)?.OfType<JObject>().Where(x => (string?)x["type"] == "tool_use").ToArray()
             : (assistant["tool_calls"] as JArray)?.OfType<JObject>().ToArray();
         if (calls != null && calls.Length > 0) {
-            if (execute == null || calls.Length > 32) throw new InvalidOperationException(UiText.Get("ToolRequestNotAllowed"));
+            if (execute == null && executeAsync == null || calls.Length > 32) throw new InvalidOperationException(UiText.Get("ToolRequestNotAllowed"));
             var dialog = (JArray)body["messages"]!;
             dialog.Add(anthropic ? new JObject { ["role"] = "assistant", ["content"] = assistant["content"] } : assistant);
             var results = new JArray();
@@ -269,7 +274,11 @@ internal sealed class InferenceClient
                 token.ThrowIfCancellationRequested();
                 var fn = anthropic ? call : (JObject)call["function"]!;
                 string output;
-                try { output = execute((string)fn["name"]!, anthropic ? (JObject)fn["input"]! : JObject.Parse((string)fn["arguments"]!)); }
+                try {
+                    var args = anthropic ? (JObject)fn["input"]! : JObject.Parse((string)fn["arguments"]!);
+                    output = executeAsync != null ? await executeAsync((string)fn["name"]!, args).ConfigureAwait(false) : execute!((string)fn["name"]!, args);
+                }
+                catch (OperationCanceledException) when (token.IsCancellationRequested) { throw; }
                 catch (Exception ex) { output = UiText.Get("ToolError") + ex.Message; }
                 if (anthropic) results.Add(new JObject { ["type"] = "tool_result", ["tool_use_id"] = call["id"], ["content"] = output });
                 else dialog.Add(new JObject { ["role"] = "tool", ["tool_call_id"] = call["id"], ["content"] = output });
@@ -321,7 +330,8 @@ internal sealed class InferenceClient
         }
         throw new InvalidOperationException(UiText.Get("ToolOperationLimitReachedForThisRequest"));
     }
-    private async Task<string> GrokReplyAsync(JArray messages, JArray? tools, Func<string, JObject, string>? execute, Action<JArray>? commitHistory, CancellationToken token)
+    private async Task<string> GrokReplyAsync(JArray messages, JArray? tools, Func<string, JObject, string>? execute,
+        Func<string, JObject, Task<string>>? executeAsync, Action<JArray>? commitHistory, CancellationToken token)
     {
         var input = (JArray)messages.DeepClone();
         var body = new JObject {
@@ -357,12 +367,16 @@ internal sealed class InferenceClient
                 throw new InvalidOperationException(UiText.Get(reason == "max_output_tokens" ? "InferenceTokenLimit" : "InferenceEmptyUnknown") +
                     " (" + (reason ?? (string?)reply["status"] ?? profile.Model) + ")");
             }
-            if (execute == null || calls.Length > 32) throw new InvalidOperationException(UiText.Get("ToolRequestNotAllowed"));
+            if (execute == null && executeAsync == null || calls.Length > 32) throw new InvalidOperationException(UiText.Get("ToolRequestNotAllowed"));
             foreach (var item in output) input.Add(item.DeepClone());
             foreach (var call in calls) {
                 token.ThrowIfCancellationRequested();
                 string result;
-                try { result = execute((string)call["name"]!, JObject.Parse((string)call["arguments"]!)); }
+                try {
+                    var args = JObject.Parse((string)call["arguments"]!);
+                    result = executeAsync != null ? await executeAsync((string)call["name"]!, args).ConfigureAwait(false) : execute!((string)call["name"]!, args);
+                }
+                catch (OperationCanceledException) when (token.IsCancellationRequested) { throw; }
                 catch (Exception ex) { result = UiText.Get("ToolError") + ex.Message; }
                 input.Add(new JObject { ["type"] = "function_call_output", ["call_id"] = call["call_id"], ["output"] = result });
             }

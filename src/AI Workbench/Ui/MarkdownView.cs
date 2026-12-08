@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
@@ -15,7 +17,7 @@ public sealed class MarkdownView : RichTextBox
     public MarkdownView()
     {
         IsReadOnly = true; BorderThickness = new Thickness(0); Background = Brushes.Transparent;
-        Padding = new Thickness(0); IsDocumentEnabled = false;
+        Padding = new Thickness(0); IsDocumentEnabled = true;
         VerticalScrollBarVisibility = ScrollBarVisibility.Disabled;
         HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled;
     }
@@ -25,13 +27,25 @@ public sealed class MarkdownView : RichTextBox
         var doc = new FlowDocument { PagePadding = new Thickness(0) };
         doc.SetResourceReference(FlowDocument.FontFamilyProperty, "WorkbenchFont");
         doc.SetResourceReference(FlowDocument.FontSizeProperty, "WorkbenchFontSize");
-        bool code = false;
+        char fence = '\0'; int fenceLength = 0;
+        string language = "";
+        var codeLines = new List<string>();
         foreach (var line in ((string?)e.NewValue ?? "").Replace("\r", "").Split('\n'))
         {
-            if (line.StartsWith("```", StringComparison.Ordinal)) { code = !code; continue; }
+            if (fence != '\0') {
+                var trimmed = line.Trim();
+                if (line.TakeWhile(c => c == ' ').Count() <= 3 && trimmed.Length >= fenceLength && trimmed.All(c => c == fence)) {
+                    AddCode(doc, string.Join("\n", codeLines), language); codeLines.Clear(); fence = '\0';
+                } else codeLines.Add(line);
+                continue;
+            }
+            var opening = Regex.Match(line, @"^ {0,3}(`{3,}|~{3,})(.*)$");
+            if (opening.Success) {
+                fence = opening.Groups[1].Value[0]; fenceLength = opening.Groups[1].Length;
+                language = opening.Groups[2].Value.Trim();
+                continue;
+            }
             var paragraph = new Paragraph { Margin = new Thickness(0, 1, 0, 4) };
-            if (code) { paragraph.FontFamily = new FontFamily("Consolas"); paragraph.Inlines.Add(new Run(line)); }
-            else
             {
                 var content = line;
                 var heading = Regex.Match(content, @"^(#{1,4})\s+(.*)$");
@@ -45,6 +59,38 @@ public sealed class MarkdownView : RichTextBox
             }
             doc.Blocks.Add(paragraph);
         }
+        if (fence != '\0') AddCode(doc, string.Join("\n", codeLines), language);
         view.Document = doc;
+    }
+
+    private static void AddCode(FlowDocument document, string code, string language)
+    {
+        var body = new StackPanel();
+        var header = new DockPanel { LastChildFill = true, Margin = new Thickness(0,0,0,6) };
+        var text = new TextBox {
+            Text = code, IsReadOnly = true, AcceptsReturn = true, TextWrapping = TextWrapping.NoWrap,
+            FontFamily = new FontFamily("Consolas"), FontSize = 13, Background = Brushes.Transparent,
+            Foreground = new SolidColorBrush(Color.FromRgb(220,226,234)), BorderThickness = new Thickness(0), Padding = new Thickness(0),
+            HorizontalScrollBarVisibility = ScrollBarVisibility.Auto, VerticalScrollBarVisibility = ScrollBarVisibility.Disabled
+        };
+        var copy = new Button { Content = UiText.Get("CopyCode"), ToolTip = UiText.Get("CopyCodeHint"),
+            Padding = new Thickness(5,2,5,2), FontSize = 11, IsEnabled = code.Length > 0 };
+        System.Windows.Automation.AutomationProperties.SetName(copy, UiText.Get("CopyCode"));
+        copy.Click += (_, _) => {
+            var start = text.SelectionStart; var length = text.SelectionLength;
+            try {
+                text.SelectAll(); text.Copy(); copy.Content = UiText.Get("CodeCopied");
+            } catch (System.Runtime.InteropServices.ExternalException) { copy.ToolTip = UiText.Get("ClipboardUnavailable"); }
+            finally { text.Select(start, length); }
+        };
+        DockPanel.SetDock(copy, Dock.Right); header.Children.Add(copy);
+        header.Children.Add(new TextBlock { Text = string.IsNullOrWhiteSpace(language) ? UiText.Get("CodeBlock") : language,
+            FontSize = 11, Foreground = new SolidColorBrush(Color.FromRgb(180,190,202)),
+            VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis });
+        body.Children.Add(header); body.Children.Add(text);
+        var frame = new Border { Child = body, BorderThickness = new Thickness(1),
+            BorderBrush = new SolidColorBrush(Color.FromRgb(74,81,91)), Background = new SolidColorBrush(Color.FromRgb(16,19,24)),
+            CornerRadius = new CornerRadius(4), Padding = new Thickness(8) };
+        document.Blocks.Add(new BlockUIContainer(frame) { Margin = new Thickness(0,4,0,8) });
     }
 }

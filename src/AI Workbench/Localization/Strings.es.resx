@@ -405,4 +405,21 @@
   <data name="ResponseTimeoutMinutes" xml:space="preserve"><value>Tiempo máximo de espera (minutos)</value></data>
   <data name="ResponseTimeoutHint" xml:space="preserve"><value>0 desactiva el tiempo de espera automático del complemento. Puedes cancelar la solicitud con Detener. En otro caso, indica el máximo en minutos; se permiten decimales. Siguen vigentes los límites del servidor.</value></data>
   <data name="InvalidResponseTimeout" xml:space="preserve"><value>Introduce un tiempo de espera entre 0 y 1440 minutos. 0 significa sin tiempo de espera automático.</value></data>
+  <data name="AskForApproval" xml:space="preserve"><value>Pedir aprobación</value></data>
+  <data name="ApproveForMe" xml:space="preserve"><value>Aprobar por mí</value></data>
+  <data name="InterventionLevel" xml:space="preserve"><value>Nivel de intervención</value></data>
+  <data name="InterventionHint" xml:space="preserve"><value>Pedir aprobación: confirma cada escritura. Aprobar por mí: creación y edición automáticas; confirma eliminaciones. Acceso completo: también elimina automáticamente. Las operaciones quedan dentro del espacio de trabajo; se excluyen metadatos del IDE y enlaces.</value></data>
+  <data name="ReadAndWriteFiles" xml:space="preserve"><value>Leer y escribir archivos</value></data>
+  <data name="FileChangeApproval" xml:space="preserve"><value>Aprobación de operación de archivos</value></data>
+  <data name="FileOperationApplied" xml:space="preserve"><value>Operación de archivos aplicada</value></data>
+  <data name="CreateFile" xml:space="preserve"><value>Crear archivo</value></data>
+  <data name="DeleteFile" xml:space="preserve"><value>Eliminar archivo</value></data>
+  <data name="ModifyFile" xml:space="preserve"><value>Modificar archivo</value></data>
+  <data name="FileAlreadyExists" xml:space="preserve"><value>El archivo ya existe. Léelo y propón una modificación.</value></data>
+  <data name="BinaryOrLargeFile" xml:space="preserve"><value>Archivo binario o grande; la vista previa de eliminación no incluye su contenido.</value></data>
+  <data name="CopyCode" xml:space="preserve"><value>Copiar código</value></data>
+  <data name="CopyCodeHint" xml:space="preserve"><value>Copia este bloque de código sin los delimitadores Markdown.</value></data>
+  <data name="CodeCopied" xml:space="preserve"><value>Copiado</value></data>
+  <data name="ClipboardUnavailable" xml:space="preserve"><value>El portapapeles está ocupado. Vuelve a copiar.</value></data>
+  <data name="CodeBlock" xml:space="preserve"><value>Código</value></data>
 </root>

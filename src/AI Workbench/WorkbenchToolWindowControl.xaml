@@ -30,7 +30,10 @@
     <StackPanel x:Name="WorkspaceIdPanel"><TextBlock Text="{ui:Tr AnthropicWorkspaceOptional}"/><TextBox x:Name="ApiWorkspaceBox"/></StackPanel>
     <TextBlock Text="{ui:Tr MaximumOutputTokens}"/><TextBox x:Name="OutputTokensBox"/>
     <TextBlock Text="{ui:Tr ResponseTimeoutMinutes}"/><TextBox x:Name="ResponseTimeoutBox" AutomationProperties.Name="{ui:Tr ResponseTimeoutMinutes}" ToolTip="{ui:Tr ResponseTimeoutHint}" ToolTipService.ShowDuration="3000"/>
-    <TextBlock Text="{ui:Tr AccessToSolutionFiles}"/><ComboBox x:Name="FileAccessBox"><ComboBoxItem Content="{ui:Tr ChatOnly}"/><ComboBoxItem Content="{ui:Tr ReadOnly}"/><ComboBoxItem Content="{ui:Tr EditsWithApproval}"/></ComboBox></StackPanel>
+    <TextBlock Text="{ui:Tr AccessToSolutionFiles}"/><ComboBox x:Name="FileAccessBox" SelectionChanged="FileAccess_Changed"><ComboBoxItem Content="{ui:Tr ChatOnly}"/><ComboBoxItem Content="{ui:Tr ReadOnly}"/><ComboBoxItem Content="{ui:Tr ReadAndWriteFiles}"/></ComboBox>
+    <StackPanel x:Name="InterventionPanel" Visibility="Collapsed"><TextBlock Text="{ui:Tr InterventionLevel}"/>
+     <ComboBox x:Name="InterventionBox" ToolTip="{ui:Tr InterventionHint}"><ComboBoxItem Content="{ui:Tr AskForApproval}"/><ComboBoxItem Content="{ui:Tr ApproveForMe}"/><ComboBoxItem Content="{ui:Tr FullAccess}"/></ComboBox>
+    </StackPanel></StackPanel>
     <StackPanel x:Name="ApiModelPanel"><TextBlock x:Name="ProviderModelLabel" Text="{ui:Tr Model}"/><ComboBox x:Name="ExternalModel"/><WrapPanel><Button x:Name="RetrieveModelsButton" Content="{ui:Tr RetrieveModels}" HorizontalAlignment="Left" Click="Retrieve_Click"/>
      <Button x:Name="ProbeModel" Content="{ui:Tr ProbeModel}" ToolTip="{ui:Tr ProbeHint}" Click="ProbeModel_Click"/></WrapPanel></StackPanel>
     <StackPanel x:Name="ClaudeOptions">

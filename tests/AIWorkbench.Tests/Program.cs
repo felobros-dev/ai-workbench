@@ -35,6 +35,8 @@ internal static class Program
             await Test("Claude status-line quotas, missing fields and reset expiry", ClaudeUsageChecks.Snapshots);
             await Test("Claude PowerShell collector, notifications, privacy and session isolation", ClaudeUsageChecks.Collector);
             await Test("Per-profile response deadlines, unlimited wait and manual cancellation", TimeoutChecks.Run);
+            await Test("Project file creation, edits, deletion, approvals and boundaries", FileAgentChecks.Operations);
+            await Test("Asynchronous file operations across API protocol formats", FileAgentChecks.Protocols);
             if (args.Contains("--smoke"))
             {
                 await Test("Real Codex stdio handshake in isolated home", () => Smoke(false));

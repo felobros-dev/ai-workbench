@@ -164,7 +164,7 @@ internal static class ProviderChecks
                 if (url != root + (responses ? "/responses" : "/chat/completions")) throw new Exception(service + " inference URL");
                 var body = JObject.Parse(await req.Content!.ReadAsStringAsync());
                 var limit = responses ? "max_output_tokens" : Providers.IsAzure(service) || service == AiService.OpenAiApi ? "max_completion_tokens" : "max_tokens";
-                if ((string?)body["model"] != model || (int?)body[limit] != profile.OutputTokens || body["tools"]?.Count() != 3)
+                if ((string?)body["model"] != model || (int?)body[limit] != profile.OutputTokens || body["tools"]?.Count() != 5)
                     throw new Exception(service + " model, limit or file tools");
                 if (++turns == 1) return responses ?
                     "{'output':[{'type':'reasoning','encrypted_content':'signature'},{'type':'function_call','call_id':'call','name':'read_file','arguments':'{\"path\":\"a.cs\"}'}]}" :
@@ -252,7 +252,7 @@ internal static class ProviderChecks
             else {
                 if (req.RequestUri.AbsolutePath != (anthropic ? "/v1/messages" : "/v1/chat/completions")) throw new Exception("Route");
                 var body = JObject.Parse(await req.Content!.ReadAsStringAsync(token));
-                if ((string?)body["model"] != "selected" || body["tools"]?.Count() != 3) throw new Exception("Model or tools");
+                if ((string?)body["model"] != "selected" || body["tools"]?.Count() != 5) throw new Exception("Model or tools");
                 var instruction = anthropic ? body["system"] : body["messages"]![0]!["content"];
                 if ((string?)instruction != AIWorkbench.UiText.Get("ChatLanguagePreference"))
                     throw new Exception("Conversation language missing");

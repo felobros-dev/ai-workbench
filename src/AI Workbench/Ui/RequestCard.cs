@@ -27,10 +27,10 @@ internal sealed class RequestCard : Border
         p = (JObject?)request["params"] ?? new JObject(); method = (string?)request["method"] ?? "";
         ThreadId = (string?)p["threadId"]; TurnId = (string?)p["turnId"];
         BorderBrush = Brushes.DarkGoldenrod; BorderThickness = new Thickness(1); Padding = new Thickness(8); Margin = new Thickness(0,6,0,6); Child = body;
-        body.Children.Add(new TextBlock { Text = UiText.Get("CodexNeedsYourInput"), FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap });
+        body.Children.Add(new TextBlock { Text = UiText.Get(method == "workbench/file/requestApproval" ? "FileChangeApproval" : "CodexNeedsYourInput"), FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap });
         if (method == "item/tool/requestUserInput") BuildQuestions();
         else if (method == "mcpServer/elicitation/request") BuildMcp();
-        else if (method == "item/commandExecution/requestApproval" || method == "item/fileChange/requestApproval" || method == "item/permissions/requestApproval")
+        else if (method == "workbench/file/requestApproval" || method == "item/commandExecution/requestApproval" || method == "item/fileChange/requestApproval" || method == "item/permissions/requestApproval")
         {
             var description = (string?)p["reason"] ?? "";
             if (p["command"] != null) description += UiText.Get("Command") + p["command"];
@@ -154,6 +154,11 @@ internal sealed class RequestCard : Border
             : method == "item/permissions/requestApproval" ? new JObject { ["permissions"] = new JObject(), ["scope"] = "turn" }
             : method == "mcpServer/elicitation/request" ? new JObject { ["action"] = "cancel" }
             : new JObject { ["decision"] = "cancel" });
+    }
+    public void ApproveFileChange()
+    {
+        if (method != "workbench/file/requestApproval") throw new InvalidOperationException();
+        Finish(new JObject { ["decision"] = "accept" });
     }
     private void Finish(JToken result) { if (completion.TrySetResult(result)) { IsEnabled = false; Resolved?.Invoke(this); } }
 }

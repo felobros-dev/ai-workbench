@@ -114,7 +114,25 @@ Automated tests run the actual PowerShell collector with synthetic status-line i
 
 Prompts, attached content, and file content read by the model are sent to the configured service. Provider terms, subscription entitlements, and charges apply.
 
-Direct API profiles offer chat-only access, project-file reading, or edit proposals that you review in **Changes** before applying. Codex and official CLI agents use their own tools and permission workflows. Some approved modes allow edits without prompting for every write. Save pending editor changes and check permissions before enabling writes.
+Direct API and local/LAN profiles offer **Chat only**, **Read-only files**, and **Read and write files**. Write access exposes `list_files`, `read_file`, `propose_edit`, `create_file`, and `delete_file` to a model/server that supports tool calls. Writing code in a chat response alone does not create a file; ask the model to use the project tools.
+
+Write access has a separate, per-profile **Intervention level**:
+
+| Level | Confirmation required |
+|---|---|
+| Ask for approval (default) | Every creation, edit, and deletion. |
+| Approve for me | Deletions; creation and editing are automatic. |
+| Full access | None for these file operations within the workspace. |
+
+Pending operations appear with their path and preview in the approval card and **Changes**. Approve once or use **Apply** in Changes; **Decline**, **Discard**, and **Stop** prevent the pending operation. The model receives the actual operation result before its next request. Cancellation does not roll back earlier completed operations.
+
+API/local tools use paths relative to the active solution/workspace. They reject traversal, absolute paths, Windows device paths, links/junctions, directory deletion, and protected metadata/build folders such as `.git`, `.vs`, `bin`, and `obj`. Full access retains those restrictions and does not add shell execution. Creation makes missing parent directories and refuses to overwrite an existing file. Reading and writing support UTF-8 text up to 128,000 bytes; deletion also supports binary files. Edits require a prior read and an unambiguous exact replacement. File changes detected since preparation cause the operation to fail rather than overwrite or delete the changed file.
+
+Save pending editor documents before enabling writes; writes are blocked while the active workspace has unsaved editor changes. A workspace change also blocks pending writes. Files are created on disk; project formats requiring explicit file inclusion may also need their project file updated. Check the resulting changes before building or committing.
+
+Codex and official CLI agents use their own tools and permission workflows. Their access modes can have different scopes and may allow edits without a separate confirmation for each write.
+
+Fenced code blocks in the plugin's rendered chat have a permanent border and **Copy code** button. Copy includes only that block's contents and preserves indentation. Normal response text remains selectable. Embedded official CLI terminals retain their own rendering and clipboard controls.
 
 Direct credentials entered in the panel are stored using Windows DPAPI for the current Windows user. An environment-variable name can be used instead. CLI sign-in and session storage are managed by the respective official tools. Local and private-LAN HTTP connections transmit content and credentials without HTTPS encryption.
 

@@ -149,6 +149,7 @@ public partial class WorkbenchToolWindowControl
         AzureTenantBox.Text = profile.TenantId;
         AzureClientBox.Text = profile.ClientId;
         FileAccessBox.SelectedIndex = profile.FileAccess;
+        InterventionBox.SelectedIndex = Enum.IsDefined(typeof(FileIntervention), profile.Intervention) ? (int)profile.Intervention : 0;
         EndpointBox.IsReadOnly = !Providers.CustomAddress(service);
         restoringEndpoint = true;
         try {
@@ -198,7 +199,7 @@ public partial class WorkbenchToolWindowControl
             throw new ArgumentException(UiText.Get("InvalidResponseTimeout"));
         var profile = new InferenceProfile { Model = ExternalModel.IsEditable ? ExternalModel.Text.Trim() : ExternalModel.SelectedItem as string ?? "", Endpoint = EndpointBox.Text.Trim(),
             TenantId = AzureTenantBox.Text.Trim(), ClientId = AzureClientBox.Text.Trim(), KeyVariable = KeyVariableBox.Text.Trim(), OutputTokens = tokens, ResponseTimeoutMinutes = timeoutMinutes,
-            FileAccess = FileAccessBox.SelectedIndex, WorkspaceId = ApiWorkspaceBox.Text.Trim() };
+            FileAccess = FileAccessBox.SelectedIndex, Intervention = (FileIntervention)Math.Max(0, InterventionBox.SelectedIndex), WorkspaceId = ApiWorkspaceBox.Text.Trim() };
         if (profile.KeyVariable.Length != 0 && !System.Text.RegularExpressions.Regex.IsMatch(profile.KeyVariable, @"\A[A-Za-z_][A-Za-z0-9_]*\z"))
             throw new ArgumentException(UiText.Get("PasteInApiKey"));
         if (DirectKeyBox.Password.Trim().Length != 0) {
@@ -381,7 +382,7 @@ public partial class WorkbenchToolWindowControl
         SessionButtons.Visibility = Show(codex);
         ApiNewChat.Visibility = Show(!codex && !web);
         ApiNewChat.IsEnabled = !actionBusy && !EditingAi;
-        ProposalPanel.IsEnabled = !actionBusy && !EditingAi;
+        ProposalPanel.IsEnabled = !EditingAi;
         ((TabItem)Tabs.Items[1]).IsEnabled = codex || !web && Profile(service).FileAccess == 2;
         ((TabItem)Tabs.Items[2]).IsEnabled = codex;
         ClaudeHost.Visibility = Show(web);
@@ -425,8 +426,8 @@ public partial class WorkbenchToolWindowControl
             ReplyPending.Visibility = Visibility.Visible;
             JArray? completed = null;
             var reply = await CreateInferenceClient(preferences.Service, profile).ReplyAsync(messages, request.Token,
-                files == null ? null : (name, args) => ExecuteFileTool(files, profile.FileAccess, name, args),
-                transcript => completed = transcript);
+                commitHistory: transcript => completed = transcript,
+                executeAsync: files == null ? null : (name, args) => CreateFileAgent(files, profile).ExecuteAsync(name, args, request.Token));
             if (disposed) return;
             verifiedApiService = preferences.Service;
             verifiedApiProfile = profile;

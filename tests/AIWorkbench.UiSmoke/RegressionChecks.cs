@@ -32,6 +32,7 @@ internal static class RegressionChecks
         SynchronizationContext.SetSynchronizationContext(new DispatcherSynchronizationContext());
         ProviderPanel();
         PreferencesChecks.Run();
+        FileUiChecks.Run();
         SessionHeader(control);
         Usage(control);
         UsageFooter(control);

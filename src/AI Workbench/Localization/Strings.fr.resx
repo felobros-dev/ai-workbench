@@ -405,4 +405,21 @@
   <data name="ResponseTimeoutMinutes" xml:space="preserve"><value>Temps d’attente maximal (minutes)</value></data>
   <data name="ResponseTimeoutHint" xml:space="preserve"><value>0 désactive le délai d’expiration automatique de l’extension. Arrêter permet toujours d’annuler la demande. Sinon, indiquez le maximum en minutes ; les décimales sont acceptées. Les limites du serveur restent applicables.</value></data>
   <data name="InvalidResponseTimeout" xml:space="preserve"><value>Indiquez un temps d’attente de 0 à 1440 minutes. 0 signifie sans délai d’expiration automatique.</value></data>
+  <data name="AskForApproval" xml:space="preserve"><value>Demander l’approbation</value></data>
+  <data name="ApproveForMe" xml:space="preserve"><value>Approuver pour moi</value></data>
+  <data name="InterventionLevel" xml:space="preserve"><value>Niveau d’intervention</value></data>
+  <data name="InterventionHint" xml:space="preserve"><value>Demander l’approbation : confirmer chaque écriture. Approuver pour moi : création et modification automatiques ; confirmer les suppressions. Accès complet : suppressions automatiques également. Les opérations restent dans l’espace de travail ; métadonnées IDE et liens exclus.</value></data>
+  <data name="ReadAndWriteFiles" xml:space="preserve"><value>Lire et écrire les fichiers</value></data>
+  <data name="FileChangeApproval" xml:space="preserve"><value>Approbation d’opération sur les fichiers</value></data>
+  <data name="FileOperationApplied" xml:space="preserve"><value>Opération sur les fichiers appliquée</value></data>
+  <data name="CreateFile" xml:space="preserve"><value>Créer un fichier</value></data>
+  <data name="DeleteFile" xml:space="preserve"><value>Supprimer un fichier</value></data>
+  <data name="ModifyFile" xml:space="preserve"><value>Modifier un fichier</value></data>
+  <data name="FileAlreadyExists" xml:space="preserve"><value>Le fichier existe déjà. Lisez-le et proposez une modification.</value></data>
+  <data name="BinaryOrLargeFile" xml:space="preserve"><value>Fichier binaire ou volumineux ; l’aperçu de suppression n’inclut pas son contenu.</value></data>
+  <data name="CopyCode" xml:space="preserve"><value>Copier le code</value></data>
+  <data name="CopyCodeHint" xml:space="preserve"><value>Copier ce bloc de code sans les délimiteurs Markdown.</value></data>
+  <data name="CodeCopied" xml:space="preserve"><value>Copié</value></data>
+  <data name="ClipboardUnavailable" xml:space="preserve"><value>Le presse-papiers est occupé. Réessayez.</value></data>
+  <data name="CodeBlock" xml:space="preserve"><value>Code</value></data>
 </root>

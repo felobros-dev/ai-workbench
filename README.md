@@ -13,6 +13,8 @@ Developed using **Visual Studio Code™**. Tested with **Visual Studio™ 2026 o
 - Configure API connections for OpenAI, Anthropic, Google Gemini, Mistral AI, Alibaba Cloud/Qwen, Microsoft Azure OpenAI, DeepSeek, Kimi, and xAI/Grok.
 - Connect to local or LAN inference servers exposing an OpenAI-compatible API.
 - Save separate profiles with model settings, output limits, and file-access permissions.
+- Create, edit, and delete project files through supported API/local models, with three approval levels.
+- Copy framed code blocks directly from the rendered chat.
 - Use an interface available in English, Italian, Spanish, and French.
 
 Tools, streaming, session history, usage reporting, and file-editing workflows depend on the selected integration. API conversations are currently temporary.
@@ -21,7 +23,7 @@ Account usage stays at the bottom of the panel. Codex shows remaining subscripti
 
 ## Installation
 
-1. Download `AIWorkbench-0.3.17.vsix` from **Releases**. The beta package is unsigned.
+1. Download `AIWorkbench-0.3.18.vsix` from **Releases**. The beta package is unsigned.
 2. Close Visual Studio™, run the VSIX installer, and select your Visual Studio™ installation.
 3. Reopen Visual Studio™ and your solution.
 4. Open **View > Other Windows > AI Workbench**.
@@ -50,7 +52,7 @@ Manual testing by the maintainer has covered the following integrations.
 | Local/LAN OpenAI-compatible connection using Unsloth | Tested |
 | Other providers and authentication methods, including cloud API access | Awaiting live-account testing |
 
-Automated tests cover settings, protocol handling, simulated provider responses, reviewed file edits, and the localized interface. They provide additional checks for integrations awaiting live-account testing.
+Automated tests cover settings, protocol handling, simulated provider responses, file creation/editing/deletion, approval and cancellation, code-block copying, and the localized interface. They provide additional checks for integrations awaiting live-account testing.
 
 The new Claude Code quota collector has automated tests and an isolated CLI initialization check; verification of its quota display with a live subscription is still pending.
 
@@ -58,9 +60,19 @@ This is a **beta**. Please validate your chosen provider with your own account b
 
 ## File access and privacy
 
-Prompts and supplied project content are sent to the configured service. File access depends on the selected permissions. Direct API edit proposals require review in **Changes**; official CLI agents use their own permission workflows.
+Prompts and supplied project content are sent to the configured service. File access and approval depend on the selected permissions; official CLI agents use their own permission workflows.
 
 Direct credentials saved through the panel are protected using Windows DPAPI for the current Windows user. The extension adds no telemetry service of its own. Provider terms and charges apply.
+
+For API/local profiles, choose **Read and write files** and an intervention level in **AI**:
+
+| Level | Behavior |
+|---|---|
+| Ask for approval | Requests confirmation before each creation, edit, or deletion. |
+| Approve for me | Creates and edits automatically; asks before deleting. |
+| Full access | Creates, edits, and deletes automatically within the workspace. |
+
+The selected model/server must support tool calls. Codex and official CLI agents retain their own permission workflows. Code-block frames and copy buttons apply to the plugin's rendered chat; embedded CLI terminals retain their own display controls.
 
 Read the [file access and privacy details](docs/DEVELOPMENT.md#file-access-and-privacy) before enabling writes or configuring a server.
 

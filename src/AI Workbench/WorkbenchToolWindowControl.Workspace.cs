@@ -87,28 +87,62 @@ public partial class WorkbenchToolWindowControl
         public WorkspaceFiles Files { get; }
         public WorkspaceFiles.Edit Edit { get; }
         public string Path => Edit.Path;
+        public string? RequestId { get; set; }
         public Proposal(WorkspaceFiles files, WorkspaceFiles.Edit edit) { Files = files; Edit = edit; }
     }
 
-    private string ExecuteFileTool(WorkspaceFiles files, int permission, string name, JObject args)
+    private void FileAccess_Changed(object sender, SelectionChangedEventArgs e)
     {
-        var path = (string?)args["path"] ?? "";
-        switch (name) {
-            case "list_files": return files.Listing((string?)args["filter"] ?? "");
-            case "read_file": return files.Read(path);
-            case "propose_edit" when permission == 2:
-                var proposal = new Proposal(files, files.Propose(path, (string?)args["before"] ?? "", (string?)args["after"] ?? ""));
-#pragma warning disable VSTHRD001 // Queue the preview without blocking the inference thread.
-                _ = Dispatcher.BeginInvoke(new Action(() => {
-                    if (disposed || inferenceRequest?.IsCancellationRequested != false || workspace != files.Root) return;
-                    ProposalsBox.Items.Add(proposal);
-                    ProposalsBox.SelectedItem = proposal;
-                    ProposalPanel.Visibility = Visibility.Visible;
-                    AddEntry(UiText.Get("ProposedEdit"), path + UiText.Get("OpenChangesToApplyOrDiscard"));
-                }));
-#pragma warning restore VSTHRD001
-                return UiText.Get("ProposalAwaitingApproval");
-            default: throw new IOException(UiText.Get("ToolNotAllowed"));
+        if (InterventionPanel != null) InterventionPanel.Visibility = Show(FileAccessBox.SelectedIndex == 2);
+    }
+
+#pragma warning disable VSTHRD001 // All WPF dispatch is asynchronous; no dispatcher task is synchronously blocked.
+    private WorkspaceFileAgent CreateFileAgent(WorkspaceFiles files, InferenceProfile profile) => new WorkspaceFileAgent(
+        files, profile.FileAccess, profile.Intervention,
+        (edit, token) => ApproveFileChangeAsync(files, edit, token),
+        async token => await Dispatcher.InvokeAsync(() => {
+            ThreadHelper.ThrowIfNotOnUIThread();
+            token.ThrowIfCancellationRequested();
+            if (disposed || !string.Equals(CurrentWorkspace(), files.Root, StringComparison.OrdinalIgnoreCase))
+                throw new IOException(UiText.Get("TheActiveSolutionChanged"));
+            if (IdeContext.DirtyFiles(files.Root).Length > 0) throw new IOException(UiText.Get("SavePendingEditsInTheEditorFirst"));
+        }),
+        edit => { _ = Dispatcher.InvokeAsync(() => {
+            if (disposed) return;
+            FilePathBox.Text = edit.Path; DiffBox.Text = FilePreview(edit);
+            AddEntry(UiText.Get("FileOperationApplied"), OperationName(edit) + ": " + edit.Path);
+        }); });
+
+    private static string OperationName(WorkspaceFiles.Edit edit) => UiText.Get(edit.Kind == WorkspaceFiles.FileOperation.Create
+        ? "CreateFile" : edit.Kind == WorkspaceFiles.FileOperation.Delete ? "DeleteFile" : "ModifyFile");
+
+    private static string FilePreview(WorkspaceFiles.Edit edit) => OperationName(edit) + ": " + edit.Path + "\n--- " +
+        (edit.Kind == WorkspaceFiles.FileOperation.Create ? "/dev/null" : edit.Path) + "\n+++ " +
+        (edit.Kind == WorkspaceFiles.FileOperation.Delete ? "/dev/null" : edit.Path) + "\n" +
+        string.Join("\n", edit.Before.Split('\n').Select(x => "- " + x.TrimEnd('\r'))) + "\n" +
+        string.Join("\n", edit.After.Split('\n').Select(x => "+ " + x.TrimEnd('\r')));
+
+    private async Task<bool> ApproveFileChangeAsync(WorkspaceFiles files, WorkspaceFiles.Edit edit, CancellationToken token)
+    {
+        if (!Dispatcher.CheckAccess())
+            return await Dispatcher.InvokeAsync(() => ApproveFileChangeAsync(files, edit, token)).Task.Unwrap();
+        token.ThrowIfCancellationRequested();
+        if (disposed) throw new OperationCanceledException(token);
+        var id = Guid.NewGuid().ToString("N");
+        var proposal = new Proposal(files, edit) { RequestId = id };
+        ProposalsBox.Items.Add(proposal); ProposalsBox.SelectedItem = proposal; ProposalPanel.Visibility = Visibility.Visible;
+        var answer = RequestAsync(new JObject { ["id"] = id, ["method"] = "workbench/file/requestApproval",
+            ["params"] = new JObject { ["reason"] = FilePreview(edit), ["cwd"] = files.Root } });
+        using var cancel = token.Register(() => { _ = Dispatcher.InvokeAsync(() => {
+            if (requests.TryGetValue(id, out var card)) card.Cancel();
+        }); });
+        try {
+            var decision = await answer;
+            token.ThrowIfCancellationRequested();
+            return (string?)decision["decision"] == "accept";
+        } finally {
+            ProposalsBox.Items.Remove(proposal);
+            if (ProposalsBox.Items.Count == 0) ProposalPanel.Visibility = Visibility.Collapsed;
         }
     }
 
@@ -117,19 +151,19 @@ public partial class WorkbenchToolWindowControl
         ProposalsBox.Items.Clear();
         ProposalPanel.Visibility = Visibility.Collapsed;
     }
+#pragma warning restore VSTHRD001
 
     private void Proposal_Changed(object sender, SelectionChangedEventArgs e)
     {
         if (ProposalsBox.SelectedItem is not Proposal p) return;
         FilePathBox.Text = p.Path;
-        DiffBox.Text = "--- " + p.Path + "\n+++ " + p.Path + "\n" +
-            string.Join("\n", p.Edit.Before.Split('\n').Select(x => "- " + x.TrimEnd('\r'))) + "\n" +
-            string.Join("\n", p.Edit.After.Split('\n').Select(x => "+ " + x.TrimEnd('\r')));
+        DiffBox.Text = FilePreview(p.Edit);
     }
 
     private void DiscardProposal_Click(object sender, RoutedEventArgs e)
     {
         if (ProposalsBox.SelectedItem is not Proposal p) return;
+        if (p.RequestId != null && requests.TryGetValue(p.RequestId, out var card)) card.Cancel();
         ProposalsBox.Items.Remove(p);
         if (ProposalsBox.Items.Count > 0) ProposalsBox.SelectedIndex = 0;
         else { ClearProposals(); FilePathBox.Clear(); DiffBox.Clear(); }
@@ -137,14 +171,7 @@ public partial class WorkbenchToolWindowControl
 
     private void ApplyProposal_Click(object sender, RoutedEventArgs e)
     {
-        ThreadHelper.ThrowIfNotOnUIThread();
         if (ProposalsBox.SelectedItem is not Proposal p) return;
-        try {
-            if (!string.Equals(CurrentWorkspace(), p.Files.Root, StringComparison.OrdinalIgnoreCase)) throw new IOException(UiText.Get("TheActiveSolutionChanged"));
-            if (IdeContext.DirtyFiles(p.Files.Root).Length > 0) throw new IOException(UiText.Get("SavePendingEditsInTheEditorFirst"));
-            p.Files.Apply(p.Edit);
-            AddEntry(UiText.Get("EditApplied"), p.Path);
-            DiscardProposal_Click(sender, e);
-        } catch (Exception ex) { StatusLabel.Text = ex.Message; }
+        if (p.RequestId != null && requests.TryGetValue(p.RequestId, out var card)) card.ApproveFileChange();
     }
 }

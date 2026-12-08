@@ -405,4 +405,21 @@
   <data name="ResponseTimeoutMinutes" xml:space="preserve"><value>Maximum waiting time (minutes)</value></data>
   <data name="ResponseTimeoutHint" xml:space="preserve"><value>0 disables the plugin's automatic timeout. Stop remains available to cancel the request. Otherwise, enter the maximum waiting time in minutes; decimals are allowed. Server-side limits still apply.</value></data>
   <data name="InvalidResponseTimeout" xml:space="preserve"><value>Enter a waiting time from 0 to 1440 minutes. 0 means no automatic timeout.</value></data>
+  <data name="AskForApproval" xml:space="preserve"><value>Ask for approval</value></data>
+  <data name="ApproveForMe" xml:space="preserve"><value>Approve for me</value></data>
+  <data name="InterventionLevel" xml:space="preserve"><value>Intervention level</value></data>
+  <data name="InterventionHint" xml:space="preserve"><value>Ask for approval: confirm each write. Approve for me: automatic creation and edits; confirm deletions. Full access: automatic creation, edits and deletions. Operations stay inside the workspace; IDE metadata and links are excluded.</value></data>
+  <data name="ReadAndWriteFiles" xml:space="preserve"><value>Read and write files</value></data>
+  <data name="FileChangeApproval" xml:space="preserve"><value>File operation approval</value></data>
+  <data name="FileOperationApplied" xml:space="preserve"><value>File operation applied</value></data>
+  <data name="CreateFile" xml:space="preserve"><value>Create file</value></data>
+  <data name="DeleteFile" xml:space="preserve"><value>Delete file</value></data>
+  <data name="ModifyFile" xml:space="preserve"><value>Modify file</value></data>
+  <data name="FileAlreadyExists" xml:space="preserve"><value>The file already exists. Read it and propose an edit instead.</value></data>
+  <data name="BinaryOrLargeFile" xml:space="preserve"><value>Binary or large file; deletion preview does not include its contents.</value></data>
+  <data name="CopyCode" xml:space="preserve"><value>Copy code</value></data>
+  <data name="CopyCodeHint" xml:space="preserve"><value>Copy this code block without the Markdown fences.</value></data>
+  <data name="CodeCopied" xml:space="preserve"><value>Copied</value></data>
+  <data name="ClipboardUnavailable" xml:space="preserve"><value>Clipboard is busy. Try copying again.</value></data>
+  <data name="CodeBlock" xml:space="preserve"><value>Code</value></data>
 </root>
