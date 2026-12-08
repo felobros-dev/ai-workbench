@@ -84,12 +84,18 @@ public sealed class MarkdownView : RichTextBox
             HorizontalContentAlignment = HorizontalAlignment.Center, VerticalContentAlignment = VerticalAlignment.Center,
             IsEnabled = code.Length > 0 };
         System.Windows.Automation.AutomationProperties.SetName(copy, UiText.Get("CopyCode"));
+        // Focusing an embedded button otherwise asks the outer RichTextBox to reveal itself.
+        copy.RequestBringIntoView += (_, e) => e.Handled = true;
         copy.Click += (_, _) => {
-            var start = text.SelectionStart; var length = text.SelectionLength;
             try {
-                text.SelectAll(); text.Copy(); copy.ToolTip = UiText.Get("CodeCopied");
+                // Copy the payload directly: changing the TextBox selection can scroll the chat.
+                var data = new DataObject(DataFormats.UnicodeText, code);
+                var copying = new DataObjectCopyingEventArgs(data, false);
+                text.RaiseEvent(copying);
+                if (copying.CommandCancelled) return;
+                Clipboard.SetDataObject(copying.DataObject, true);
+                copy.ToolTip = UiText.Get("CodeCopied");
             } catch (System.Runtime.InteropServices.ExternalException) { copy.ToolTip = UiText.Get("ClipboardUnavailable"); }
-            finally { text.Select(start, length); }
         };
         DockPanel.SetDock(copy, Dock.Right); header.Children.Add(copy);
         header.Children.Add(new TextBlock { Text = string.IsNullOrWhiteSpace(language) ? UiText.Get("CodeBlock") : language,

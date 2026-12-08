@@ -132,7 +132,7 @@ Save pending editor documents before enabling writes; writes are blocked while t
 
 Codex and official CLI agents use their own tools and permission workflows. Their access modes can have different scopes and may allow edits without a separate confirmation for each write.
 
-Fenced code blocks in the plugin's rendered chat have a permanent border and **Copy code** button. Copy includes only that block's contents and preserves indentation. Normal response text remains selectable. Embedded official CLI terminals retain their own rendering and clipboard controls.
+Fenced code blocks in the plugin's rendered chat have a permanent border and **Copy code** button. Copy includes only that block's contents and preserves indentation, text selection, and chat scroll position. Normal response text remains selectable. Embedded official CLI terminals retain their own rendering and clipboard controls.
 
 Direct credentials entered in the panel are stored using Windows DPAPI for the current Windows user. An environment-variable name can be used instead. CLI sign-in and session storage are managed by the respective official tools. Local and private-LAN HTTP connections transmit content and credentials without HTTPS encryption.
 

@@ -93,13 +93,48 @@ internal static class FileUiChecks
         string? copied = null;
         DataObject.AddCopyingHandler(text, (_, e) => { copied = e.DataObject.GetData(DataFormats.UnicodeText) as string; e.CancelCommand(); });
         text.Select(2, 3);
+        var selectionChanges = 0;
+        text.SelectionChanged += (_, _) => selectionChanges++;
         copy.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-        Check(copied?.Replace("\r\n", "\n") == text.Text && text.SelectionStart == 2 && text.SelectionLength == 3,
-            "Copy code must copy only this block and preserve the existing selection.");
+        Check(copied?.Replace("\r\n", "\n") == text.Text && text.SelectionStart == 2 && text.SelectionLength == 3 && selectionChanges == 0,
+            "Copy code must copy only this block without temporarily changing the selection.");
         var image = new RenderTargetBitmap(450,700,96,96,PixelFormats.Pbgra32); image.Render(view);
         Directory.CreateDirectory("artifacts");
         using (var file = File.Create("artifacts/code-blocks.png")) {
             var encoder = new PngBitmapEncoder(); encoder.Frames.Add(BitmapFrame.Create(image)); encoder.Save(file);
         }
+        CopyScroll();
+    }
+
+    private static void CopyScroll()
+    {
+        var fence = new string((char)96, 3);
+        var code = string.Join("\n", Enumerable.Range(1, 200).Select(i => "  line_" + i + " = 'code';"));
+        var view = new MarkdownView { Text = string.Join("\n", Enumerable.Repeat("Earlier message", 25)) + "\n" + fence + "python\n" + code + "\n" + fence };
+        var scroll = new ScrollViewer { Content = view, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
+        var window = new Window { Content = scroll, Width = 480, Height = 300, Left = -16000, ShowActivated = false, ShowInTaskbar = false };
+        var shutdown = Application.Current.ShutdownMode;
+        Application.Current.ShutdownMode = ShutdownMode.OnExplicitShutdown;
+        try {
+            window.Show();
+            void Settle() { Pump(Dispatcher.CurrentDispatcher.InvokeAsync(() => { }, DispatcherPriority.Background).Task); window.UpdateLayout(); }
+            Settle();
+            var frame = (Border)view.Document.Blocks.OfType<BlockUIContainer>().Single().Child;
+            var body = (StackPanel)frame.Child;
+            var text = body.Children.OfType<TextBox>().Single();
+            var copy = ((DockPanel)body.Children[0]).Children.OfType<Button>().Single();
+            text.Focus(); text.Select(code.Length - 8, 3); Settle();
+            scroll.ScrollToVerticalOffset(frame.TranslatePoint(new Point(), view).Y - 30); Settle();
+            var offset = scroll.VerticalOffset;
+            Check(offset > 0 && offset < scroll.ScrollableHeight - 100, "Copy scroll fixture needs an intermediate scroll position.");
+            var changes = 0;
+            text.SelectionChanged += (_, _) => changes++;
+            string? copied = null;
+            DataObject.AddCopyingHandler(text, (_, e) => { copied = e.DataObject.GetData(DataFormats.UnicodeText) as string; e.CancelCommand(); });
+            copy.Focus(); copy.RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); Settle();
+            Check(Math.Abs(scroll.VerticalOffset - offset) < 0.1 && changes == 0 && copied == code,
+                $"Copying a long code block must preserve chat scroll and selection, including focus changes (offset {offset} -> {scroll.VerticalOffset}, selection changes {changes}, copied {copied == code}).");
+        } finally { window.Close(); Application.Current.ShutdownMode = shutdown; }
+        Console.WriteLine("PASS copy icon preserves chat scroll and selection for a long code block.");
     }
 }
