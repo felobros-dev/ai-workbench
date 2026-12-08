@@ -402,4 +402,7 @@
   <data name="ClaudeUsageInactive" xml:space="preserve"><value>Claude quota: start or reconnect the session.</value></data>
   <data name="ClaudeUsageAfterLogin" xml:space="preserve"><value>Claude quota: save AI settings to restart after sign-in.</value></data>
   <data name="ClaudeUsageHint" xml:space="preserve"><value>Reported by the official Claude Code status line after a response on supported subscription plans. Updates follow CLI events; the portal may show newer account usage.</value></data>
+  <data name="ResponseTimeoutMinutes" xml:space="preserve"><value>Maximum waiting time (minutes)</value></data>
+  <data name="ResponseTimeoutHint" xml:space="preserve"><value>0 disables the plugin's automatic timeout. Stop remains available to cancel the request. Otherwise, enter the maximum waiting time in minutes; decimals are allowed. Server-side limits still apply.</value></data>
+  <data name="InvalidResponseTimeout" xml:space="preserve"><value>Enter a waiting time from 0 to 1440 minutes. 0 means no automatic timeout.</value></data>
 </root>

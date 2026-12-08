@@ -21,7 +21,7 @@ Account usage stays at the bottom of the panel. Codex shows remaining subscripti
 
 ## Installation
 
-1. Download `AIWorkbench-0.3.16.vsix` from **Releases**. The beta package is unsigned.
+1. Download `AIWorkbench-0.3.17.vsix` from **Releases**. The beta package is unsigned.
 2. Close Visual Studio™, run the VSIX installer, and select your Visual Studio™ installation.
 3. Reopen Visual Studio™ and your solution.
 4. Open **View > Other Windows > AI Workbench**.
@@ -36,6 +36,8 @@ Choose the interface language in **Tools > Options > AI Workbench > General**, t
 Choose your provider in **AI**, enter the matching credentials or server address, and use **Retrieve models**. Azure requires the exact deployment name. **Test model** sends a short request using the profile's quota or API credits.
 
 Click **Save** or **AI** again to activate the profile. Detailed settings for each provider are in the [configuration guide](docs/DEVELOPMENT.md#provider-configuration).
+
+For slow local models, increase **Maximum waiting time (minutes)** in the AI panel. The default is 5 minutes; `0` disables the plugin's automatic timeout while keeping **Stop** available. The field's tooltip explains this behavior.
 
 ## Testing status
 

@@ -21,6 +21,7 @@ internal static class PreferencesChecks
     public static void Run()
     {
         HostedProfilePersistence();
+        TimeoutPersistence();
         var stored = "";
         var saves = 0;
         var legacy = new ClientPreferences { ClaudeFont = "Lucida Sans Unicode", ClaudeFontSize = 17 };
@@ -78,6 +79,50 @@ internal static class PreferencesChecks
             Check(Named<TextBlock>(failingStore, "StatusLabel").Text.Contains("Preferenze non salvate"), "Storage failure was hidden");
         }
         Console.WriteLine("PASS persistent selections, catalog fallback, reopened pane, storage failure, Think history/streaming and toggling while busy.");
+    }
+
+    private static void TimeoutPersistence()
+    {
+        string stored = "";
+        using (var pane = Create(new ClientPreferences { Service = AiService.Compatible }, p => stored = p.Serialize())) {
+            var timeout = Named<TextBox>(pane, "ResponseTimeoutBox");
+            var ai = Named<Button>(pane, "AiButton");
+            void Toggle() => ai.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Toggle();
+            Check(timeout.Text == "5" && timeout.ToolTip?.ToString()?.Contains("0") == true && timeout.ToolTip.ToString()!.Contains("Stop"),
+                "Timeout must default to five minutes and explain zero and Stop in its tooltip.");
+            Named<ComboBox>(pane, "ExternalModel").Text = "local-test";
+            timeout.Text = "30";
+            Toggle();
+            Check((double?)ClientPreferences.Parse(stored).Profiles[AiService.Compatible.ToString()]?["ResponseTimeoutMinutes"] == 30,
+                "Local response timeout was not saved.");
+            Toggle();
+            Named<ComboBox>(pane, "ProviderBox").SelectedItem = "Mistral AI";
+            Check(timeout.Text == "5", "Local timeout leaked to a different provider.");
+            Named<ComboBox>(pane, "ProviderBox").SelectedIndex = 2;
+            Check(timeout.Text == "30", "Local timeout was lost when returning to the provider.");
+            timeout.Text = "0";
+            Toggle();
+            Toggle();
+            timeout.Text = 0.5d.ToString(System.Globalization.CultureInfo.CurrentCulture);
+            Toggle();
+            Check((double?)ClientPreferences.Parse(stored).Profiles[AiService.Compatible.ToString()]?["ResponseTimeoutMinutes"] == 0.5,
+                "Fractional minutes must follow the current locale and survive saving.");
+            Toggle();
+            timeout.Text = "0";
+            Toggle();
+            var saved = stored;
+            foreach (var invalid in new[] { "-1", "1441", "NaN", "", "abc" }) {
+                if (Named<ScrollViewer>(pane, "AiPanel").Visibility != Visibility.Visible) Toggle();
+                timeout.Text = invalid;
+                Toggle();
+                Check(stored == saved && Named<ScrollViewer>(pane, "AiPanel").Visibility == Visibility.Visible,
+                    "Invalid timeout must not replace the active saved profile.");
+            }
+        }
+        using (var reopened = Create(ClientPreferences.Parse(stored)))
+            Check(Named<TextBox>(reopened, "ResponseTimeoutBox").Text == "0", "Unlimited response timeout did not survive reopening.");
+        Console.WriteLine("PASS timeout preference, zero tooltip, provider isolation, validation and reopen persistence.");
     }
 
     private static void HostedProfilePersistence()

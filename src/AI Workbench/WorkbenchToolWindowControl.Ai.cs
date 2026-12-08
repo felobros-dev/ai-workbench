@@ -177,6 +177,7 @@ public partial class WorkbenchToolWindowControl
         KeyVariableBox.Text = profile.KeyVariable;
         ApiWorkspaceBox.Text = profile.WorkspaceId;
         OutputTokensBox.Text = profile.OutputTokens.ToString();
+        ResponseTimeoutBox.Text = profile.ResponseTimeoutMinutes.ToString(System.Globalization.CultureInfo.CurrentCulture);
         ExternalModel.Text = "";
         ExternalModel.IsEditable = Providers.ManualModel(service);
         ExternalModel.ItemsSource = profile.Model.Length == 0 ? Array.Empty<string>() : new[] { profile.Model };
@@ -192,8 +193,12 @@ public partial class WorkbenchToolWindowControl
         };
         if (!int.TryParse(OutputTokensBox.Text, out var tokens) || tokens < 1)
             throw new ArgumentException(UiText.Get("EnterAPositiveOutputTokenLimit"));
+        if (!double.TryParse(ResponseTimeoutBox.Text, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.CurrentCulture, out var timeoutMinutes) ||
+            double.IsNaN(timeoutMinutes) || double.IsInfinity(timeoutMinutes) || timeoutMinutes < 0 || timeoutMinutes > 1440)
+            throw new ArgumentException(UiText.Get("InvalidResponseTimeout"));
         var profile = new InferenceProfile { Model = ExternalModel.IsEditable ? ExternalModel.Text.Trim() : ExternalModel.SelectedItem as string ?? "", Endpoint = EndpointBox.Text.Trim(),
-            TenantId = AzureTenantBox.Text.Trim(), ClientId = AzureClientBox.Text.Trim(), KeyVariable = KeyVariableBox.Text.Trim(), OutputTokens = tokens, FileAccess = FileAccessBox.SelectedIndex, WorkspaceId = ApiWorkspaceBox.Text.Trim() };
+            TenantId = AzureTenantBox.Text.Trim(), ClientId = AzureClientBox.Text.Trim(), KeyVariable = KeyVariableBox.Text.Trim(), OutputTokens = tokens, ResponseTimeoutMinutes = timeoutMinutes,
+            FileAccess = FileAccessBox.SelectedIndex, WorkspaceId = ApiWorkspaceBox.Text.Trim() };
         if (profile.KeyVariable.Length != 0 && !System.Text.RegularExpressions.Regex.IsMatch(profile.KeyVariable, @"\A[A-Za-z_][A-Za-z0-9_]*\z"))
             throw new ArgumentException(UiText.Get("PasteInApiKey"));
         if (DirectKeyBox.Password.Trim().Length != 0) {

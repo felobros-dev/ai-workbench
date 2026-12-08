@@ -402,4 +402,7 @@
   <data name="ClaudeUsageInactive" xml:space="preserve"><value>Quota Claude : démarrez ou reconnectez la session.</value></data>
   <data name="ClaudeUsageAfterLogin" xml:space="preserve"><value>Quota Claude : enregistrez les réglages IA pour redémarrer après la connexion.</value></data>
   <data name="ClaudeUsageHint" xml:space="preserve"><value>Données de la ligne d’état officielle de Claude Code après une réponse avec un abonnement compatible. Les mises à jour suivent les événements de la CLI ; le portail peut afficher des données plus récentes.</value></data>
+  <data name="ResponseTimeoutMinutes" xml:space="preserve"><value>Temps d’attente maximal (minutes)</value></data>
+  <data name="ResponseTimeoutHint" xml:space="preserve"><value>0 désactive le délai d’expiration automatique de l’extension. Arrêter permet toujours d’annuler la demande. Sinon, indiquez le maximum en minutes ; les décimales sont acceptées. Les limites du serveur restent applicables.</value></data>
+  <data name="InvalidResponseTimeout" xml:space="preserve"><value>Indiquez un temps d’attente de 0 à 1440 minutes. 0 signifie sans délai d’expiration automatique.</value></data>
 </root>

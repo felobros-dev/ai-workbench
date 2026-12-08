@@ -22,6 +22,7 @@ public sealed class InferenceProfile
     public string ProtectedApiKey { get; set; } = "";
     public int FileAccess { get; set; }
     public int OutputTokens { get; set; } = 4096;
+    public double ResponseTimeoutMinutes { get; set; } = 5;
     public string TenantId { get; set; } = "";
     public string ClientId { get; set; } = "";
     public string WorkspaceId { get; set; } = "";
@@ -34,7 +35,7 @@ public sealed class InferenceProfile
 internal sealed class InferenceClient
 {
     private static readonly HttpClient shared = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false }) {
-        Timeout = TimeSpan.FromMinutes(5)
+        Timeout = System.Threading.Timeout.InfiniteTimeSpan
     };
     private readonly HttpClient client;
     private readonly Uri root;
@@ -42,8 +43,9 @@ internal sealed class InferenceClient
     private readonly bool anthropic;
     private readonly AiService service;
     private readonly string apiKey;
+    private readonly TimeSpan responseTimeout;
     private static readonly HttpClient lan = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false, UseProxy = false }) {
-        Timeout = TimeSpan.FromMinutes(5)
+        Timeout = System.Threading.Timeout.InfiniteTimeSpan
     };
 
     private static bool IsPrivateAddress(Uri address)
@@ -58,6 +60,10 @@ internal sealed class InferenceClient
 
     public InferenceClient(AiService service, InferenceProfile profile, HttpClient? client = null, string apiKey = "")
     {
+        if (double.IsNaN(profile.ResponseTimeoutMinutes) || double.IsInfinity(profile.ResponseTimeoutMinutes) ||
+            profile.ResponseTimeoutMinutes < 0 || profile.ResponseTimeoutMinutes > 1440)
+            throw new ArgumentException(UiText.Get("InvalidResponseTimeout"));
+        responseTimeout = profile.ResponseTimeoutMinutes == 0 ? System.Threading.Timeout.InfiniteTimeSpan : TimeSpan.FromMinutes(profile.ResponseTimeoutMinutes);
         if (service == AiService.AzureEntra && (!Guid.TryParseExact(profile.TenantId, "D", out _) ||
             !Guid.TryParseExact(profile.ClientId, "D", out _))) throw new ArgumentException(UiText.Get("AzureIdentityHint"));
         this.apiKey = apiKey;
@@ -96,6 +102,20 @@ internal sealed class InferenceClient
 
     private async Task<JObject> RequestAsync(string route, JObject? body, CancellationToken token)
     {
+        using var deadline = CancellationTokenSource.CreateLinkedTokenSource(token);
+        if (responseTimeout != System.Threading.Timeout.InfiniteTimeSpan) deadline.CancelAfter(responseTimeout);
+        try {
+            return await RequestCoreAsync(route, body, deadline.Token).ConfigureAwait(false);
+        } catch (OperationCanceledException ex) when (!token.IsCancellationRequested) {
+            var duration = responseTimeout == System.Threading.Timeout.InfiniteTimeSpan ? "" :
+                " (" + responseTimeout.TotalMinutes.ToString("0.###", CultureInfo.CurrentCulture) + " min)";
+            var operation = (body == null ? "GET " : "POST ") + new Uri(root, route).GetLeftPart(UriPartial.Path);
+            throw new HttpRequestException(UiText.Get("InferenceTimedOut") + duration + " (" + operation + ")", ex);
+        }
+    }
+
+    private async Task<JObject> RequestCoreAsync(string route, JObject? body, CancellationToken token)
+    {
         using var request = new HttpRequestMessage(body == null ? HttpMethod.Get : HttpMethod.Post, new Uri(root, route));
         var key = apiKey;
         if (key.Length == 0 && profile.KeyVariable.Length > 0) {
@@ -121,8 +141,6 @@ internal sealed class InferenceClient
         HttpResponseMessage response;
         try {
             response = await client.SendAsync(request, token).ConfigureAwait(false);
-        } catch (OperationCanceledException ex) when (!token.IsCancellationRequested) {
-            throw new HttpRequestException(UiText.Get("InferenceTimedOut") + " (" + operation + ")", ex);
         } catch (HttpRequestException ex) {
             throw new HttpRequestException(UiText.Get("InferenceConnectionFailure") + " (" + operation + ") " + ex.GetBaseException().Message, ex);
         }

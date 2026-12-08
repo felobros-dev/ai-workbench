@@ -402,4 +402,7 @@
   <data name="ClaudeUsageInactive" xml:space="preserve"><value>Cuota de Claude: inicia o vuelve a conectar la sesión.</value></data>
   <data name="ClaudeUsageAfterLogin" xml:space="preserve"><value>Cuota de Claude: guarda la configuración de IA para reiniciar tras iniciar sesión.</value></data>
   <data name="ClaudeUsageHint" xml:space="preserve"><value>Datos de la línea de estado oficial de Claude Code después de una respuesta con una suscripción compatible. Se actualizan con los eventos de la CLI; el portal puede mostrar datos más recientes.</value></data>
+  <data name="ResponseTimeoutMinutes" xml:space="preserve"><value>Tiempo máximo de espera (minutos)</value></data>
+  <data name="ResponseTimeoutHint" xml:space="preserve"><value>0 desactiva el tiempo de espera automático del complemento. Puedes cancelar la solicitud con Detener. En otro caso, indica el máximo en minutos; se permiten decimales. Siguen vigentes los límites del servidor.</value></data>
+  <data name="InvalidResponseTimeout" xml:space="preserve"><value>Introduce un tiempo de espera entre 0 y 1440 minutos. 0 significa sin tiempo de espera automático.</value></data>
 </root>
