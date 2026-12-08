@@ -73,13 +73,21 @@ public sealed class MarkdownView : RichTextBox
             Foreground = new SolidColorBrush(Color.FromRgb(220,226,234)), BorderThickness = new Thickness(0), Padding = new Thickness(0),
             HorizontalScrollBarVisibility = ScrollBarVisibility.Auto, VerticalScrollBarVisibility = ScrollBarVisibility.Disabled
         };
-        var copy = new Button { Content = UiText.Get("CopyCode"), ToolTip = UiText.Get("CopyCodeHint"),
-            Padding = new Thickness(5,2,5,2), FontSize = 11, IsEnabled = code.Length > 0 };
+        var copy = new Button { Content = new System.Windows.Shapes.Path {
+                Data = Geometry.Parse("M 4,3 V 1 H 13 V 11 H 11 M 1,4 H 10 V 14 H 1 Z"),
+                Width = 14, Height = 14, Stretch = Stretch.Uniform, StrokeThickness = 1.2,
+                Stroke = new SolidColorBrush(Color.FromRgb(180,190,202)), StrokeLineJoin = PenLineJoin.Round,
+                IsHitTestVisible = false },
+            ToolTip = UiText.Get("CopyCodeHint"), Width = 24, Height = 24,
+            Padding = new Thickness(3), Margin = new Thickness(0),
+            Background = Brushes.Transparent, BorderBrush = Brushes.Transparent,
+            HorizontalContentAlignment = HorizontalAlignment.Center, VerticalContentAlignment = VerticalAlignment.Center,
+            IsEnabled = code.Length > 0 };
         System.Windows.Automation.AutomationProperties.SetName(copy, UiText.Get("CopyCode"));
         copy.Click += (_, _) => {
             var start = text.SelectionStart; var length = text.SelectionLength;
             try {
-                text.SelectAll(); text.Copy(); copy.Content = UiText.Get("CodeCopied");
+                text.SelectAll(); text.Copy(); copy.ToolTip = UiText.Get("CodeCopied");
             } catch (System.Runtime.InteropServices.ExternalException) { copy.ToolTip = UiText.Get("ClipboardUnavailable"); }
             finally { text.Select(start, length); }
         };
