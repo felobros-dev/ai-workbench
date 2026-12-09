@@ -46,6 +46,7 @@ public partial class WorkbenchToolWindowControl : UserControl, IDisposable
     private bool deltaFlushPending;
     private string? sessionName;
     private string? sessionPreview;
+    private bool startupRestoreAttempted;
     private PermissionMode Permissions => (PermissionMode)Math.Max(0, PermissionBox.SelectedIndex);
     private string Model => (ModelBox.SelectedItem as Choice)?.Id ?? throw new InvalidOperationException(UiText.Get("SelectAModel"));
     private string? Effort => EffortBox.SelectedItem as string;
@@ -73,11 +74,41 @@ public partial class WorkbenchToolWindowControl : UserControl, IDisposable
         InitializeAi();
         Loaded += (_, _) => {
             if (disposed) return;
-            if (Providers.Terminal(preferences.Service) && ClaudeHost.Content == null)
-                _ = ReconnectCurrentProviderAsync();
+            _ = RestoreSavedProviderAsync();
             StartBalanceRefresh();
         };
         AddEntry(UiText.Get("Welcome"), UiText.Get("OpenAIToSelectAProviderAndModel"));
+    }
+
+    internal static bool HasSavedProvider(ClientPreferences value) => value.Service == AiService.Codex
+        ? !string.IsNullOrWhiteSpace(value.Model) || value.LastAccess[AiService.Codex.ToString()] != null
+        : value.Profiles[value.Service.ToString()] is JObject profile && profile["Model"]?.Type == JTokenType.String
+            && !string.IsNullOrWhiteSpace((string?)profile["Model"]);
+
+    internal bool StartupRestoreAttempted => startupRestoreAttempted;
+
+    internal Task RestoreSavedProviderAsync()
+    {
+        if (disposed || startupRestoreAttempted || !HasSavedProvider(preferences)) return Task.CompletedTask;
+        var workspaceReady = false;
+        if (Providers.Terminal(preferences.Service) || preferences.Service == AiService.Codex) {
+            ThreadHelper.ThrowIfNotOnUIThread();
+            try { workspaceReady = System.IO.Directory.Exists(CurrentWorkspace()); }
+            catch (Exception ex) when (ex is ArgumentException || ex is System.IO.IOException || ex is InvalidOperationException || ex is System.Runtime.InteropServices.COMException) { }
+        }
+        return RestoreSavedProviderCoreAsync(workspaceReady);
+    }
+
+    private Task RestoreSavedProviderCoreAsync(bool workspaceReady)
+    {
+        if (disposed || startupRestoreAttempted || !HasSavedProvider(preferences) || actionBusy || tracker.Busy || EditingAi)
+            return Task.CompletedTask;
+        if ((Providers.Terminal(preferences.Service) || preferences.Service == AiService.Codex) && !workspaceReady) {
+            StatusLabel.Text = UiText.Get("StartupWaitingForSolution");
+            return Task.CompletedTask;
+        }
+        startupRestoreAttempted = true;
+        return ReconnectCurrentProviderAsync();
     }
     private async Task RunAsync(Func<Task> action)
     {
@@ -139,7 +170,7 @@ public partial class WorkbenchToolWindowControl : UserControl, IDisposable
         try
         {
             await Rpc.RequestAsync("initialize", new JObject {
-                ["clientInfo"] = new JObject { ["name"] = "ai_workbench", ["title"] = "AI Workbench", ["version"] = "0.3.23" },
+                ["clientInfo"] = new JObject { ["name"] = "ai_workbench", ["title"] = "AI Workbench", ["version"] = "0.3.24" },
                 ["capabilities"] = new JObject { ["experimentalApi"] = true }
             });
             await Rpc.NotifyAsync("initialized");

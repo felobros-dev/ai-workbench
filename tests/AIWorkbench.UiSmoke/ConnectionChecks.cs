@@ -36,6 +36,7 @@ internal static class ConnectionChecks
 
     internal static void Run()
     {
+        StartupRestore();
         FailedSaveDoesNotConnect();
         var listener = new TcpListener(IPAddress.Loopback, 0); listener.Start();
         var bodies = new List<JObject>();
@@ -152,5 +153,48 @@ internal static class ConnectionChecks
         Check(attempts == 0 && panel.Visibility == Visibility.Visible && prefs.Serialize() == original
             && ((TextBlock)pane.FindName("StatusLabel")).Text.Contains("test save failure"),
             "Storage failure must preserve the previous profile and must not trigger a connection attempt.");
+    }
+
+    private static void StartupRestore()
+    {
+        foreach (var service in (AiService[])Enum.GetValues(typeof(AiService))) {
+            var prefs = new ClientPreferences { Service = service, Model = service == AiService.Codex ? "saved-codex" : "" };
+            var profile = InferenceProfile.Default(service); profile.Model = "saved-" + service;
+            prefs.Profiles[service.ToString()] = JObject.FromObject(profile);
+            var calls = 0;
+            var gate = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+            Func<AiService, InferenceProfile, Task> connect = (selected, saved) => {
+                Check(selected == service && (service == AiService.Codex || saved.Model == profile.Model), "Startup selected a different provider or model.");
+                calls++; return gate.Task;
+            };
+            using var pane = (WorkbenchToolWindowControl)Activator.CreateInstance(typeof(WorkbenchToolWindowControl), Private, null,
+                new object?[] { ClientPreferences.Parse(prefs.Serialize()), null, connect }, null)!;
+            var restore = pane.GetType().GetMethod("RestoreSavedProviderCoreAsync", Private)!;
+            var native = service == AiService.Codex || service == AiService.ClaudeWeb || service == AiService.GrokBuild || service == AiService.Antigravity;
+            var first = (Task)restore.Invoke(pane, new object[] { false })!;
+            if (native) {
+                Check(first.IsCompleted && calls == 0, "CLI startup must wait for an available workspace.");
+                first = (Task)restore.Invoke(pane, new object[] { true })!;
+            }
+            Check(calls == 1 && ((SolidColorBrush)((Ellipse)pane.FindName("ConnectionStatusDot")).Fill).Color == Colors.Orange,
+                "Saved provider must start once and display orange, including Claude Code.");
+            restore.Invoke(pane, new object[] { true });
+            Check(calls == 1, "Repeated startup callbacks duplicated a pending connection.");
+            if (service == AiService.Compatible) gate.SetException(new InvalidOperationException("test startup failure"));
+            else gate.SetResult(true);
+            Wait(() => first.IsCompleted);
+            restore.Invoke(pane, new object[] { true });
+            Check(calls == 1, "Reloading a pane must not repeat its initial attempt or an initial failure.");
+            if (service == AiService.Compatible)
+                Check(((TextBlock)pane.FindName("StatusLabel")).Text.Contains("test startup failure"), "Startup failure was hidden.");
+        }
+        var emptyCalls = 0;
+        Func<AiService, InferenceProfile, Task> noConnection = (_, _) => { emptyCalls++; return Task.CompletedTask; };
+        using (var pane = (WorkbenchToolWindowControl)Activator.CreateInstance(typeof(WorkbenchToolWindowControl), Private, null,
+            new object?[] { new ClientPreferences(), null, noConnection }, null)!) {
+            pane.GetType().GetMethod("RestoreSavedProviderCoreAsync", Private)!.Invoke(pane, new object[] { true });
+            Check(emptyCalls == 0, "A new installation must not connect an unconfigured provider.");
+        }
+        Console.WriteLine("PASS startup restores every saved provider/model once, waits for CLI workspace readiness, preserves Claude Code mode, and avoids retries on pane reload.");
     }
 }

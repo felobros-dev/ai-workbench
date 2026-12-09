@@ -447,4 +447,5 @@
   <data name="ReconnectHint" xml:space="preserve"><value>Click to reconnect the active provider using its saved settings.</value></data>
   <data name="ReconnectApiHint" xml:space="preserve"><value>Click to test the active provider using its saved settings. A short model request may use API credit or quota.</value></data>
   <data name="Reconnecting" xml:space="preserve"><value>Reconnecting…</value></data>
+  <data name="StartupWaitingForSolution" xml:space="preserve"><value>Waiting for a solution or workspace to restore the saved AI provider.</value></data>
 </root>

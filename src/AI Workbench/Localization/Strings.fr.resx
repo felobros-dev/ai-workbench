@@ -447,4 +447,5 @@
   <data name="ReconnectHint" xml:space="preserve"><value>Cliquez pour reconnecter le fournisseur actif avec les réglages enregistrés.</value></data>
   <data name="ReconnectApiHint" xml:space="preserve"><value>Cliquez pour tester le fournisseur actif avec les réglages enregistrés. La courte requête au modèle peut consommer du crédit ou du quota API.</value></data>
   <data name="Reconnecting" xml:space="preserve"><value>Reconnexion en cours…</value></data>
+  <data name="StartupWaitingForSolution" xml:space="preserve"><value>En attente d’une solution ou d’un dossier de travail pour réactiver le fournisseur IA enregistré.</value></data>
 </root>
