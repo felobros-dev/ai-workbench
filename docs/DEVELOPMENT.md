@@ -83,7 +83,9 @@ Use GitHub Issues for sanitized bug reports and feature requests. Support and re
 
 **Retrieve models** loads the service's catalog. Where manual model entry is available, use the model ID shown in your provider account. Azure requires a deployment name.
 
-**Test model** sends a short request using the chosen profile's quota or API credits. Direct API profiles show **Connected** after a successful inference response.
+**Test model** sends a short request using the chosen profile's quota or API credits. The status indicator beside the active provider/model is green after connection is confirmed and red otherwise; hover over it for localized status details. For API/local profiles, green reflects the last successful model test or response, rather than a continuous server health check.
+
+Click the red indicator to retry the active provider with its saved settings. Codex reconnects through its existing connection workflow; official terminal integrations restart or recheck their session. API/local integrations send the same short test as **Test model**, which can use quota or credit. Unsaved provider selections and edits are not applied by this action. The button is disabled while a retry is running; failure leaves the indicator red and shows details in the panel.
 
 The expandable AI settings area uses a bounded dark gray background and compact controls. Hover over each field or action for localized help. The provider selector labels OpenAI as **ChatGPT (OpenAI)** and Anthropic as **Claude (Anthropic)**; the selected access method still determines subscription or API use.
 

@@ -444,4 +444,7 @@
   <data name="TerminalFontHint" xml:space="preserve"><value>Scegli il carattere monospaziato del terminale integrato. Anteprima e terminale attivo si aggiornano subito; salva per conservare la scelta.</value></data>
   <data name="TerminalSizeHint" xml:space="preserve"><value>Dimensione in punti dei caratteri del terminale. Anteprima e terminale attivo si aggiornano subito; salva per conservare la dimensione.</value></data>
   <data name="SaveAiHint" xml:space="preserve"><value>Verifica e salva fornitore, modalità di accesso, modello e impostazioni selezionati, poi chiude questa sezione per lasciare spazio alla chat.</value></data>
+  <data name="ReconnectHint" xml:space="preserve"><value>Clicca per riconnettere il fornitore attivo usando le impostazioni salvate.</value></data>
+  <data name="ReconnectApiHint" xml:space="preserve"><value>Clicca per provare il fornitore attivo con le impostazioni salvate. La breve richiesta al modello può consumare credito o quota API.</value></data>
+  <data name="Reconnecting" xml:space="preserve"><value>Riconnessione in corso…</value></data>
 </root>

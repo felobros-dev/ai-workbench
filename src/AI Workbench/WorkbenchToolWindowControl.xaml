@@ -14,7 +14,11 @@
   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*" MinHeight="80"/><RowDefinition Height="6"/><RowDefinition Height="140" MinHeight="110"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
   <StackPanel Grid.Row="0">
    <DockPanel LastChildFill="True"><Button x:Name="RenameCurrentSessionButton" DockPanel.Dock="Right" Padding="6" AutomationProperties.Name="{ui:Tr RenameCurrentSession}" IsEnabled="False" Click="RenameCurrentSession_Click" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr ChangeTheNameOfTheCurrentSession}"><Path Width="14" Height="14" Stretch="Uniform" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Data="M 0,10 L 0,14 L 4,14 L 12,6 L 8,2 Z M 9,1 L 13,5 L 14,4 C 14.6,3.4 14.6,2.6 14,2 L 12,0 C 11.4,-0.6 10.6,-0.6 10,0 Z"/></Button><TextBlock x:Name="SessionNameLabel" Text="{ui:Tr NewSession}" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,0,8,0" ToolTipService.ShowDuration="3000" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/></DockPanel>
-   <DockPanel><Button x:Name="AiButton" DockPanel.Dock="Left" VerticalAlignment="Center" FontSize="14" Content="{ui:Tr AI}" Click="ToggleAi_Click" ToolTip="{ui:Tr ToggleAiHint}"/><TextBlock x:Name="AiSummary" VerticalAlignment="Center" FontSize="12" Margin="8,2,0,2" TextWrapping="Wrap" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/></DockPanel>
+   <DockPanel><Button x:Name="AiButton" DockPanel.Dock="Left" VerticalAlignment="Center" FontSize="14" Content="{ui:Tr AI}" Click="ToggleAi_Click" ToolTip="{ui:Tr ToggleAiHint}"/>
+    <Button x:Name="ConnectionStatusButton" DockPanel.Dock="Right" Style="{StaticResource ConnectionIndicator}" VerticalAlignment="Center" Margin="6,0,0,0" Click="Reconnect_Click" ToolTip="{ui:Tr ReconnectHint}" AutomationProperties.Name="{ui:Tr Disconnected}">
+     <Ellipse x:Name="ConnectionStatusDot" Width="12" Height="12" Fill="#EF5350"/>
+    </Button>
+    <TextBlock x:Name="AiSummary" VerticalAlignment="Center" FontSize="12" Margin="8,2,0,2" TextWrapping="Wrap" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/></DockPanel>
    <ScrollViewer x:Name="AiPanel" Visibility="Collapsed" MaxHeight="310" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
                  Background="#333333" Foreground="#F5F5F5" BorderBrush="#606060" BorderThickness="1" Padding="8" Margin="0,4,0,8">
     <ScrollViewer.Resources>
@@ -48,10 +52,9 @@
     <StackPanel x:Name="ClaudeOptions">
      <WrapPanel VerticalAlignment="Center">
       <Button x:Name="ClaudeLogin" Content="{ui:Tr SignInWithClaude}" Click="ClaudeLogin_Click" ToolTip="{ui:Tr ClaudeSignInHint}"/>
-      <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="4,0,10,0">
-       <Ellipse x:Name="ClaudeStatusDot" Width="9" Height="9" Fill="Gray" Margin="0,0,5,0"/>
-       <TextBlock x:Name="ClaudeStatusLabel" Text="{ui:Tr Disconnected}"/>
-      </StackPanel>
+      <Button x:Name="ClaudeStatusButton" Style="{StaticResource ConnectionIndicator}" VerticalAlignment="Center" Margin="2,0,8,0" Click="Reconnect_Click" ToolTip="{ui:Tr Disconnected}" AutomationProperties.Name="{ui:Tr Disconnected}">
+       <Ellipse x:Name="ClaudeStatusDot" Width="12" Height="12" Fill="#EF5350"/>
+      </Button>
       <Button x:Name="ClaudeUsage" Content="{ui:Tr SubscriptionUsage}" Click="ClaudeUsage_Click" ToolTip="{ui:Tr UsagePortalHint}"/>
      </WrapPanel>
      <WrapPanel>

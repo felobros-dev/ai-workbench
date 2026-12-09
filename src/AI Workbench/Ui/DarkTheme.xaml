@@ -57,6 +57,21 @@
   </Setter.Value></Setter>
  </Style>
 
+ <Style x:Key="ConnectionIndicator" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+  <Setter Property="Width" Value="24"/><Setter Property="Height" Value="24"/><Setter Property="MinHeight" Value="24"/>
+  <Setter Property="Margin" Value="0"/><Setter Property="Padding" Value="4"/><Setter Property="Cursor" Value="Hand"/>
+  <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+   <Border x:Name="IndicatorFrame" Background="Transparent" BorderBrush="Transparent" BorderThickness="1" CornerRadius="12">
+    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+   </Border>
+   <ControlTemplate.Triggers>
+    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="IndicatorFrame" Property="Background" Value="#2B333D"/></Trigger>
+    <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="IndicatorFrame" Property="BorderBrush" Value="{StaticResource AccentBrush}"/></Trigger>
+    <Trigger Property="IsEnabled" Value="False"><Setter Property="Cursor" Value="Arrow"/></Trigger>
+   </ControlTemplate.Triggers>
+  </ControlTemplate></Setter.Value></Setter>
+ </Style>
+
  <Style TargetType="TextBox"><Setter Property="ToolTipService.ShowDuration" Value="3000"/>
   <Setter Property="Padding" Value="5"/><Setter Property="FontSize" Value="{StaticResource WorkbenchFontSize}"/>
   <Setter Property="Background" Value="#191B1F"/><Setter Property="Foreground" Value="{StaticResource TextBrush}"/>

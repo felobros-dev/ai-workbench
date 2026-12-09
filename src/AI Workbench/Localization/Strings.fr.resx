@@ -444,4 +444,7 @@
   <data name="TerminalFontHint" xml:space="preserve"><value>Choisissez la police à chasse fixe du terminal intégré. L’aperçu et le terminal actif sont actualisés immédiatement ; enregistrez pour conserver le choix.</value></data>
   <data name="TerminalSizeHint" xml:space="preserve"><value>Taille en points de la police du terminal. L’aperçu et le terminal actif sont actualisés immédiatement ; enregistrez pour conserver la taille.</value></data>
   <data name="SaveAiHint" xml:space="preserve"><value>Valide et enregistre le fournisseur, le mode d’accès, le modèle et les réglages sélectionnés, puis ferme cette section pour libérer de la place pour le chat.</value></data>
+  <data name="ReconnectHint" xml:space="preserve"><value>Cliquez pour reconnecter le fournisseur actif avec les réglages enregistrés.</value></data>
+  <data name="ReconnectApiHint" xml:space="preserve"><value>Cliquez pour tester le fournisseur actif avec les réglages enregistrés. La courte requête au modèle peut consommer du crédit ou du quota API.</value></data>
+  <data name="Reconnecting" xml:space="preserve"><value>Reconnexion en cours…</value></data>
 </root>

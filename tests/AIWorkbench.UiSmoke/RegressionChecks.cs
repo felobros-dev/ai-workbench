@@ -33,6 +33,7 @@ internal static class RegressionChecks
         ProviderPanel();
         PreferencesChecks.Run();
         FileUiChecks.Run();
+        ConnectionChecks.Run();
         SessionHeader(control);
         Usage(control);
         UsageFooter(control);
@@ -57,7 +58,7 @@ internal static class RegressionChecks
     {
         using var pane = new WorkbenchToolWindowControl();
         var prompt = (TextBox)pane.FindName("PromptBox");
-        var status = (TextBlock)pane.FindName("ClaudeStatusLabel");
+        var status = (TextBlock)pane.FindName("ProviderHint");
         var message = new AIWorkbench.Ui.MarkdownView { Text = "Chat" };
         var approvals = (StackPanel)pane.FindName("ApprovalHost");
         approvals.Children.Add(message);
