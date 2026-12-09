@@ -54,9 +54,13 @@ public partial class WorkbenchToolWindowControl : UserControl, IDisposable
     public WorkbenchToolWindowControl() : this(ReadPreferences(), StorePreferences) { }
 #pragma warning restore VSTHRD010
     internal WorkbenchToolWindowControl(ClientPreferences preferences, Action<ClientPreferences>? savePreferences)
+        : this(preferences, savePreferences, null) { }
+    internal WorkbenchToolWindowControl(ClientPreferences preferences, Action<ClientPreferences>? savePreferences,
+        Func<AiService, InferenceProfile, Task>? connectProvider)
     {
         this.preferences = preferences;
         this.savePreferences = savePreferences;
+        this.connectProvider = connectProvider;
         InitializeComponent();
         AddHandler(ToolTipService.ToolTipOpeningEvent, new ToolTipEventHandler((_, e) => {
             if (e.OriginalSource is DependencyObject owner) ToolTipService.SetShowDuration(owner, 3000);
@@ -69,7 +73,8 @@ public partial class WorkbenchToolWindowControl : UserControl, IDisposable
         InitializeAi();
         Loaded += (_, _) => {
             if (disposed) return;
-            if (Providers.Terminal(preferences.Service) && ClaudeHost.Content == null) _ = RunAsync(StartTerminalAsync);
+            if (Providers.Terminal(preferences.Service) && ClaudeHost.Content == null)
+                _ = ReconnectCurrentProviderAsync();
             StartBalanceRefresh();
         };
         AddEntry(UiText.Get("Welcome"), UiText.Get("OpenAIToSelectAProviderAndModel"));
@@ -134,7 +139,7 @@ public partial class WorkbenchToolWindowControl : UserControl, IDisposable
         try
         {
             await Rpc.RequestAsync("initialize", new JObject {
-                ["clientInfo"] = new JObject { ["name"] = "ai_workbench", ["title"] = "AI Workbench", ["version"] = "0.3.22" },
+                ["clientInfo"] = new JObject { ["name"] = "ai_workbench", ["title"] = "AI Workbench", ["version"] = "0.3.23" },
                 ["capabilities"] = new JObject { ["experimentalApi"] = true }
             });
             await Rpc.NotifyAsync("initialized");
@@ -147,7 +152,7 @@ public partial class WorkbenchToolWindowControl : UserControl, IDisposable
         }
         catch { CloseConnection(); throw; }
     }
-    private void Connect_Click(object sender, RoutedEventArgs e) => _ = RunAsync(ConnectAsync);
+    private void Connect_Click(object sender, RoutedEventArgs e) => _ = RunAsync(() => WithConnectionAttemptAsync(AiService.Codex, ConnectAsync));
     private async Task ReadAccountAsync()
     {
         var epoch = generation;

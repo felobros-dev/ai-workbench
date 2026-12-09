@@ -57,7 +57,7 @@ internal static class RegressionChecks
 
     private static void ProviderPanel()
     {
-        using var pane = new WorkbenchToolWindowControl();
+        using var pane = ConnectionChecks.CreateWithoutNetwork(new ClientPreferences());
         var prompt = (TextBox)pane.FindName("PromptBox");
         var status = (TextBlock)pane.FindName("ProviderHint");
         var message = new AIWorkbench.Ui.MarkdownView { Text = "Chat" };

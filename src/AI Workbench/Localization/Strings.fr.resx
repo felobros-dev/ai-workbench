@@ -422,7 +422,7 @@
   <data name="CodeCopied" xml:space="preserve"><value>Copié</value></data>
   <data name="ClipboardUnavailable" xml:space="preserve"><value>Le presse-papiers est occupé. Réessayez.</value></data>
   <data name="CodeBlock" xml:space="preserve"><value>Code</value></data>
-  <data name="ToggleAiHint" xml:space="preserve"><value>Ouvre les réglages IA. Un second clic valide et enregistre les choix, puis revient au chat.</value></data>
+  <data name="ToggleAiHint" xml:space="preserve"><value>Ouvre les réglages IA. Un second clic enregistre et revient au chat. Si le fournisseur est déconnecté, retente automatiquement ; le test API/local peut consommer du quota ou du crédit.</value></data>
   <data name="ProviderFamilyHint" xml:space="preserve"><value>Choisissez le fournisseur IA. Les modes d’accès, les modèles et les réglages enregistrés dépendent de ce choix.</value></data>
   <data name="AccessMethodHint" xml:space="preserve"><value>Choisissez l’abonnement via la CLI officielle ou l’accès API direct. Les identifiants et la facturation dépendent du mode choisi.</value></data>
   <data name="ProviderConsoleHint" xml:space="preserve"><value>Ouvre dans le navigateur la console officielle du fournisseur pour gérer les accès, les clés API et la facturation.</value></data>
@@ -443,7 +443,7 @@
   <data name="ClaudeSignInHint" xml:space="preserve"><value>Lance la connexion officielle à Claude Code pour votre compte Anthropic. Terminez l’autorisation dans la fenêtre ouverte ; l’indicateur affiche le résultat.</value></data>
   <data name="TerminalFontHint" xml:space="preserve"><value>Choisissez la police à chasse fixe du terminal intégré. L’aperçu et le terminal actif sont actualisés immédiatement ; enregistrez pour conserver le choix.</value></data>
   <data name="TerminalSizeHint" xml:space="preserve"><value>Taille en points de la police du terminal. L’aperçu et le terminal actif sont actualisés immédiatement ; enregistrez pour conserver la taille.</value></data>
-  <data name="SaveAiHint" xml:space="preserve"><value>Valide et enregistre le fournisseur, le mode d’accès, le modèle et les réglages sélectionnés, puis ferme cette section pour libérer de la place pour le chat.</value></data>
+  <data name="SaveAiHint" xml:space="preserve"><value>Enregistre et active le fournisseur et les réglages, puis ferme cette section. Si déconnecté, retente automatiquement ; le test API/local peut consommer du quota ou du crédit.</value></data>
   <data name="ReconnectHint" xml:space="preserve"><value>Cliquez pour reconnecter le fournisseur actif avec les réglages enregistrés.</value></data>
   <data name="ReconnectApiHint" xml:space="preserve"><value>Cliquez pour tester le fournisseur actif avec les réglages enregistrés. La courte requête au modèle peut consommer du crédit ou du quota API.</value></data>
   <data name="Reconnecting" xml:space="preserve"><value>Reconnexion en cours…</value></data>

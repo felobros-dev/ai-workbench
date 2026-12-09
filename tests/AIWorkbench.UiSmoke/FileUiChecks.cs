@@ -22,7 +22,7 @@ internal static class FileUiChecks
     private static object? Invoke(object target, string name, params object?[] args) => target.GetType().GetMethod(name, Private)!.Invoke(target, args);
     private static T Named<T>(WorkbenchToolWindowControl pane, string name) => (T)pane.FindName(name);
     private static WorkbenchToolWindowControl Create(ClientPreferences preferences, Action<ClientPreferences>? save = null) =>
-        (WorkbenchToolWindowControl)Activator.CreateInstance(typeof(WorkbenchToolWindowControl), Private, null, new object?[] { preferences, save }, null)!;
+        ConnectionChecks.CreateWithoutNetwork(preferences, save);
     private static void Pump(Task task)
     {
         var deadline = DateTime.UtcNow.AddSeconds(5);

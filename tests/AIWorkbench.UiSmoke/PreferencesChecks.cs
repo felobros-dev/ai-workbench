@@ -16,7 +16,7 @@ internal static class PreferencesChecks
     private static void Check(bool ok, string message) { if (!ok) throw new Exception(message); }
     private static T Named<T>(WorkbenchToolWindowControl control, string name) => (T)control.FindName(name);
     private static WorkbenchToolWindowControl Create(ClientPreferences preferences, Action<ClientPreferences>? save = null)
-        => (WorkbenchToolWindowControl)Activator.CreateInstance(typeof(WorkbenchToolWindowControl), Private, null, new object?[] { preferences, save }, null)!;
+        => ConnectionChecks.CreateWithoutNetwork(preferences, save);
 
     public static void Run()
     {

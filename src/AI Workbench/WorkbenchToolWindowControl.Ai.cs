@@ -29,6 +29,9 @@ public partial class WorkbenchToolWindowControl
     private Process? claudeLoginProcess;
     private AiService? verifiedApiService;
     private InferenceProfile? verifiedApiProfile;
+    private readonly Func<AiService, InferenceProfile, Task>? connectProvider;
+    private AiService? connectingService;
+    private string claudeConnectionStatus = "Disconnected";
 
     private bool ApiIsVerified(AiService service, InferenceProfile profile) =>
         verifiedApiService == service && verifiedApiProfile != null && verifiedApiProfile.Model == profile.Model
@@ -271,9 +274,7 @@ public partial class WorkbenchToolWindowControl
             StatusLabel.Text = UiText.Get("AISettingsSaved");
             UpdateControls();
             StartBalanceRefresh();
-            if (Providers.Terminal(next) && ClaudeHost.Content == null) _ = RunAsync(StartTerminalAsync);
-            if (next == AiService.Codex && (process == null || process.Rpc.IsClosed))
-                _ = RunAsync(ConnectAsync);
+            _ = ReconnectCurrentProviderAsync();
         } catch (Exception ex) { StatusLabel.Text = ex.Message; }
     }
 
@@ -298,14 +299,41 @@ public partial class WorkbenchToolWindowControl
         } finally { inferenceRequest = null; }
     });
 
-    private void ProbeModel_Click(object sender, RoutedEventArgs e) => _ = RunAsync(() => ProbeApiAsync(DraftService, ReadProfile()));
+    private void ProbeModel_Click(object sender, RoutedEventArgs e) => _ = RunAsync(() =>
+        WithConnectionAttemptAsync(DraftService, () => ProbeApiAsync(DraftService, ReadProfile())));
 
     private void Reconnect_Click(object sender, RoutedEventArgs e)
     {
         if (sender is Button button && !button.IsEnabled) return;
-        _ = RunAsync(async () => {
-            var service = preferences.Service;
+        _ = ReconnectCurrentProviderAsync();
+    }
+
+    private bool ProviderIsReady(AiService service) => service == AiService.Codex
+        ? subscriptionAccount && process != null && !process.Rpc.IsClosed && ModelBox.SelectedItem != null
+        : service == AiService.ClaudeWeb ? claudeAuthenticated && activeTerminal?.IsRunning == true
+        : Providers.Terminal(service) ? activeTerminal?.IsRunning == true : ApiIsVerified(service, Profile(service));
+
+    private bool ProviderIsConnecting(AiService service) => connectingService == service
+        || Providers.Terminal(service) && startingTerminal != null
+        || service == AiService.ClaudeWeb && (claudeConnectionStatus == "CheckingLogin" || claudeConnectionStatus == "PendingLogin");
+
+    private Task ReconnectCurrentProviderAsync()
+    {
+        var service = preferences.Service;
+        // A passive Claude sign-in check must not suppress starting the newly saved session.
+        if (ProviderIsReady(service) || connectingService == service || Providers.Terminal(service) && startingTerminal != null)
+            return Task.CompletedTask;
+        return RunAsync(() => WithConnectionAttemptAsync(service, async () => {
             StatusLabel.Text = UiText.Get("Reconnecting");
+            if (connectProvider != null) {
+                var profile = Profile(service);
+                await connectProvider(service, profile);
+                if (!disposed && !Providers.Terminal(service) && service != AiService.Codex) {
+                    verifiedApiService = service; verifiedApiProfile = profile;
+                }
+                if (!disposed) StatusLabel.Text = UiText.Get("Completed");
+                return;
+            }
             if (service == AiService.Codex) { await ConnectAsync(); return; }
             if (Providers.Terminal(service)) {
                 if (service == AiService.ClaudeWeb && activeTerminal?.IsRunning == true) {
@@ -319,7 +347,22 @@ public partial class WorkbenchToolWindowControl
                 return;
             }
             await ProbeApiAsync(service, Profile(service));
-        });
+        }));
+    }
+
+    private async Task WithConnectionAttemptAsync(AiService service, Func<Task> connect)
+    {
+        connectingService = service;
+        UpdateProviderControls();
+        try { await connect(); }
+        catch (Exception ex) {
+            if (!disposed && service == AiService.ClaudeWeb) ShowClaudeStatus("Disconnected", false, ex.Message);
+            throw;
+        }
+        finally {
+            connectingService = null;
+            if (!disposed) UpdateProviderControls();
+        }
     }
 
     private async Task ProbeApiAsync(AiService service, InferenceProfile profile)
@@ -347,7 +390,9 @@ public partial class WorkbenchToolWindowControl
     private void ShowClaudeStatus(string key, bool authenticated, string? detail = null)
     {
         claudeAuthenticated = authenticated;
-        ClaudeStatusDot.Fill = authenticated ? Brushes.LimeGreen : new SolidColorBrush(Color.FromRgb(239,83,80));
+        claudeConnectionStatus = key;
+        ClaudeStatusDot.Fill = key == "CheckingLogin" || key == "PendingLogin" ? Brushes.Orange
+            : authenticated ? Brushes.LimeGreen : new SolidColorBrush(Color.FromRgb(239,83,80));
         var state = UiText.Get(key);
         ClaudeStatusButton.ToolTip = state + (string.IsNullOrEmpty(detail) ? "" : "\n" + detail)
             + (!authenticated && claudeLoginProcess == null && preferences.Service == AiService.ClaudeWeb ? "\n" + UiText.Get("ReconnectHint") : "");
@@ -404,19 +449,18 @@ public partial class WorkbenchToolWindowControl
         var model = codex ? (ModelBox.SelectedItem as Choice)?.Id ?? preferences.Model : Profile(service).Model;
         ConfigureUsageFooter(service);
         AiSummary.Text = ServiceNames[(int)service] + (model.Length == 0 ? "" : " · " + model);
-        var ready = codex ? subscriptionAccount && process != null && !process.Rpc.IsClosed && ModelBox.SelectedItem != null
-            : service == AiService.ClaudeWeb ? claudeAuthenticated && activeTerminal?.IsRunning == true
-            : web ? activeTerminal?.IsRunning == true : ApiIsVerified(service, Profile(service));
-        ConnectionStatusDot.Fill = ready ? Brushes.LimeGreen : new SolidColorBrush(Color.FromRgb(239,83,80));
-        var connectionState = UiText.Get(ready ? "Connected" : "Disconnected");
-        ConnectionStatusButton.ToolTip = connectionState + (ready ? "" : "\n" + UiText.Get(!codex && !web ? "ReconnectApiHint" : "ReconnectHint"));
+        var ready = ProviderIsReady(service);
+        var connecting = ProviderIsConnecting(service);
+        ConnectionStatusDot.Fill = connecting ? Brushes.Orange : ready ? Brushes.LimeGreen : new SolidColorBrush(Color.FromRgb(239,83,80));
+        var connectionState = UiText.Get(connecting ? "Reconnecting" : ready ? "Connected" : "Disconnected");
+        ConnectionStatusButton.ToolTip = connectionState + (ready || connecting ? "" : "\n" + UiText.Get(!codex && !web ? "ReconnectApiHint" : "ReconnectHint"));
         System.Windows.Automation.AutomationProperties.SetName(ConnectionStatusButton, connectionState);
-        ConnectionStatusButton.IsEnabled = !ready && !actionBusy && !tracker.Busy
+        ConnectionStatusButton.IsEnabled = !ready && !connecting && !actionBusy && !tracker.Busy
             && (service != AiService.ClaudeWeb || claudeLoginProcess == null);
         ClaudeStatusButton.IsEnabled = !claudeAuthenticated && preferences.Service == AiService.ClaudeWeb
-            && !actionBusy && !tracker.Busy && claudeLoginProcess == null;
+            && !connecting && !actionBusy && !tracker.Busy && claudeLoginProcess == null;
         ClaudeLogin.IsEnabled = claudeLoginProcess == null;
-        AiPanel.IsEnabled = AiButton.IsEnabled = !actionBusy && !tracker.Busy;
+        AiPanel.IsEnabled = AiButton.IsEnabled = !connecting && !actionBusy && !tracker.Busy;
         SessionButtons.Visibility = Show(codex);
         ApiNewChat.Visibility = Show(!codex && !web);
         ApiNewChat.IsEnabled = !actionBusy && !EditingAi;

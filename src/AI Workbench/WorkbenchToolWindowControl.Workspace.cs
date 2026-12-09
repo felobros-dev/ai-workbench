@@ -42,6 +42,7 @@ public partial class WorkbenchToolWindowControl
     private async Task StartClaudeAsync()
     {
         await ThreadHelper.JoinableTaskFactory.SwitchToMainThreadAsync();
+        claudeStatusRevision++; // Ignore a late passive sign-in check once session startup takes over.
         var directory = CurrentWorkspace();
         var model = Profile(AiService.ClaudeWeb).Model;
         CheckClaudeModel(model);
@@ -61,8 +62,13 @@ public partial class WorkbenchToolWindowControl
     private void AttachTerminal(ProjectTerminal terminal)
     {
         activeTerminal = terminal;
+        startingTerminal = terminal;
         terminal.SetFont(preferences.ClaudeFont, preferences.ClaudeFontSize);
-        terminal.Started += UpdateProviderControls;
+        terminal.Started += () => {
+            if (activeTerminal != terminal) return;
+            startingTerminal = null;
+            UpdateProviderControls();
+        };
         terminal.Exited += () => {
             if (disposed || activeTerminal != terminal) return;
             StopClaude();
@@ -74,8 +80,10 @@ public partial class WorkbenchToolWindowControl
     }
 
     private ProjectTerminal? activeTerminal;
+    private ProjectTerminal? startingTerminal;
     private void StopClaude()
     {
+        startingTerminal = null;
         activeTerminal?.Dispose();
         activeTerminal = null;
         ClaudeHost.Content = null;

@@ -422,7 +422,7 @@
   <data name="CodeCopied" xml:space="preserve"><value>Copiado</value></data>
   <data name="ClipboardUnavailable" xml:space="preserve"><value>El portapapeles está ocupado. Vuelve a copiar.</value></data>
   <data name="CodeBlock" xml:space="preserve"><value>Código</value></data>
-  <data name="ToggleAiHint" xml:space="preserve"><value>Abre la configuración de IA. Otro clic valida y guarda las opciones y vuelve al chat.</value></data>
+  <data name="ToggleAiHint" xml:space="preserve"><value>Abre la configuración de IA. Otro clic guarda y vuelve al chat. Si el proveedor está desconectado, reintenta automáticamente; la prueba API/local puede consumir cuota o crédito.</value></data>
   <data name="ProviderFamilyHint" xml:space="preserve"><value>Elige el proveedor de IA. Los métodos de acceso, modelos y ajustes guardados dependen de esta selección.</value></data>
   <data name="AccessMethodHint" xml:space="preserve"><value>Elige acceso por suscripción mediante la CLI oficial o acceso directo por API. Las credenciales y los costes dependen del método.</value></data>
   <data name="ProviderConsoleHint" xml:space="preserve"><value>Abre en el navegador la consola oficial del proveedor para gestionar acceso, claves API y facturación.</value></data>
@@ -443,7 +443,7 @@
   <data name="ClaudeSignInHint" xml:space="preserve"><value>Inicia el acceso oficial a Claude Code con tu cuenta de Anthropic. Completa la autorización en la ventana abierta; el indicador muestra el estado de conexión.</value></data>
   <data name="TerminalFontHint" xml:space="preserve"><value>Elige la fuente monoespaciada del terminal integrado. La vista previa y el terminal activo se actualizan al instante; guarda para conservarla.</value></data>
   <data name="TerminalSizeHint" xml:space="preserve"><value>Tamaño en puntos de la fuente del terminal. La vista previa y el terminal activo se actualizan al instante; guarda para conservar el tamaño.</value></data>
-  <data name="SaveAiHint" xml:space="preserve"><value>Valida y guarda proveedor, método de acceso, modelo y ajustes seleccionados, y cierra esta sección para dejar espacio al chat.</value></data>
+  <data name="SaveAiHint" xml:space="preserve"><value>Guarda y activa el proveedor y los ajustes y cierra esta sección. Si está desconectado, reintenta automáticamente; la prueba API/local puede consumir cuota o crédito.</value></data>
   <data name="ReconnectHint" xml:space="preserve"><value>Haz clic para reconectar el proveedor activo con los ajustes guardados.</value></data>
   <data name="ReconnectApiHint" xml:space="preserve"><value>Haz clic para probar el proveedor activo con los ajustes guardados. La breve solicitud al modelo puede consumir crédito o cuota API.</value></data>
   <data name="Reconnecting" xml:space="preserve"><value>Reconectando…</value></data>

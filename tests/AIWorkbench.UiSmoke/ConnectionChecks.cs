@@ -20,6 +20,9 @@ internal static class ConnectionChecks
 {
     private const BindingFlags Private = BindingFlags.Instance | BindingFlags.NonPublic;
     private static void Check(bool value, string message) { if (!value) throw new Exception(message); }
+    internal static WorkbenchToolWindowControl CreateWithoutNetwork(ClientPreferences preferences, Action<ClientPreferences>? save = null) =>
+        (WorkbenchToolWindowControl)Activator.CreateInstance(typeof(WorkbenchToolWindowControl), Private, null,
+            new object?[] { preferences, save, new Func<AiService, InferenceProfile, Task>((_, _) => Task.CompletedTask) }, null)!;
     private static void Wait(Func<bool> done)
     {
         var deadline = DateTime.UtcNow.AddSeconds(8);
@@ -33,10 +36,13 @@ internal static class ConnectionChecks
 
     internal static void Run()
     {
+        FailedSaveDoesNotConnect();
         var listener = new TcpListener(IPAddress.Loopback, 0); listener.Start();
         var bodies = new List<JObject>();
         var received = 0;
         var releaseServer = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var firstResponse = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var secondResponse = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
         var server = Task.Run(async () => {
             for (var turn = 0; turn < 3; turn++) {
                 using var socket = await listener.AcceptTcpClientAsync();
@@ -58,6 +64,7 @@ internal static class ConnectionChecks
                 bodies.Add(JObject.Parse(Encoding.UTF8.GetString(bytes)));
                 Interlocked.Increment(ref received);
                 if (turn == 2) { await releaseServer.Task; return; }
+                await (turn == 0 ? firstResponse.Task : secondResponse.Task);
                 var json = turn == 0 ? "{\"error\":{\"message\":\"test unavailable\"}}" : "{\"choices\":[{\"message\":{\"content\":\"OK\"}}]}";
                 var payload = Encoding.UTF8.GetBytes(json);
                 var reply = Encoding.ASCII.GetBytes("HTTP/1.1 " + (turn == 0 ? "503 Service Unavailable" : "200 OK") +
@@ -76,20 +83,33 @@ internal static class ConnectionChecks
             var dot = (Ellipse)pane.FindName("ConnectionStatusDot");
             bool Busy() => (bool)pane.GetType().GetField("actionBusy", Private)!.GetValue(pane)!;
             bool Green() => ((SolidColorBrush)dot.Fill).Color == Colors.LimeGreen;
+            bool Orange() => ((SolidColorBrush)dot.Fill).Color == Colors.Orange;
             Check(!Green() && button.IsEnabled, "Unverified API connection must start red and retryable.");
+            ((ScrollViewer)pane.FindName("AiPanel")).Visibility = Visibility.Visible;
+            var ai = (Button)pane.FindName("AiButton");
+            ai.RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); // Save must start a retry automatically.
+            Check(Orange() && !button.IsEnabled && ((ScrollViewer)pane.FindName("AiPanel")).Visibility == Visibility.Collapsed,
+                "Saving an unverified profile must automatically retry and display orange.");
+            Wait(() => Volatile.Read(ref received) == 1);
+            Check(Orange(), "Indicator must stay orange throughout a pending request.");
+            firstResponse.SetResult(true);
+            Wait(() => !Busy());
+            Check(!Green() && !Orange() && button.IsEnabled && ((TextBlock)pane.FindName("StatusLabel")).Text.Contains("503"), "Failed retry must turn red and report its error.");
             ((ScrollViewer)pane.FindName("AiPanel")).Visibility = Visibility.Visible;
             ((ComboBox)pane.FindName("ProviderBox")).SelectedIndex = 0; // Unsaved cloud draft must not redirect the local retry.
             button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-            Check(!button.IsEnabled, "Retry must disable the indicator while running.");
-            Wait(() => !Busy());
-            Check(!Green() && button.IsEnabled && ((TextBlock)pane.FindName("StatusLabel")).Text.Contains("503"), "Failed retry must stay red and report its error.");
-            button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); // No duplicate request while busy.
+            Wait(() => Volatile.Read(ref received) == 2);
+            Check(Orange() && !button.IsEnabled, "Manual retry must also show orange and block duplicate clicks.");
+            secondResponse.SetResult(true);
             Wait(() => !Busy());
             Check(Green() && !button.IsEnabled && bodies.Count == 2, "Successful retry must turn green and block redundant attempts.");
             Check(bodies.TrueForAll(b => (string?)b["model"] == "saved-model" && b["tools"] == null), "Retry must use the saved model without workspace tools.");
             Check(prefs.Service == AiService.Compatible && ((ComboBox)pane.FindName("ProviderBox")).SelectedIndex == 0,
                 "Reconnect must not save or discard the draft provider selection.");
+            ((ComboBox)pane.FindName("ProviderBox")).SelectedIndex = 2;
+            ai.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Check(Green() && !Busy() && Volatile.Read(ref received) == 2, "Saving an already connected profile must not send another test request.");
             Check(!((TextBlock)pane.FindName("AiSummary")).Text.Contains("Connesso"), "Provider summary must use the dot instead of a connection caption.");
             pane.GetType().GetField("verifiedApiService", Private)!.SetValue(pane, null);
             pane.GetType().GetMethod("UpdateProviderControls", Private)!.Invoke(pane, null);
@@ -108,7 +128,29 @@ internal static class ConnectionChecks
             Check(((SolidColorBrush)((Ellipse)pane.FindName("ClaudeStatusDot")).Fill).Color != Colors.LimeGreen, "Claude disconnected dot must be red.");
             pane.GetType().GetMethod("ShowClaudeStatus", Private)!.Invoke(pane, new object?[] { "Connected", true, null });
             Check(((SolidColorBrush)((Ellipse)pane.FindName("ClaudeStatusDot")).Fill).Color == Colors.LimeGreen, "Claude verified sign-in dot must be green.");
-        } finally { releaseServer.TrySetResult(true); listener.Stop(); }
-        Console.WriteLine("PASS connection indicators, saved-provider reconnect, errors, success and duplicate-click protection using a local mock server.");
+            pane.GetType().GetMethod("ShowClaudeStatus", Private)!.Invoke(pane, new object?[] { "CheckingLogin", false, null });
+            Check(((SolidColorBrush)((Ellipse)pane.FindName("ClaudeStatusDot")).Fill).Color == Colors.Orange, "Claude sign-in checks must display orange.");
+        } finally { firstResponse.TrySetResult(true); secondResponse.TrySetResult(true); releaseServer.TrySetResult(true); listener.Stop(); }
+        Console.WriteLine("PASS automatic retry after save, orange pending state, saved-provider reconnect, errors, success, Stop and duplicate-click protection.");
+    }
+
+    private static void FailedSaveDoesNotConnect()
+    {
+        var prefs = new ClientPreferences { Service = AiService.Compatible };
+        var profile = InferenceProfile.Default(AiService.Compatible); profile.Model = "test-save";
+        prefs.Profiles[AiService.Compatible.ToString()] = JObject.FromObject(profile);
+        var original = prefs.Serialize(); var attempts = 0;
+        Action<ClientPreferences> fail = _ => throw new System.IO.IOException("test save failure");
+        Func<AiService, InferenceProfile, Task> connect = (_, _) => { attempts++; return Task.CompletedTask; };
+        using var pane = (WorkbenchToolWindowControl)Activator.CreateInstance(typeof(WorkbenchToolWindowControl), Private, null,
+            new object?[] { prefs, fail, connect }, null)!;
+        var panel = (ScrollViewer)pane.FindName("AiPanel"); panel.Visibility = Visibility.Visible;
+        var model = (ComboBox)pane.FindName("ExternalModel"); model.Text = "";
+        var ai = (Button)pane.FindName("AiButton"); ai.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        Check(attempts == 0 && panel.Visibility == Visibility.Visible, "Invalid settings must not trigger a connection attempt.");
+        model.Text = "test-save"; ai.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        Check(attempts == 0 && panel.Visibility == Visibility.Visible && prefs.Serialize() == original
+            && ((TextBlock)pane.FindName("StatusLabel")).Text.Contains("test save failure"),
+            "Storage failure must preserve the previous profile and must not trigger a connection attempt.");
     }
 }
