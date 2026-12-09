@@ -37,6 +37,7 @@ internal static class Program
             await Test("Per-profile response deadlines, unlimited wait and manual cancellation", TimeoutChecks.Run);
             await Test("Project file creation, edits, deletion, approvals and boundaries", FileAgentChecks.Operations);
             await Test("Asynchronous file operations across API protocol formats", FileAgentChecks.Protocols);
+            await Test("Automatic IDE context hidden while preserving prompts, attachments and legacy history", ContextChecks.Run);
             if (args.Contains("--smoke"))
             {
                 await Test("Real Codex stdio handshake in isolated home", () => Smoke(false));

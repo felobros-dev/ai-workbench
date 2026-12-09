@@ -35,6 +35,7 @@ internal static class RegressionChecks
         FileUiChecks.Run();
         ConnectionChecks.Run();
         SessionHeader(control);
+        ContextDisplay(control);
         Usage(control);
         UsageFooter(control);
         ClaudeUsageChecks.Run();
@@ -123,6 +124,30 @@ internal static class RegressionChecks
         Invoke(control, "ResetChat");
         Check(label.Text == "Nuova sessione" && !rename.IsEnabled, "New chat must clear the previous name and disable rename");
         Console.WriteLine("PASS current session header, rename notifications, preview fallback and reset.");
+    }
+
+    private static void ContextDisplay(WorkbenchToolWindowControl control)
+    {
+        var chat = (ListBox)control.FindName("ChatList");
+        var legacy = new JObject { ["id"] = "legacy-context", ["type"] = "userMessage", ["content"] = new JArray(
+            new JObject { ["type"] = "text", ["text"] = "Chi sei?\n\n[IDE context]\nVisual Studio solution: Example.slnx\nProject: Example" }) };
+        var thread = new JObject { ["id"] = "context-thread", ["preview"] = legacy["content"]![0]!["text"]!.DeepClone(),
+            ["turns"] = new JArray(new JObject { ["items"] = new JArray(legacy) }) };
+        Invoke(control, "LoadThread", thread);
+        Check(chat.Items.Cast<AIWorkbench.Ui.ChatEntry>().Single(x => x.Id == "legacy-context").Text == "Chi sei?", "Loaded history must hide automatic IDE context.");
+        Check(((TextBlock)control.FindName("SessionNameLabel")).Text == "Chi sei?", "Session preview must hide automatic IDE context.");
+        var live = new JObject { ["id"] = "live-context", ["type"] = "userMessage", ["content"] = new JArray(
+            new JObject { ["type"] = "text", ["text"] = "Spiega il progetto" },
+            new JObject { ["type"] = "text", ["text"] = "Attached note" },
+            new JObject { ["type"] = "text", ["text"] = "[AI Workbench IDE context]\nVisual Studio solution: Example.slnx\nProject: Example\n[/AI Workbench IDE context]" }) };
+        var original = live.DeepClone();
+        Invoke(control, "OnNotification", new JObject { ["method"] = "item/started", ["params"] = new JObject { ["threadId"] = "context-thread", ["item"] = live } });
+        Check(chat.Items.Cast<AIWorkbench.Ui.ChatEntry>().Single(x => x.Id == "live-context").Text == "Spiega il progetto\nAttached note" && JToken.DeepEquals(live, original),
+            "Live user echo must hide context without changing the protocol item or attachments.");
+        Invoke(control, "UpsertItem", new JObject { ["id"] = "context-answer", ["type"] = "agentMessage", ["text"] = "An explanation of [IDE context]." });
+        Check(chat.Items.Cast<AIWorkbench.Ui.ChatEntry>().Single(x => x.Id == "context-answer").Text == "An explanation of [IDE context].", "Assistant answers must remain intact.");
+        Invoke(control, "ResetChat");
+        Console.WriteLine("PASS automatic IDE context hidden in live user echoes and loaded history; prompts, attachments and assistant answers preserved.");
     }
 
     private static void HistoryDatesAndTooltips(WorkbenchToolWindowControl control)

@@ -118,6 +118,8 @@ Automated tests run the actual PowerShell collector with synthetic status-line i
 
 Prompts, attached content, and file content read by the model are sent to the configured service. Provider terms, subscription entitlements, and charges apply.
 
+Codex requests also include the current solution path and project names as automatic IDE context. This technical block is omitted from the rendered user message and from loaded chat history and session previews, including the previous context format. It remains available to the model. User-supplied text, explicit attachments, and assistant answers remain visible.
+
 Direct API and local/LAN profiles offer **Chat only**, **Read-only files**, and **Read and write files**. Write access exposes `list_files`, `read_file`, `propose_edit`, `create_file`, and `delete_file` to a model/server that supports tool calls. Writing code in a chat response alone does not create a file; ask the model to use the project tools.
 
 Write access has a separate, per-profile **Intervention level**:

@@ -31,7 +31,7 @@ public partial class WorkbenchToolWindowControl
         if (thread != null)
         {
             sessionName = (string?)thread["name"];
-            sessionPreview = (string?)thread["preview"];
+            sessionPreview = UserMessageContext.Preview((string?)thread["preview"] ?? "");
         }
         SessionNameLabel.Text = tracker.ThreadId == null ? UiText.Get("NewSession")
             : !string.IsNullOrWhiteSpace(sessionName) ? UiText.Get("SessionLabel") + sessionName
@@ -70,7 +70,7 @@ public partial class WorkbenchToolWindowControl
             string date;
             try { date = timestamp == long.MinValue ? UiText.Get("DateUnavailable") : DateTimeOffset.FromUnixTimeSeconds(timestamp).ToLocalTime().ToString("dd/MM/yyyy HH:mm:ss", CultureInfo.InvariantCulture); }
             catch (ArgumentOutOfRangeException) { date = UiText.Get("DateUnavailable"); }
-            history.Add(new Choice(id, date + " · " + IdeContext.Limit((string?)thread["name"] ?? (string?)thread["preview"] ?? id, 100), thread));
+            history.Add(new Choice(id, date + " · " + IdeContext.Limit((string?)thread["name"] ?? UserMessageContext.Preview((string?)thread["preview"] ?? id), 100), thread));
         }
         var sorted = history.OrderByDescending(x => HistoryUpdatedAt(x.Data)).ThenBy(x => x.Id, StringComparer.Ordinal).ToArray();
         for (var i = 0; i < sorted.Length; i++) history.Move(history.IndexOf(sorted[i]), i);

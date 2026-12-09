@@ -134,7 +134,7 @@ public partial class WorkbenchToolWindowControl : UserControl, IDisposable
         try
         {
             await Rpc.RequestAsync("initialize", new JObject {
-                ["clientInfo"] = new JObject { ["name"] = "ai_workbench", ["title"] = "AI Workbench", ["version"] = "0.3.21" },
+                ["clientInfo"] = new JObject { ["name"] = "ai_workbench", ["title"] = "AI Workbench", ["version"] = "0.3.22" },
                 ["capabilities"] = new JObject { ["experimentalApi"] = true }
             });
             await Rpc.NotifyAsync("initialized");
@@ -267,8 +267,7 @@ public partial class WorkbenchToolWindowControl : UserControl, IDisposable
         if (string.IsNullOrWhiteSpace(sessionPreview)) { sessionPreview = prompt; UpdateSessionHeader(); }
         if (!tracker.Busy && Interaction == InteractionMode.Auto) await AutoInteraction.EnsureSupportedAsync(Rpc, tracker.ThreadId);
         await ThreadHelper.JoinableTaskFactory.SwitchToMainThreadAsync();
-        var input = (JArray)attachments.DeepClone();
-        input.Insert(0, new JObject { ["type"] = "text", ["text"] = prompt + "\n\n[IDE context]\n" + IdeContext.Summary() });
+        var input = UserMessageContext.Input(prompt, IdeContext.Summary(), attachments);
         if (tracker.TurnId != null)
         {
             await Rpc.RequestAsync("turn/steer", new JObject { ["threadId"] = tracker.ThreadId, ["expectedTurnId"] = tracker.TurnId, ["input"] = input });

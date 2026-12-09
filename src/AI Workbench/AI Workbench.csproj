@@ -16,7 +16,7 @@
     <Product>AI Workbench</Product>
     <AssemblyTitle>AI Workbench</AssemblyTitle>
     <PlatformTarget>x64</PlatformTarget>
-    <Version>0.3.21</Version>
+    <Version>0.3.22</Version>
     <Authors>felobros</Authors>
     <Copyright>Copyright (c) 2026 felobros</Copyright>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>

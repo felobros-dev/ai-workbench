@@ -7,6 +7,7 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Threading;
 using AIWorkbench.Ui;
+using AIWorkbench.Core;
 using Newtonsoft.Json.Linq;
 
 namespace AIWorkbench;
@@ -173,7 +174,7 @@ public partial class WorkbenchToolWindowControl
         switch (type)
         {
             case "userMessage":
-                title = UiText.Get("You"); text = string.Join("\n", ((JArray?)item["content"] ?? new JArray()).Select(x => (string?)x["text"] ?? UiText.Get("AttachmentPlaceholder"))); break;
+                title = UiText.Get("You"); text = UserMessageContext.Display((JArray?)item["content"] ?? new JArray()); break;
             case "agentMessage": title = "Codex"; text = (string?)item["text"] ?? ""; break;
             case "plan": title = UiText.Get("ProposedPlan"); text = (string?)item["text"] ?? ""; break;
             case "reasoning": title = UiText.Get("ReasoningSummary"); text = string.Join("\n", ((JArray?)item["summary"] ?? new JArray()).Select(x => x.ToString())); break;
