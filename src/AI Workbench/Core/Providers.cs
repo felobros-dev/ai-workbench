@@ -28,10 +28,10 @@ internal sealed class Provider
 internal static class Providers
 {
     private static readonly Dictionary<AiService, Provider> definitions = new() {
-        [AiService.Codex] = new("OpenAI · ChatGPT (Codex)"),
-        [AiService.ClaudeWeb] = new("Anthropic · Claude Code"),
-        [AiService.OpenAiApi] = new("OpenAI · API", "OPENAI_API_KEY", "https://platform.openai.com/usage", "https://api.openai.com/v1"),
-        [AiService.AnthropicApi] = new("Anthropic · API", "ANTHROPIC_API_KEY", "https://platform.claude.com/", "https://api.anthropic.com/v1"),
+        [AiService.Codex] = new("ChatGPT (OpenAI) · Codex"),
+        [AiService.ClaudeWeb] = new("Claude (Anthropic) · Claude Code"),
+        [AiService.OpenAiApi] = new("ChatGPT (OpenAI) · API", "OPENAI_API_KEY", "https://platform.openai.com/usage", "https://api.openai.com/v1"),
+        [AiService.AnthropicApi] = new("Claude (Anthropic) · API", "ANTHROPIC_API_KEY", "https://platform.claude.com/", "https://api.anthropic.com/v1"),
         [AiService.Compatible] = new("", "", "", "http://localhost:1234/v1"),
         [AiService.DeepSeek] = new("DeepSeek · API", "DEEPSEEK_API_KEY", "https://platform.deepseek.com/", "https://api.deepseek.com"),
         [AiService.GrokApi] = new("xAI · Grok API", "XAI_API_KEY", "https://console.x.ai/", "https://api.x.ai/v1"),

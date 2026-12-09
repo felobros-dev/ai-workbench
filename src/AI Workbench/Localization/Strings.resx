@@ -422,4 +422,26 @@
   <data name="CodeCopied" xml:space="preserve"><value>Copied</value></data>
   <data name="ClipboardUnavailable" xml:space="preserve"><value>Clipboard is busy. Try copying again.</value></data>
   <data name="CodeBlock" xml:space="preserve"><value>Code</value></data>
+  <data name="ToggleAiHint" xml:space="preserve"><value>Open AI settings. Click again to validate and save your choices, then return to the chat.</value></data>
+  <data name="ProviderFamilyHint" xml:space="preserve"><value>Choose the AI provider. Access methods, models, and saved settings follow this choice.</value></data>
+  <data name="AccessMethodHint" xml:space="preserve"><value>Choose subscription access through the official CLI or direct API access. Credentials and billing depend on the selected method.</value></data>
+  <data name="ProviderConsoleHint" xml:space="preserve"><value>Open the selected provider’s official console in your browser to manage access, API keys, and billing.</value></data>
+  <data name="AgentSignInHint" xml:space="preserve"><value>Start sign-in through the selected provider’s installed official CLI and complete its authorization steps.</value></data>
+  <data name="ApiRegionHint" xml:space="preserve"><value>Choose the service endpoint for your plan and region. Use a key issued for that same plan and region.</value></data>
+  <data name="ApiEndpointHint" xml:space="preserve"><value>API base URL, including port and API prefix where required; for example http://localhost:1234/v1. Editable for supported custom endpoints.</value></data>
+  <data name="AzureTenantHint" xml:space="preserve"><value>Microsoft Entra tenant (directory) ID, in GUID format, for the application authorized to use this Azure resource.</value></data>
+  <data name="AzureClientHint" xml:space="preserve"><value>Application (client) ID, in GUID format, of the Entra application with Azure inference access. Enter its client secret in the secret field.</value></data>
+  <data name="DirectSecretHint" xml:space="preserve"><value>Paste the provider’s API key, or the client secret for Azure Entra. It takes precedence over the environment variable and is protected for the current Windows user when saved.</value></data>
+  <data name="SecretVariableHint" xml:space="preserve"><value>Environment variable name containing the API key or client secret, such as OPENAI_API_KEY. A secret entered directly above takes precedence.</value></data>
+  <data name="ApiWorkspaceHint" xml:space="preserve"><value>Optional Anthropic workspace ID sent with API requests. Leave empty unless your account setup requires it.</value></data>
+  <data name="OutputTokensHint" xml:space="preserve"><value>Maximum output tokens per model response. Enter a positive integer; increase it for longer answers within the provider’s model limits.</value></data>
+  <data name="FileAccessHint" xml:space="preserve"><value>Choose chat only, read-only project files, or reading and writing. For writes, select the intervention level below. The model/server must support tool calls.</value></data>
+  <data name="ModelSelectionHint" xml:space="preserve"><value>Select the model to use for this provider. Retrieve models refreshes the available choices.</value></data>
+  <data name="ManualModelHint" xml:space="preserve"><value>Select a retrieved model or enter its exact ID as shown by your server or provider account.</value></data>
+  <data name="AzureDeploymentHint" xml:space="preserve"><value>Enter the exact Azure deployment name configured for this resource. The deployment name can differ from the underlying model name.</value></data>
+  <data name="RetrieveModelsHint" xml:space="preserve"><value>Query the selected provider, local server, or official CLI for its model catalog and populate the model list.</value></data>
+  <data name="ClaudeSignInHint" xml:space="preserve"><value>Start the official Claude Code sign-in flow for your Anthropic account. Complete authorization in the opened window; the indicator reports the connection result.</value></data>
+  <data name="TerminalFontHint" xml:space="preserve"><value>Choose the monospaced font for the embedded terminal. The preview and active terminal update immediately; save to keep the choice.</value></data>
+  <data name="TerminalSizeHint" xml:space="preserve"><value>Terminal font size in points. The preview and active terminal update immediately; save to keep the size.</value></data>
+  <data name="SaveAiHint" xml:space="preserve"><value>Validate and save the selected provider, access method, model, and settings, then close this section to make room for the chat.</value></data>
 </root>

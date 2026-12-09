@@ -14,42 +14,51 @@
   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*" MinHeight="80"/><RowDefinition Height="6"/><RowDefinition Height="140" MinHeight="110"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
   <StackPanel Grid.Row="0">
    <DockPanel LastChildFill="True"><Button x:Name="RenameCurrentSessionButton" DockPanel.Dock="Right" Padding="6" AutomationProperties.Name="{ui:Tr RenameCurrentSession}" IsEnabled="False" Click="RenameCurrentSession_Click" ToolTipService.ShowDuration="3000" ToolTip="{ui:Tr ChangeTheNameOfTheCurrentSession}"><Path Width="14" Height="14" Stretch="Uniform" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Data="M 0,10 L 0,14 L 4,14 L 12,6 L 8,2 Z M 9,1 L 13,5 L 14,4 C 14.6,3.4 14.6,2.6 14,2 L 12,0 C 11.4,-0.6 10.6,-0.6 10,0 Z"/></Button><TextBlock x:Name="SessionNameLabel" Text="{ui:Tr NewSession}" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,0,8,0" ToolTipService.ShowDuration="3000" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/></DockPanel>
-   <DockPanel><Button x:Name="AiButton" DockPanel.Dock="Left" VerticalAlignment="Center" FontSize="14" Content="{ui:Tr AI}" Click="ToggleAi_Click"/><TextBlock x:Name="AiSummary" VerticalAlignment="Center" FontSize="12" Margin="8,2,0,2" TextWrapping="Wrap" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/></DockPanel>
-   <ScrollViewer x:Name="AiPanel" Visibility="Collapsed" MaxHeight="310" VerticalScrollBarVisibility="Auto"><StackPanel>
-   <TextBlock Text="{ui:Tr ProviderAndSignIn}"/><ComboBox x:Name="ProviderBox" SelectionChanged="Family_Changed"/>
-   <StackPanel x:Name="AccessModePanel"><TextBlock Text="{ui:Tr AccessMethod}"/><ComboBox x:Name="AccessModeBox" DisplayMemberPath="Label" SelectionChanged="Provider_Changed"/></StackPanel>
+   <DockPanel><Button x:Name="AiButton" DockPanel.Dock="Left" VerticalAlignment="Center" FontSize="14" Content="{ui:Tr AI}" Click="ToggleAi_Click" ToolTip="{ui:Tr ToggleAiHint}"/><TextBlock x:Name="AiSummary" VerticalAlignment="Center" FontSize="12" Margin="8,2,0,2" TextWrapping="Wrap" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/></DockPanel>
+   <ScrollViewer x:Name="AiPanel" Visibility="Collapsed" MaxHeight="310" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                 Background="#333333" Foreground="#F5F5F5" BorderBrush="#606060" BorderThickness="1" Padding="8" Margin="0,4,0,8">
+    <ScrollViewer.Resources>
+     <Style TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}"><Setter Property="Padding" Value="4,1"/><Setter Property="ToolTipService.ShowOnDisabled" Value="True"/></Style>
+     <Style TargetType="PasswordBox" BasedOn="{StaticResource {x:Type PasswordBox}}"><Setter Property="Padding" Value="4,1"/><Setter Property="ToolTipService.ShowDuration" Value="3000"/><Setter Property="ToolTipService.ShowOnDisabled" Value="True"/></Style>
+     <Style TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}"><Setter Property="MinHeight" Value="22"/><Setter Property="Padding" Value="5,1"/><Setter Property="ToolTipService.ShowOnDisabled" Value="True"/></Style>
+     <Style TargetType="ComboBoxItem" BasedOn="{StaticResource {x:Type ComboBoxItem}}"><Setter Property="Padding" Value="6,2"/></Style>
+     <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="MinHeight" Value="22"/><Setter Property="Padding" Value="5,1"/><Setter Property="Margin" Value="0,0,4,2"/></Style>
+    </ScrollViewer.Resources>
+    <StackPanel>
+   <TextBlock Text="{ui:Tr ProviderAndSignIn}"/><ComboBox x:Name="ProviderBox" SelectionChanged="Family_Changed" ToolTip="{ui:Tr ProviderFamilyHint}"/>
+   <StackPanel x:Name="AccessModePanel"><TextBlock Text="{ui:Tr AccessMethod}"/><ComboBox x:Name="AccessModeBox" DisplayMemberPath="Label" SelectionChanged="Provider_Changed" ToolTip="{ui:Tr AccessMethodHint}"/></StackPanel>
    <StackPanel x:Name="ExternalPanel">
     <TextBlock x:Name="ProviderHint" TextWrapping="Wrap" Margin="0,3"/>
-    <WrapPanel><Button x:Name="ProviderConsole" Content="{ui:Tr ProviderConsole}" Click="ProviderConsole_Click"/>
-     <Button x:Name="AgentLogin" Content="{ui:Tr AgentSignIn}" Click="AgentLogin_Click"/></WrapPanel>
-    <StackPanel x:Name="HttpOptions"><ComboBox x:Name="RegionAddress" SelectionChanged="RegionAddress_Changed"/><TextBlock Text="{ui:Tr APIBaseURL}"/><TextBox x:Name="EndpointBox" TextChanged="Endpoint_Changed"/>
+    <WrapPanel><Button x:Name="ProviderConsole" Content="{ui:Tr ProviderConsole}" Click="ProviderConsole_Click" ToolTip="{ui:Tr ProviderConsoleHint}"/>
+     <Button x:Name="AgentLogin" Content="{ui:Tr AgentSignIn}" Click="AgentLogin_Click" ToolTip="{ui:Tr AgentSignInHint}"/></WrapPanel>
+    <StackPanel x:Name="HttpOptions"><ComboBox x:Name="RegionAddress" SelectionChanged="RegionAddress_Changed" ToolTip="{ui:Tr ApiRegionHint}"/><TextBlock Text="{ui:Tr APIBaseURL}"/><TextBox x:Name="EndpointBox" TextChanged="Endpoint_Changed" ToolTip="{ui:Tr ApiEndpointHint}"/>
     <StackPanel x:Name="AzureIdentityPanel"><TextBlock Text="{ui:Tr AzureIdentityHint}" TextWrapping="Wrap"/>
-    <TextBlock Text="Tenant ID"/><TextBox x:Name="AzureTenantBox"/><TextBlock Text="Client ID"/><TextBox x:Name="AzureClientBox"/></StackPanel>
-    <StackPanel x:Name="DirectKeyPanel"><TextBlock x:Name="SecretLabel" Text="{ui:Tr DirectApiKey}"/><PasswordBox x:Name="DirectKeyBox" AutomationProperties.Name="{Binding Text, ElementName=SecretLabel}" PasswordChanged="DirectKey_Changed"/></StackPanel>
-    <TextBlock Text="{ui:Tr SecretVariable}"/><TextBox x:Name="KeyVariableBox"/>
-    <StackPanel x:Name="WorkspaceIdPanel"><TextBlock Text="{ui:Tr AnthropicWorkspaceOptional}"/><TextBox x:Name="ApiWorkspaceBox"/></StackPanel>
-    <TextBlock Text="{ui:Tr MaximumOutputTokens}"/><TextBox x:Name="OutputTokensBox"/>
+    <TextBlock Text="Tenant ID"/><TextBox x:Name="AzureTenantBox" ToolTip="{ui:Tr AzureTenantHint}"/><TextBlock Text="Client ID"/><TextBox x:Name="AzureClientBox" ToolTip="{ui:Tr AzureClientHint}"/></StackPanel>
+    <StackPanel x:Name="DirectKeyPanel"><TextBlock x:Name="SecretLabel" Text="{ui:Tr DirectApiKey}"/><PasswordBox x:Name="DirectKeyBox" AutomationProperties.Name="{Binding Text, ElementName=SecretLabel}" PasswordChanged="DirectKey_Changed" ToolTip="{ui:Tr DirectSecretHint}"/></StackPanel>
+    <TextBlock Text="{ui:Tr SecretVariable}"/><TextBox x:Name="KeyVariableBox" ToolTip="{ui:Tr SecretVariableHint}"/>
+    <StackPanel x:Name="WorkspaceIdPanel"><TextBlock Text="{ui:Tr AnthropicWorkspaceOptional}"/><TextBox x:Name="ApiWorkspaceBox" ToolTip="{ui:Tr ApiWorkspaceHint}"/></StackPanel>
+    <TextBlock Text="{ui:Tr MaximumOutputTokens}"/><TextBox x:Name="OutputTokensBox" ToolTip="{ui:Tr OutputTokensHint}"/>
     <TextBlock Text="{ui:Tr ResponseTimeoutMinutes}"/><TextBox x:Name="ResponseTimeoutBox" AutomationProperties.Name="{ui:Tr ResponseTimeoutMinutes}" ToolTip="{ui:Tr ResponseTimeoutHint}" ToolTipService.ShowDuration="3000"/>
-    <TextBlock Text="{ui:Tr AccessToSolutionFiles}"/><ComboBox x:Name="FileAccessBox" SelectionChanged="FileAccess_Changed"><ComboBoxItem Content="{ui:Tr ChatOnly}"/><ComboBoxItem Content="{ui:Tr ReadOnly}"/><ComboBoxItem Content="{ui:Tr ReadAndWriteFiles}"/></ComboBox>
+    <TextBlock Text="{ui:Tr AccessToSolutionFiles}"/><ComboBox x:Name="FileAccessBox" SelectionChanged="FileAccess_Changed" ToolTip="{ui:Tr FileAccessHint}"><ComboBoxItem Content="{ui:Tr ChatOnly}"/><ComboBoxItem Content="{ui:Tr ReadOnly}"/><ComboBoxItem Content="{ui:Tr ReadAndWriteFiles}"/></ComboBox>
     <StackPanel x:Name="InterventionPanel" Visibility="Collapsed"><TextBlock Text="{ui:Tr InterventionLevel}"/>
      <ComboBox x:Name="InterventionBox" ToolTip="{ui:Tr InterventionHint}"><ComboBoxItem Content="{ui:Tr AskForApproval}"/><ComboBoxItem Content="{ui:Tr ApproveForMe}"/><ComboBoxItem Content="{ui:Tr FullAccess}"/></ComboBox>
     </StackPanel></StackPanel>
-    <StackPanel x:Name="ApiModelPanel"><TextBlock x:Name="ProviderModelLabel" Text="{ui:Tr Model}"/><ComboBox x:Name="ExternalModel"/><WrapPanel><Button x:Name="RetrieveModelsButton" Content="{ui:Tr RetrieveModels}" HorizontalAlignment="Left" Click="Retrieve_Click"/>
+    <StackPanel x:Name="ApiModelPanel"><TextBlock x:Name="ProviderModelLabel" Text="{ui:Tr Model}"/><ComboBox x:Name="ExternalModel" ToolTip="{ui:Tr ModelSelectionHint}"/><WrapPanel><Button x:Name="RetrieveModelsButton" Content="{ui:Tr RetrieveModels}" HorizontalAlignment="Left" Click="Retrieve_Click" ToolTip="{ui:Tr RetrieveModelsHint}"/>
      <Button x:Name="ProbeModel" Content="{ui:Tr ProbeModel}" ToolTip="{ui:Tr ProbeHint}" Click="ProbeModel_Click"/></WrapPanel></StackPanel>
     <StackPanel x:Name="ClaudeOptions">
      <WrapPanel VerticalAlignment="Center">
-      <Button x:Name="ClaudeLogin" Content="{ui:Tr SignInWithClaude}" Click="ClaudeLogin_Click"/>
+      <Button x:Name="ClaudeLogin" Content="{ui:Tr SignInWithClaude}" Click="ClaudeLogin_Click" ToolTip="{ui:Tr ClaudeSignInHint}"/>
       <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="4,0,10,0">
        <Ellipse x:Name="ClaudeStatusDot" Width="9" Height="9" Fill="Gray" Margin="0,0,5,0"/>
        <TextBlock x:Name="ClaudeStatusLabel" Text="{ui:Tr Disconnected}"/>
       </StackPanel>
-      <Button x:Name="ClaudeUsage" Content="{ui:Tr SubscriptionUsage}" Click="ClaudeUsage_Click"/>
+      <Button x:Name="ClaudeUsage" Content="{ui:Tr SubscriptionUsage}" Click="ClaudeUsage_Click" ToolTip="{ui:Tr UsagePortalHint}"/>
      </WrapPanel>
      <WrapPanel>
-      <StackPanel Margin="0,0,8,2"><TextBlock Text="{ui:Tr TerminalFont}"/><ComboBox x:Name="ClaudeFontBox" MinWidth="135" AutomationProperties.Name="{ui:Tr TerminalFont}" SelectionChanged="ClaudeFont_Changed">
+      <StackPanel Margin="0,0,8,2"><TextBlock Text="{ui:Tr TerminalFont}"/><ComboBox x:Name="ClaudeFontBox" MinWidth="135" AutomationProperties.Name="{ui:Tr TerminalFont}" SelectionChanged="ClaudeFont_Changed" ToolTip="{ui:Tr TerminalFontHint}">
        <ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding}" FontFamily="{Binding}"/></DataTemplate></ComboBox.ItemTemplate>
       </ComboBox></StackPanel>
-      <StackPanel><TextBlock Text="{ui:Tr FontPoints}"/><ComboBox x:Name="ClaudeSizeBox" SelectionChanged="ClaudeFont_Changed" MinWidth="70" AutomationProperties.Name="{ui:Tr FontPoints}"/></StackPanel>
+      <StackPanel><TextBlock Text="{ui:Tr FontPoints}"/><ComboBox x:Name="ClaudeSizeBox" SelectionChanged="ClaudeFont_Changed" MinWidth="70" AutomationProperties.Name="{ui:Tr FontPoints}" ToolTip="{ui:Tr TerminalSizeHint}"/></StackPanel>
      </WrapPanel>
      <TextBlock x:Name="ClaudeFontSample" Text="Aa Bb · 0O 1Il · 0123456789 · { } [ ]" Margin="0,3" TextWrapping="Wrap"
                 FontFamily="{Binding SelectedItem, ElementName=ClaudeFontBox}"/>
@@ -71,7 +80,7 @@
    </WrapPanel>
    </StackPanel>
    <TextBlock Text="{Binding Text, ElementName=StatusLabel}" TextWrapping="Wrap" Opacity="0.8"/>
-   <Button Content="{ui:Tr Save}" HorizontalAlignment="Right" Click="ToggleAi_Click"/>
+   <Button Content="{ui:Tr Save}" ToolTip="{ui:Tr SaveAiHint}" HorizontalAlignment="Right" Click="ToggleAi_Click"/>
    </StackPanel></ScrollViewer>
   </StackPanel>
   <StackPanel Grid.Row="1" x:Name="SessionControls">

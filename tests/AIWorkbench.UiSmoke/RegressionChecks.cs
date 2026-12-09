@@ -97,7 +97,7 @@ internal static class RegressionChecks
         Check(panel.Visibility == Visibility.Collapsed && ((TextBlock)pane.FindName("AiSummary")).Text.Contains("local-test"),
             "AI must commit the selected local model and return space to the chat");
         ai.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-        provider.SelectedItem = "Anthropic";
+        provider.SelectedItem = "Claude (Anthropic)";
         ((ComboBox)pane.FindName("AccessModeBox")).SelectedIndex = 1;
         Check(!model.IsEditable && model.SelectedItem == null && model.Text == "" && ((TextBox)pane.FindName("EndpointBox")).Text == "https://api.anthropic.com/v1", "Provider profiles must isolate model and endpoint");
         provider.SelectedItem = provider.Items[2];

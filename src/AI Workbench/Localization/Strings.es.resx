@@ -422,4 +422,26 @@
   <data name="CodeCopied" xml:space="preserve"><value>Copiado</value></data>
   <data name="ClipboardUnavailable" xml:space="preserve"><value>El portapapeles está ocupado. Vuelve a copiar.</value></data>
   <data name="CodeBlock" xml:space="preserve"><value>Código</value></data>
+  <data name="ToggleAiHint" xml:space="preserve"><value>Abre la configuración de IA. Otro clic valida y guarda las opciones y vuelve al chat.</value></data>
+  <data name="ProviderFamilyHint" xml:space="preserve"><value>Elige el proveedor de IA. Los métodos de acceso, modelos y ajustes guardados dependen de esta selección.</value></data>
+  <data name="AccessMethodHint" xml:space="preserve"><value>Elige acceso por suscripción mediante la CLI oficial o acceso directo por API. Las credenciales y los costes dependen del método.</value></data>
+  <data name="ProviderConsoleHint" xml:space="preserve"><value>Abre en el navegador la consola oficial del proveedor para gestionar acceso, claves API y facturación.</value></data>
+  <data name="AgentSignInHint" xml:space="preserve"><value>Inicia sesión con la CLI oficial instalada del proveedor elegido y completa los pasos de autorización.</value></data>
+  <data name="ApiRegionHint" xml:space="preserve"><value>Elige el servidor del servicio para tu plan y región. Usa una clave del mismo plan y región.</value></data>
+  <data name="ApiEndpointHint" xml:space="preserve"><value>URL base de la API, con puerto y prefijo si son necesarios; por ejemplo http://localhost:1234/v1. Editable para servicios con direcciones personalizadas.</value></data>
+  <data name="AzureTenantHint" xml:space="preserve"><value>ID del inquilino (directorio) de Microsoft Entra, en formato GUID, de la aplicación autorizada para este recurso de Azure.</value></data>
+  <data name="AzureClientHint" xml:space="preserve"><value>ID de aplicación (cliente), en formato GUID, de la app de Entra con acceso a inferencia en Azure. Introduce su secreto en el campo correspondiente.</value></data>
+  <data name="DirectSecretHint" xml:space="preserve"><value>Pega la clave API del proveedor o el secreto de cliente de Azure Entra. Tiene prioridad sobre la variable de entorno y se protege para el usuario actual de Windows al guardar.</value></data>
+  <data name="SecretVariableHint" xml:space="preserve"><value>Nombre de la variable de entorno que contiene la clave API o el secreto de cliente, como OPENAI_API_KEY. El valor introducido directamente arriba tiene prioridad.</value></data>
+  <data name="ApiWorkspaceHint" xml:space="preserve"><value>ID opcional del espacio de trabajo de Anthropic enviado con las solicitudes API. Déjalo vacío si tu cuenta no lo requiere.</value></data>
+  <data name="OutputTokensHint" xml:space="preserve"><value>Máximo de tokens generados por respuesta. Introduce un entero positivo y auméntalo para respuestas más largas dentro de los límites del modelo.</value></data>
+  <data name="FileAccessHint" xml:space="preserve"><value>Elige solo chat, lectura de archivos del proyecto o lectura y escritura. Para escribir, selecciona debajo el nivel de intervención. El modelo/servidor debe admitir llamadas a herramientas.</value></data>
+  <data name="ModelSelectionHint" xml:space="preserve"><value>Selecciona el modelo de este proveedor. Recuperar modelos actualiza las opciones disponibles.</value></data>
+  <data name="ManualModelHint" xml:space="preserve"><value>Elige un modelo recuperado o introduce su ID exacto tal como aparece en el servidor o en tu cuenta del proveedor.</value></data>
+  <data name="AzureDeploymentHint" xml:space="preserve"><value>Introduce el nombre exacto de la implementación de Azure de este recurso. Puede ser diferente del nombre del modelo utilizado.</value></data>
+  <data name="RetrieveModelsHint" xml:space="preserve"><value>Consulta el catálogo del proveedor seleccionado, servidor local o CLI oficial y carga la lista de modelos.</value></data>
+  <data name="ClaudeSignInHint" xml:space="preserve"><value>Inicia el acceso oficial a Claude Code con tu cuenta de Anthropic. Completa la autorización en la ventana abierta; el indicador muestra el estado de conexión.</value></data>
+  <data name="TerminalFontHint" xml:space="preserve"><value>Elige la fuente monoespaciada del terminal integrado. La vista previa y el terminal activo se actualizan al instante; guarda para conservarla.</value></data>
+  <data name="TerminalSizeHint" xml:space="preserve"><value>Tamaño en puntos de la fuente del terminal. La vista previa y el terminal activo se actualizan al instante; guarda para conservar el tamaño.</value></data>
+  <data name="SaveAiHint" xml:space="preserve"><value>Valida y guarda proveedor, método de acceso, modelo y ajustes seleccionados, y cierra esta sección para dejar espacio al chat.</value></data>
 </root>

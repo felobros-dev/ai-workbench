@@ -62,7 +62,7 @@ public partial class WorkbenchToolWindowControl
         preferences.ClaudeFont = TerminalFonts.Resolve(preferences.ClaudeFont);
         ClaudeFontBox.ItemsSource = TerminalFonts.Families;
         ClaudeFontBox.SelectedItem = preferences.ClaudeFont;
-        ProviderBox.ItemsSource = new[] { "OpenAI", "Anthropic", UiText.Get("LocalFamily"), "DeepSeek", "xAI · Grok",
+        ProviderBox.ItemsSource = new[] { "ChatGPT (OpenAI)", "Claude (Anthropic)", UiText.Get("LocalFamily"), "DeepSeek", "xAI · Grok",
             "Kimi", "Google · Gemini", "Mistral AI", "Alibaba Cloud · Qwen", "Microsoft · Azure OpenAI" };
         ProviderBox.SelectedIndex = Array.FindIndex(Providers.Families, family => family.Contains(preferences.Service));
         UpdateControls();
@@ -181,6 +181,7 @@ public partial class WorkbenchToolWindowControl
         ResponseTimeoutBox.Text = profile.ResponseTimeoutMinutes.ToString(System.Globalization.CultureInfo.CurrentCulture);
         ExternalModel.Text = "";
         ExternalModel.IsEditable = Providers.ManualModel(service);
+        ExternalModel.ToolTip = UiText.Get(Providers.IsAzure(service) ? "AzureDeploymentHint" : ExternalModel.IsEditable ? "ManualModelHint" : "ModelSelectionHint");
         ExternalModel.ItemsSource = profile.Model.Length == 0 ? Array.Empty<string>() : new[] { profile.Model };
         ExternalModel.SelectedItem = profile.Model;
         if (ExternalModel.IsEditable) ExternalModel.Text = profile.Model;

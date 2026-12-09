@@ -85,6 +85,8 @@ Use GitHub Issues for sanitized bug reports and feature requests. Support and re
 
 **Test model** sends a short request using the chosen profile's quota or API credits. Direct API profiles show **Connected** after a successful inference response.
 
+The expandable AI settings area uses a bounded dark gray background and compact controls. Hover over each field or action for localized help. The provider selector labels OpenAI as **ChatGPT (OpenAI)** and Anthropic as **Claude (Anthropic)**; the selected access method still determines subscription or API use.
+
 **Save**, or clicking **AI** again, activates the profile and collapses the settings. Switching provider or settings starts a fresh conversation. The plugin does not automatically switch providers or billing methods after a failure.
 
 **Maximum waiting time (minutes)** sets the HTTP request deadline for a direct API or local/LAN profile. Existing profiles default to 5 minutes. Use a longer value for slow local models, or `0` to disable the plugin's automatic deadline. **Stop** still cancels an unlimited request. Values from 0 to 1440 minutes are accepted, including decimals in the current locale. The value is saved separately for each provider profile. Server-side and proxy limits remain independent. This option does not change the official CLI agents' own timeouts.

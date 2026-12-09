@@ -422,4 +422,26 @@
   <data name="CodeCopied" xml:space="preserve"><value>Copiato</value></data>
   <data name="ClipboardUnavailable" xml:space="preserve"><value>Gli appunti sono occupati. Riprova a copiare.</value></data>
   <data name="CodeBlock" xml:space="preserve"><value>Codice</value></data>
+  <data name="ToggleAiHint" xml:space="preserve"><value>Apri le impostazioni AI. Un secondo clic verifica e salva le scelte, poi torna alla chat.</value></data>
+  <data name="ProviderFamilyHint" xml:space="preserve"><value>Scegli il fornitore AI. Le modalità di accesso, i modelli e le impostazioni salvate dipendono da questa scelta.</value></data>
+  <data name="AccessMethodHint" xml:space="preserve"><value>Scegli tra abbonamento tramite CLI ufficiale e accesso API diretto. Credenziali e costi dipendono dalla modalità scelta.</value></data>
+  <data name="ProviderConsoleHint" xml:space="preserve"><value>Apri nel browser la console ufficiale del fornitore selezionato per gestire accessi, chiavi API e fatturazione.</value></data>
+  <data name="AgentSignInHint" xml:space="preserve"><value>Avvia l’accesso tramite la CLI ufficiale installata del fornitore scelto e completa i passaggi di autorizzazione.</value></data>
+  <data name="ApiRegionHint" xml:space="preserve"><value>Scegli l’indirizzo del servizio per il tuo piano e la tua regione. Usa una chiave appartenente allo stesso piano e regione.</value></data>
+  <data name="ApiEndpointHint" xml:space="preserve"><value>URL base delle API, con porta e prefisso richiesti; per esempio http://localhost:1234/v1. Modificabile per i servizi che ammettono indirizzi personalizzati.</value></data>
+  <data name="AzureTenantHint" xml:space="preserve"><value>ID del tenant (directory) Microsoft Entra, in formato GUID, dell’applicazione autorizzata a usare questa risorsa Azure.</value></data>
+  <data name="AzureClientHint" xml:space="preserve"><value>ID applicazione (client), in formato GUID, dell’app Entra con accesso all’inferenza Azure. Inserisci il relativo segreto nel campo dedicato.</value></data>
+  <data name="DirectSecretHint" xml:space="preserve"><value>Incolla la chiave API del fornitore, oppure il segreto client per Azure Entra. Ha precedenza sulla variabile d’ambiente e viene protetta per l’utente Windows corrente al salvataggio.</value></data>
+  <data name="SecretVariableHint" xml:space="preserve"><value>Nome della variabile d’ambiente che contiene la chiave API o il segreto client, ad esempio OPENAI_API_KEY. Un valore inserito direttamente sopra ha precedenza.</value></data>
+  <data name="ApiWorkspaceHint" xml:space="preserve"><value>ID facoltativo del workspace Anthropic inviato con le richieste API. Lascia vuoto se la configurazione del tuo account non lo richiede.</value></data>
+  <data name="OutputTokensHint" xml:space="preserve"><value>Token massimi generati per risposta del modello. Inserisci un intero positivo; aumentalo per risposte più lunghe entro i limiti del modello del fornitore.</value></data>
+  <data name="FileAccessHint" xml:space="preserve"><value>Scegli solo chat, lettura dei file del progetto o lettura e scrittura. Per scrivere, imposta sotto il livello di intervento. Il modello/server deve supportare le chiamate agli strumenti.</value></data>
+  <data name="ModelSelectionHint" xml:space="preserve"><value>Seleziona il modello da usare per questo fornitore. Recupera modelli aggiorna le scelte disponibili.</value></data>
+  <data name="ManualModelHint" xml:space="preserve"><value>Scegli un modello recuperato oppure inserisci il suo ID esatto, come indicato dal server o dall’account del fornitore.</value></data>
+  <data name="AzureDeploymentHint" xml:space="preserve"><value>Inserisci il nome esatto del deployment Azure configurato per questa risorsa. Può essere diverso dal nome del modello sottostante.</value></data>
+  <data name="RetrieveModelsHint" xml:space="preserve"><value>Interroga il fornitore selezionato, il server locale o la CLI ufficiale e carica il catalogo dei modelli nella lista.</value></data>
+  <data name="ClaudeSignInHint" xml:space="preserve"><value>Avvia l’accesso ufficiale a Claude Code per il tuo account Anthropic. Completa l’autorizzazione nella finestra aperta; l’indicatore mostra l’esito della connessione.</value></data>
+  <data name="TerminalFontHint" xml:space="preserve"><value>Scegli il carattere monospaziato del terminale integrato. Anteprima e terminale attivo si aggiornano subito; salva per conservare la scelta.</value></data>
+  <data name="TerminalSizeHint" xml:space="preserve"><value>Dimensione in punti dei caratteri del terminale. Anteprima e terminale attivo si aggiornano subito; salva per conservare la dimensione.</value></data>
+  <data name="SaveAiHint" xml:space="preserve"><value>Verifica e salva fornitore, modalità di accesso, modello e impostazioni selezionati, poi chiude questa sezione per lasciare spazio alla chat.</value></data>
 </root>
