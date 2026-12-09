@@ -99,7 +99,9 @@ internal static class ConnectionChecks
             Check(stop.IsEnabled, "Long reconnect requests must remain interruptible.");
             stop.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             Wait(() => !Busy());
-            Check(!Green() && button.IsEnabled && ((TextBlock)pane.FindName("StatusLabel")).Text == UiText.Get("RequestInterrupted"),
+            var interrupted = new System.Resources.ResourceManager("AIWorkbench.Localization.Strings", pane.GetType().Assembly)
+                .GetString("RequestInterrupted", CultureInfo.CurrentUICulture);
+            Check(!Green() && button.IsEnabled && ((TextBlock)pane.FindName("StatusLabel")).Text == interrupted,
                 "Stop must cancel the retry and preserve a retryable red indicator.");
             releaseServer.SetResult(true); Wait(() => server.IsCompleted); server.GetAwaiter().GetResult();
             pane.GetType().GetMethod("ShowClaudeStatus", Private)!.Invoke(pane, new object?[] { "Disconnected", false, "test detail" });
