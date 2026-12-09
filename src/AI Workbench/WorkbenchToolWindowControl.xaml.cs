@@ -87,16 +87,17 @@ public partial class WorkbenchToolWindowControl : UserControl, IDisposable
 
     internal bool StartupRestoreAttempted => startupRestoreAttempted;
 
-    internal Task RestoreSavedProviderAsync()
+    internal async Task RestoreSavedProviderAsync()
     {
-        if (disposed || startupRestoreAttempted || !HasSavedProvider(preferences)) return Task.CompletedTask;
+        if (disposed || startupRestoreAttempted || !HasSavedProvider(preferences)) return;
+        await ThreadHelper.JoinableTaskFactory.SwitchToMainThreadAsync();
+        if (disposed) return;
         var workspaceReady = false;
         if (Providers.Terminal(preferences.Service) || preferences.Service == AiService.Codex) {
-            ThreadHelper.ThrowIfNotOnUIThread();
             try { workspaceReady = System.IO.Directory.Exists(CurrentWorkspace()); }
             catch (Exception ex) when (ex is ArgumentException || ex is System.IO.IOException || ex is InvalidOperationException || ex is System.Runtime.InteropServices.COMException) { }
         }
-        return RestoreSavedProviderCoreAsync(workspaceReady);
+        await RestoreSavedProviderCoreAsync(workspaceReady);
     }
 
     private Task RestoreSavedProviderCoreAsync(bool workspaceReady)
